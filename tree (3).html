@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شجرة السلالات الأبوية السورية | الجينوم السوري</title>
+<meta name="description" content="شجرة تفاعلية تجمع السلالات الأبوية (Y-DNA) التي يشاركها المختبرون السوريون: ابحث عن أي تحوّر، وتصفّح الفروع حسب المحافظة ونوع الفحص.">
+<link rel="canonical" href="https://syriangenome.com/tree.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الجينوم السوري">
+<meta property="og:title" content="شجرة السلالات الأبوية السورية | الجينوم السوري">
+<meta property="og:description" content="شجرة تفاعلية تجمع السلالات الأبوية (Y-DNA) التي يشاركها المختبرون السوريون: ابحث عن أي تحوّر، وتصفّح الفروع حسب المحافظة ونوع الفحص.">
+<meta property="og:url" content="https://syriangenome.com/tree.html">
+<meta property="og:image" content="https://syriangenome.com/og.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SyrianGenome">
+<style>html,body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+
+<link rel="stylesheet" href="fonts.css">
+<style id="st">
+/* Layout: dark lab-notebook page; tree on one side, branch "specimen card" on the other; each major haplogroup keeps one colour everywhere */
+:root{
+  --bg:#0a1724; --bg2:#0e2031; --panel:#102538; --line:#1d3a52; --line2:#2a4b66;
+  --fg:#e9eef4; --muted:#9fb1c4; --gold:#e8b866; --gold2:#f6d696; --teal:#56cede; --rose:#e278aa; --green:#6ec88c; --violet:#a99cf0; --amber:#f0a070; --sky:#7fa8f0;--lime:#b9d36a;
+  --display:"Lemonada","Noto Naskh Arabic",serif;
+  --body:"Noto Naskh Arabic","Amiri","Times New Roman",serif;
+  --latin:"Lora",Georgia,serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.7;margin:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+h1,h2,h3{font-family:var(--display);line-height:1.5;margin:0;text-wrap:balance}
+h1{color:var(--gold);font-size:clamp(1.6rem,4.6vw,2.5rem)}
+h2{color:var(--gold);font-size:1.12rem}
+h3{color:var(--gold2);font-size:1rem}
+.en{font-family:var(--latin);direction:ltr;unicode-bidi:isolate;color:var(--muted)}
+.lead{color:var(--muted);max-width:64ch;margin:6px 0 0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 16px}
+.stat{background:var(--panel);border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:var(--latin);font-size:1.6rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.88rem}
+.dist{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.dist h2{margin-bottom:8px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar{display:grid;grid-template-columns:56px 1fr 74px;align-items:center;gap:10px;background:none;border:0;color:inherit;padding:2px 0;text-align:start}
+.bar .l{font-family:var(--display);font-size:1.05rem}
+.bar .t{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:7px}
+.govs{display:flex;flex-direction:column;gap:4px}
+.gv{display:grid;grid-template-columns:minmax(78px,auto) 34px 1fr;align-items:center;gap:10px;background:none;border:1px solid transparent;border-radius:10px;color:inherit;padding:5px 8px;text-align:start;cursor:pointer}
+.gv:hover{background:var(--bg2)}.gv[aria-pressed="true"]{border-color:var(--gold);background:var(--bg2)}
+.gv .n{font-weight:700}.gv .c{font-family:var(--latin);color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.gv .ch{display:flex;flex-wrap:wrap;gap:5px;direction:ltr;justify-content:flex-end}
+.chip{font-family:var(--latin);font-size:.82rem;border:1px solid;border-radius:999px;padding:0 8px;line-height:1.6;white-space:nowrap}
+.dist .sub{color:var(--muted);font-size:.84rem;margin:8px 0 0}
+.bar .v{font-family:var(--latin);font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem;direction:ltr;text-align:left}
+.bar:hover .l{text-decoration:underline}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.qwrap{position:relative;flex:1 1 240px;display:flex;min-width:0}.qwrap input[type=search]{flex:1 1 auto!important;width:100%}.controls input[type=search]:placeholder-shown{direction:rtl;text-align:right;font-family:inherit}.sugs{position:absolute;top:100%;left:0;right:0;margin-top:5px;background:var(--bg2);border:1.5px solid var(--gold);border-radius:12px;z-index:40;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}.sug{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;font:inherit;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--fg);padding:9px 14px;cursor:pointer}.sug:last-child{border-bottom:0}.sug:hover,.sug:first-child{background:rgba(232,185,100,.13)}.sug b{font-family:var(--latin);color:var(--gold2);font-weight:600}.sug span{color:var(--muted);font-size:.85rem}.sugn{padding:10px 14px;color:var(--muted)}.sugh{padding:6px 14px 4px;font-size:.78rem;color:var(--muted);background:rgba(0,0,0,.18)}.sug b.ar{font-family:inherit;color:var(--fg);font-weight:600;text-align:start}.sug.all b.ar{color:var(--gold2)}.sug i{font-style:normal}.sug i.rg{color:var(--gold2)}.sugs{max-height:min(60vh,460px);overflow-y:auto}.ft .pr.nmh rect{stroke:var(--gold2);stroke-width:2.4;fill:rgba(232,185,100,.16)}.goal a{color:var(--gold2)}.how{margin-top:10px;border-top:1px solid var(--line2);padding-top:8px}.how summary{cursor:pointer;color:var(--gold2);font-weight:600}.how ol{margin:8px 0 10px;padding-inline-start:22px;line-height:1.8}.how li{margin-bottom:4px}.how b{font-family:inherit;font-weight:700;font-size:1em;color:var(--fg)}
+#story{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));box-sizing:border-box;background:rgba(9,22,36,.97);border:1.5px solid var(--gold);border-radius:16px;padding:12px 16px 14px 44px;box-shadow:0 12px 34px rgba(0,0,0,.55);color:var(--fg)}#story .sc{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;min-height:30px}#story .st{color:var(--muted);font-size:.85rem}#story b.en{font-family:var(--latin);color:var(--gold2);font-size:1.2rem}#story b.ar{color:var(--gold2);font-size:1.05rem}#story .ag{font-size:.95rem}#story .er{font-size:.82rem;border:1px solid var(--line2);border-radius:999px;padding:1px 9px;color:#cfe0ef}#story .sr{padding:4px 12px;font-size:.85rem}#story .sb{height:4px;background:var(--bg2);border-radius:4px;margin-top:9px;overflow:hidden}#story .sb i{display:block;height:100%;width:0;background:var(--gold);transition:width .6s}#story .sx{position:absolute;top:8px;left:8px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);cursor:pointer;font:inherit}.ft .stm{transition:transform 1s cubic-bezier(.4,0,.2,1);pointer-events:none}.ft .stm .p{fill:rgba(232,185,100,.35);transform-box:fill-box;transform-origin:center;animation:stp 1.3s ease-out infinite}.ft .stm .c{fill:var(--gold2);stroke:#fff;stroke-width:2.5}@keyframes stp{from{transform:scale(.45);opacity:.95}to{transform:scale(1.5);opacity:0}}@media (prefers-reduced-motion:reduce){.ft .stm{transition:none}.ft .stm .p{animation:none}#story .sb i{transition:none}}
+.brief{margin:4px 0 14px;border:1px solid var(--line2);border-radius:12px;padding:8px 12px;background:rgba(255,255,255,.02)}.brief summary{cursor:pointer;color:var(--gold2);font-weight:700}.brief p{margin:8px 0;line-height:1.75;font-size:.95rem}.brief .bt{display:inline-block;font-size:.72rem;border:1px solid var(--line2);border-radius:999px;padding:0 8px;color:var(--muted);vertical-align:1px}.brief .bt.st{border-color:#3d8f6a;color:#7fd6ae}.brief .bt.nt{border-color:#8f7a3d;color:var(--gold2)}.brief .disc{font-size:.82rem;color:var(--muted)}.brief .srcs{margin:6px 0 2px;padding-inline-start:20px;font-size:.78rem;line-height:1.6}.brief .srcs a{color:#9cc8ea;font-family:var(--latin);word-break:break-word}
+.ft .anc{cursor:pointer}.ft .anc path{fill:#c9a0ff;stroke:#fff;stroke-width:1.5}.ft .anc:hover path,.ft .anc:focus-visible path{fill:#e2c9ff}.ft .ancln{stroke:#c9a0ff;stroke-width:1.4;stroke-dasharray:3 3;fill:none;opacity:.8}.ft.dim .anc{opacity:.9}.anct{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.86rem;margin-inline-start:10px;cursor:pointer}.anct input{accent-color:#c9a0ff}ul.ancl{list-style:none;margin:6px 0 4px;padding:0}ul.ancl li{margin:4px 0}.ancb{font:inherit;text-align:start;width:100%;background:rgba(201,160,255,.08);border:1px solid rgba(201,160,255,.45);border-radius:10px;color:var(--fg);padding:6px 10px;cursor:pointer;font-size:.9rem}.ancb b{color:#e2c9ff}
+.nqchip{font:inherit;font-size:.82rem;background:rgba(232,185,100,.14);color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;cursor:pointer}
+.controls input[type=search]{flex:1 1 220px;min-width:0;font:inherit;font-family:var(--latin);direction:ltr;text-align:left;background:var(--bg2);color:var(--fg);border:1.5px solid var(--line2);border-radius:12px;padding:9px 14px}
+select,textarea,input[type=text]{font:inherit;background:var(--bg2);color:var(--fg);border:1.5px solid var(--line2);border-radius:10px;padding:8px 10px;min-width:0}
+.seg{display:inline-flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--gold);padding:6px 14px;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--bg);font-weight:700}
+.btn{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.btn.solid{background:var(--gold);color:var(--bg);font-weight:700}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{color:var(--muted);font-size:.88rem;min-height:1.4em}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.main.wide{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)}
+@media (max-width:880px){.main,.main.wide{grid-template-columns:1fr}}
+.tree{background:var(--panel);border:1.5px solid var(--gold);border-radius:18px;padding:12px 8px;overflow-x:auto;min-height:220px}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree>ul{width:max-content;min-width:100%}
+.tree ul ul{padding-inline-start:20px;border-inline-start:1px dashed var(--line2);margin-inline-start:12px}
+.node{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 6px;border-radius:10px;cursor:pointer}
+.node:hover{background:var(--bg2)}
+.node.sel{background:color-mix(in srgb,var(--c,var(--gold)) 16%,transparent);box-shadow:inset 0 0 0 1.5px var(--c,var(--gold))}
+.node.hit .name{background:color-mix(in srgb,var(--gold) 35%,transparent);border-radius:6px;padding:0 4px}
+.tog{width:24px;height:24px;flex:none;border-radius:50%;border:1.5px solid var(--line2);background:var(--bg2);color:var(--muted);display:grid;place-items:center;font-family:var(--latin);font-size:.85rem;line-height:1;padding:0}
+.tog.leaf{visibility:hidden}
+.name{font-family:var(--latin);direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--c,var(--gold2))}
+.name.top{font-family:var(--display);font-size:1.25rem}
+.skip{font-family:var(--latin);direction:ltr;unicode-bidi:isolate;color:var(--muted);font-size:.8rem}
+.count{font-family:var(--latin);font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal);border-radius:999px;padding:0 9px;font-size:.84rem}
+.age{color:var(--green);font-size:.84rem}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.svgwrap{overflow:auto;max-height:720px;direction:ltr}
+.svgwrap svg{display:block;direction:ltr}
+.svgwrap text{font-family:var(--latin)}
+.svgwrap .ar{font-family:var(--body)}
+.calc{margin-top:16px;background:var(--panel);border:1.5px solid var(--teal);border-radius:18px;padding:14px 16px}
+.calc h2{color:var(--teal);margin-bottom:4px}
+.calc .grid input{font-family:var(--latin);direction:ltr;text-align:left}
+.calc .res{margin-top:10px;background:var(--bg2);border-radius:12px;padding:10px 12px;line-height:1.9}
+.calc .res b{color:var(--gold2)}
+.calc .res .en{color:var(--gold2);font-weight:600;white-space:nowrap}
+.tlnote{color:var(--muted);font-size:.84rem;margin:6px 4px 0}
+.card{background:var(--panel);border:1.5px solid var(--c,var(--line2));border-radius:18px;padding:16px;position:sticky;top:12px}
+.card .crumbs{display:flex;flex-wrap:wrap;gap:4px;direction:ltr;margin:8px 0 12px}
+.card .crumbs button{font-family:var(--latin);font-size:.78rem;background:var(--bg2);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:0 8px}
+.card .big{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 12px}
+.card .big div b{display:block;font-family:var(--latin);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.card .big div span{color:var(--muted);font-size:.85rem}
+.mini{display:flex;flex-direction:column;gap:5px;margin:6px 0 14px}
+.mini .r{display:grid;grid-template-columns:92px 1fr 30px;gap:8px;align-items:center;font-size:.86rem}
+.mini .r .t{height:9px;border-radius:5px;background:var(--bg2);overflow:hidden}
+.mini .r .t i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.mini .r b{font-family:var(--latin);font-weight:500;color:var(--muted);text-align:left}
+.tag{display:inline-block;font-size:.78rem;border-radius:6px;padding:0 7px;margin-inline-end:4px;border:1px solid}
+.tag.deep{color:var(--green);border-color:var(--green)}
+.tag.str{color:var(--teal);border-color:var(--teal)}
+.tag.top{color:var(--violet);border-color:var(--violet)}
+.tag.panel{color:var(--gold2);border-color:var(--gold2)}
+.tag.ff{color:var(--amber);border-color:var(--amber)}
+.tag.other{color:var(--muted);border-color:var(--muted)}
+.names{color:var(--rose);font-size:.9rem}
+.people{display:flex;flex-wrap:wrap;gap:5px 6px;padding:0 38px 6px 6px;min-width:max-content}
+.person{font-size:.84rem;line-height:1.6;background:color-mix(in srgb,var(--c,var(--gold)) 13%,transparent);border:1px solid color-mix(in srgb,var(--c,var(--gold)) 45%,transparent);border-radius:999px;padding:1px 10px;color:var(--fg);white-space:nowrap}
+.person b{color:var(--c,var(--gold2));font-weight:700}
+.person.anon{color:var(--muted);background:transparent;border-style:dashed}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.empty b{display:block;color:var(--gold2);font-size:1.1rem;margin-bottom:6px}
+.mapwrap{position:relative}
+.maptools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 4px 10px}
+.maptools .lab{color:var(--muted);font-size:.86rem;margin-inline-end:2px}
+.lchip{font:inherit;font-family:var(--latin);font-size:.85rem;background:var(--bg2);color:var(--c,var(--fg));border:1.5px solid var(--c,var(--line2));border-radius:999px;padding:2px 11px;cursor:pointer}
+.lchip[aria-pressed="true"]{background:var(--c,var(--gold));color:#0a1724;font-weight:700}
+.lchip.all{--c:var(--muted)}
+#mapB{flex:1 1 220px;max-width:100%;font-family:var(--latin);direction:ltr}
+.map svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.map .gv-p{stroke:var(--line2);stroke-width:1.4;cursor:pointer;transition:fill .35s,stroke .2s}
+.map .gv-p:hover,.map .gv-p:focus{stroke:var(--gold2);stroke-width:2.6;outline:none}
+.map .gv-p.on{stroke:var(--gold2);stroke-width:3.4}
+.map .dn{cursor:pointer}
+.map .dn .ring{transition:stroke-dasharray .5s}
+.map .nm{font-size:22px;fill:var(--fg);font-weight:700;paint-order:stroke;stroke:#0a1724;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.map .nm.z{fill:var(--muted);font-weight:400;font-size:19px}
+.map .cnt{font-family:var(--latin);font-size:22px;font-weight:700;fill:var(--fg);pointer-events:none}
+.map .arc{fill:none;stroke:var(--gold2);stroke-width:2.4;stroke-dasharray:7 9;opacity:.75;animation:flow 1.6s linear infinite;pointer-events:none}
+@keyframes flow{to{stroke-dashoffset:-32}}
+.map .pulse{fill:none;stroke:var(--gold2);stroke-width:2;opacity:0;animation:pulse 2.4s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@media (prefers-reduced-motion:reduce){.map .arc,.map .pulse{animation:none}.map .pulse{display:none}}
+@media (max-width:600px){.map .nm{font-size:34px;stroke-width:7px}.map .nm.z{font-size:27px}.map .cnt{font-size:30px}.map .arc{stroke-width:3.4}.tree:has(.mapwrap){padding:10px 4px}}
+.scale{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin-top:8px}
+.scale i{display:block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(232,184,102,.16),rgba(232,184,102,.85))}
+.plist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:360px;overflow:auto}
+.pi{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg2);border-radius:10px;padding:7px 10px;border-inline-start:3px solid var(--c,var(--line2))}
+.pi b{font-size:.9rem}.pi .s{font-family:var(--latin);font-size:.8rem;color:var(--muted);direction:ltr;white-space:nowrap}
+.pi.anon b{color:var(--muted);font-weight:400}
+.shr{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.shr .btn{font-size:.9rem;padding:6px 12px}
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:var(--gold);color:#0a1724;font-weight:700;border-radius:12px;padding:8px 16px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.goal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+.goal .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.goal b{font-family:var(--display);color:var(--gold2)}
+.goal .k{font-family:var(--latin);color:var(--muted);font-size:.9rem;direction:ltr;unicode-bidi:isolate}
+.goal .tr{height:14px;border-radius:7px;background:var(--bg2);overflow:hidden;margin-top:8px;position:relative}
+.goal .tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 14px rgba(232,184,102,.45);transition:width .8s}
+.feed{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.fc{flex:0 0 210px;scroll-snap-align:start;text-align:start;font:inherit;color:inherit;background:var(--bg2);border:1px solid var(--line2);border-inline-start:3px solid var(--c,var(--gold));border-radius:12px;padding:8px 11px;cursor:pointer}
+.fc:hover{border-color:var(--c,var(--gold))}
+.fc .w{display:flex;justify-content:space-between;gap:6px;font-size:.82rem;color:var(--muted)}
+.fc .new{color:#0a1724;background:var(--gold);border-radius:6px;padding:0 6px;font-weight:700}
+.fc .s{font-family:var(--latin);direction:ltr;text-align:right;font-size:.95rem;margin-top:2px}
+.fc .n{font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fttools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 4px 10px}
+.ftcrumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 4px 10px}.ftcrumb .sep{color:var(--muted)}.crb{font:inherit;font-family:var(--latin);font-size:.82rem;background:var(--bg2);color:var(--fg);border:1px solid var(--line2);border-radius:8px;padding:2px 9px;cursor:pointer}.crb.all{font-family:inherit}.crb.cur{border-color:var(--gold);color:var(--gold2);font-weight:700}.ftback{font:inherit;font-size:.88rem;background:var(--gold);color:#0a1724;border:0;border-radius:999px;padding:4px 13px;font-weight:700;cursor:pointer}.fthint{color:var(--muted);font-size:.84rem;margin:0 4px 10px}.ft .ftup{cursor:pointer}.ft .ftup circle{fill:var(--gold)}.ft .ftup:hover circle{fill:var(--gold2)}.ft .ftup path{stroke:#0a1724;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ft g[tabindex]:focus{outline:none}.ft .nd:focus-visible circle.b{stroke:#fff;stroke-width:3.5}.ft .pr:focus-visible rect{stroke:#fff;stroke-width:2}.ft .ftup:focus-visible circle{stroke:#fff;stroke-width:3}
+.fttools .lab{color:var(--muted);font-size:.86rem}
+.fttools .zb{font:inherit;font-family:var(--latin);width:34px;height:32px;border-radius:9px;background:var(--bg2);color:var(--fg);border:1.5px solid var(--line2);cursor:pointer}
+.fttools input[type=range]{width:110px;accent-color:var(--gold)}
+.ftbox{position:relative;height:min(74vh,880px);overflow:auto;border-radius:12px;background:#0c1c2b;border:1px solid var(--line2);overscroll-behavior:contain;scroll-behavior:auto}
+.ftbox svg{display:block}
+.ftax{position:sticky;top:0;z-index:3;background:linear-gradient(#0c1c2b 72%,rgba(12,28,43,0))}
+.ftera{position:sticky;bottom:0;z-index:3}
+.ft .ln{fill:none;stroke:#7fb6de;stroke-width:2.6;opacity:.55;transition:opacity .25s,stroke .25s,stroke-width .25s}
+.ft .ln.p{stroke:#7fb6de;opacity:.38;stroke-width:2}
+.ft .ln.hl{stroke:var(--gold2);opacity:1;stroke-width:3.4}
+.ft.dim .ln:not(.hl){opacity:.14}
+.ft .nd{cursor:pointer}
+.ft .nd circle.b{transition:r .2s}
+.ft .nd:hover circle.b{stroke:#fff}
+.ft .nl{font-family:var(--latin);font-size:12.5px;fill:#cfe0ef;paint-order:stroke;stroke:#0c1c2b;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.ft .nl .hd{fill:var(--gold2);font-weight:700}
+.nl.s{fill:var(--gold2);font-weight:700}
+.ft .vd{fill:#7fb6de;opacity:.8}
+.ft .vd:hover{fill:var(--gold2);opacity:1}
+.ft .pr{cursor:pointer}
+.ft .pr rect{fill:#122a40;stroke:var(--line2);transition:stroke .2s}
+.ft .pr:hover rect,.ft .pr.hl rect{stroke:var(--gold2)}
+.ft .pr text{font-size:13px;fill:#e9eef4}
+.ft .pr .rg{fill:var(--c,#7fb6de);font-weight:700}
+.ft .hit circle.b{stroke:var(--gold2);stroke-width:4}
+@media (max-width:600px){.ftbox{height:68vh}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;color:var(--muted);margin-top:10px}
+.note{margin-top:18px;color:var(--muted);font-size:.9rem;border-inline-start:3px solid var(--teal);padding-inline-start:12px;max-width:80ch}
+.admin{margin-top:28px;background:var(--bg2);border:1.5px dashed var(--gold);border-radius:18px;padding:18px}
+.admin h2{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat b{font-size:1.3rem}}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+textarea{font-family:var(--latin);direction:ltr;min-height:84px}
+.check{flex-direction:row;align-items:center;gap:8px}
+.rows{margin-top:14px;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--panel);border-radius:10px;padding:8px 10px;font-size:.86rem}
+.row .p{font-family:var(--latin);direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;min-width:0}
+.row .acts{display:flex;gap:6px}
+.mini-btn{background:none;border:1px solid var(--muted);color:var(--muted);border-radius:8px;padding:1px 9px;font-size:.8rem}
+.mini-btn.del{border-color:var(--rose);color:var(--rose)}
+.pending{color:var(--gold2);font-size:.9rem}
+footer{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+footer a{color:var(--teal)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"الجينوم السوري","alternateName":["Syrian Genome","SyrianGenome"],"url":"https://syriangenome.com/"}</script></head>
+<body>
+<div id="app" dir="rtl" lang="ar"></div>
+<script type="application/json" id="data">{"entries":[{"id":"mwkcabtn90ws","path":["J-M172","J-M410","J-CTS7683","J-L26","J-PF5088","J-PF5160","J-L24","J-Z393","J-L25","J-Z7700","J-Z32167","J-Y15611","J-Z44894","J-Z38363","J-Y26741","J-Z38370"],"region":"ريف دمشق","test":"Family Finder","added":"2026-11-17","updated":"2026-11-18","name":"عائلة القففي، وعائلة عز الدين قففي"},{"id":"g57515alp1","path":["G-M201","G-L89","G-L156","G-P15","G-L1259","G-L30","G-CTS574","G-M406","G-PF3299","G-FGC5089","G-M3302","G-FT56871","G-FT56736","G-FT57515"],"region":"حلب","test":"Big Y","name":"الويسات – فخذ الحليسات","added":"2026-11-17"},{"id":"rfta44686hs","path":["R-M207","R-M173","R-M420","R-M459","R-CTS7500","R-CTS5437","R-M515","R-M198","R-M417","R-PF6162","R-Z283","R-Z282","R-Y17491","R-YP4858","R-SK2014","R-FGC64133"],"region":"الحسكة","test":"YSEQ","added":"2026-11-17","updated":"2026-11-22","name":"سميار كمال الدين أوسو – آل حيندو، عشيرة الأومرية"},{"id":"emf65337dm","path":["E-M96","E-CTS9083","E-P147","E-P177","E-P2","E-M215","E-M35","E-V68","E-M78","E-PF2179","E-Z1902","E-V12","E-CTS9007","E-CTS693","E-CTS4004","E-FGC7703","E-CTS3346","E-Z5007","E-CTS6667","E-FT264693","E-MF65337"],"region":"إدلب","test":"Big Y","added":"2026-11-17","updated":"2026-11-18"},{"id":"rft187352id","path":["R-M207","R-M173","R-M420","R-M459","R-CTS7500","R-CTS5437","R-M515","R-M198","R-M417","R-PF6162","R-Z93","R-Z94","R-FT197453","R-Y40","R-YP294","R-FT185047","R-FT187352"],"region":"إدلب","test":"Big Y","added":"2026-11-18"},{"id":"jby69676hs","path":["J-M172","J-M102","J-Z2411","J-Z529","J-M205","J-PF7321","J-FGC88568","J-FT57936","J-FT58039","J-FT57872","J-Y134209","J-BY69676"],"region":"الحسكة","test":"Big Y","name":"سليمان السليمان – قبيلة المحلمية الشيبانية","added":"2026-11-18"},{"id":"jfta83954dz","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-BY527","J-ZS5240","J-ZS5230","J-BY140263","J-FT293439","J-FTA47558","J-FTA47568","J-FTA83954"],"region":"دير الزور","test":"Big Y","name":"أحمد بن محمود النعمان الكبيسي","added":"2026-11-18"},{"id":"lm76alp","path":["L-M20","L-M22","L-M2357","L-M76"],"region":"حلب","test":"أخرى","added":"2026-11-20","name":"البوشيخ من البوشعبان","updated":"2026-11-22"},{"id":"tz19945dm","path":["T-M184","T-L490","T-M70","T-Z19859","T-L131","T-Z19935","T-L446","T-Y6055","T-CTS933","T-CTS10803","T-FT127659","T-Z19890","T-Z19939","T-CTS11984","T-CTS8489","T-PH3117","T-CTS8862","T-Z19945"],"region":"دمشق","test":"YSEQ","added":"2026-11-21","updated":"2026-11-21","name":"عائلة اللحام"},{"id":"lm20rq","path":["L-M20"],"region":"الرقة","test":"YSEQ (رأس السلالة)","name":"شبلي الناصر الحسن / البوجابر","added":"2026-11-21"},{"id":"jfgc1721dm","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC1707","J-FGC1705","J-FGC1721"],"region":"دمشق","test":"YSEQ","name":"عائلة أبو سمرة","added":"2026-11-23"},{"id":"rpf7562hs","path":["R-M207","R-M173","R-M343","R-L754","R-L761","R-L389","R-P297","R-M269","R-PF7562"],"region":"الحسكة","test":"أخرى","added":"2026-11-23"},{"id":"em78alp","path":["E-M96","E-CTS9083","E-P147","E-P177","E-P2","E-M215","E-M35","E-V68","E-M78"],"region":"حلب","test":"أخرى","name":"أحمد زكريا بوادقجي","added":"2026-11-23"},{"id":"gl14hm","path":["G-M201","G-L89","G-L156","G-P15","G-L1259","G-L30","G-CTS574","G-M406","G-PF3299","G-FGC5089","G-FGC5081","G-Y2724","G-FGC5124","G-L14"],"region":"حماة","test":"أخرى","name":"عائلة قطان","added":"2026-11-25"},{"id":"jfgc4453alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC1707","J-FGC1705","J-FGC1721","J-FGC4453"],"region":"حلب","test":"Big Y","name":"معتز غش","added":"2026-11-26"},{"id":"ez5013hm","path":["E-M96","E-CTS9083","E-P147","E-P177","E-P2","E-M215","E-M35","E-Z827","E-L19","E-M81","E-FGC22807","E-CTS4236","E-Z1200","E-PF2548","E-Y8827","E-PF2477","E-CTS6185","E-PF2546","E-Z5009","E-Z5013"],"region":"حماة","test":"Big Y","added":"2026-11-26"},{"id":"jm205id","path":["J-M172","J-M102","J-Z2411","J-Z529","J-M205"],"region":"إدلب","test":"أخرى","name":"عائلة أصفري","added":"2026-11-26"},{"id":"jfgc4708alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"حلب","test":"أخرى","name":"عشيرة البونصير – بني حيي، عيال المعن، قبيلة طيء","added":"2026-11-27"},{"id":"jfgc4708rq","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"الرقة","test":"YSEQ","added":"2026-11-27","name":"فخذ البوغانم – بني حيي، قبيلة طيء"},{"id":"jfgc4708rq2","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"الرقة","test":"YSEQ","name":"البوجدّاع – بني حيي، قبيلة طيء","added":"2026-11-27"},{"id":"jfgc4708al2","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"حلب","test":"YSEQ","name":"فخذ الزبابطة – عشيرة البونصير، بني حيي، قبيلة طيء","added":"2026-11-27"},{"id":"jfgc4708al3","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"حلب","test":"YSEQ","name":"السرداح – عشيرة البونصير، بني حيي، قبيلة طيء","added":"2026-11-27"},{"id":"jfgc4708al4","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"حلب","test":"YSEQ","name":"آل إبراهيم الخليل العلي – البونصير، بني حيي، قبيلة طيء","added":"2026-11-27"},{"id":"jfgc4708al5","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"حلب","test":"YSEQ","name":"آل إبراهيم الحسين الشيخ – عشيرة البونصير، بني حيي، قبيلة طيء","added":"2026-11-27"},{"id":"jft101155alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708","J-ZS5341","J-FT178147","J-FGC82886","J-FGC74016","J-FT101155"],"region":"حلب","test":"YSEQ","name":"سعد الله شامان الخيال العاشق المللي – مشيخة اللهيب","added":"2026-11-27"},{"id":"jm6661dm","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708","J-M6661"],"region":"دمشق","test":"YSEQ","name":"أبو شحاذة نزال الفضلي – عشيرة الفضايلة، بني لام، قبيلة طيء","added":"2026-11-27"},{"id":"jmf217392lt","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-YSC0000076","J-FTB633","J-MF217392"],"region":"اللاذقية","test":"أخرى","name":"عائلة بلّه","added":"2026-11-28"},{"id":"jby207613hs","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708","J-ZS5341","J-BY207613"],"region":"الحسكة","test":"YSEQ","name":"آل عبد الرحمن العساف – أمراء طيء في سوريا","added":"2026-11-28"},{"id":"jfgc4421alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421"],"region":"حلب","test":"YSEQ","name":"عشيرة القوادرة الطائية – جبل الحص","added":"2026-11-28"},{"id":"jfgc1707alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC1707"],"region":"حلب","test":"YSEQ","name":"عشيرة البومانع – جبل الحص","added":"2026-11-28"},{"id":"ev13id","path":["E-M96","E-CTS9083","E-P147","E-P177","E-P2","E-M215","E-M35","E-V68","E-M78","E-PF2179","E-Z1919","E-L618","E-CTS1975","E-PF2252","E-V13"],"region":"إدلب","test":"أخرى","added":"2026-11-30"},{"id":"jftc70095dm","path":["J-M172","J-M102","J-Z2411","J-Z529","J-Z1827","J-Z593","J-M241","J-L283","J-Z622","J-Z600","J-Z2509","J-Z585","J-Z615","J-Z8418","J-Z597","J-FGC64027","J-FGC64043","J-BY46462","J-FGC64028","J-Y81251","J-FTC73258","J-FTC70095"],"region":"دمشق","test":"Big Y","name":"عائلة النادر","added":"2026-11-30"},{"id":"jl26hm","path":["J-M172","J-M410","J-CTS7683","J-L26"],"region":"حمص","test":"أخرى","added":"2026-11-30","name":"محمد دياب"},{"id":"rv3181hm","path":["R-M207","R-M173","R-M343","R-L754","R-L761","R-PF6323","R-PF6289","R-V88","R-PF6343","R-PF6287","R-FGC21056","R-FGC21027","R-FGC21028","R-FGC21009","R-V1589","R-Y8437","R-V3181"],"region":"حمص","test":"Family Finder","name":"الانتماء المتوارث: قبيلة عنزة","added":"2026-11-30"},{"id":"lm27alp","path":["L-M20","L-M22","L-M2357","L-M76","L-M27"],"region":"حلب","test":"أخرى","name":"جمعة الخلف","added":"2026-11-30"},{"id":"jfgc1721rd","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC1707","J-FGC1705","J-FGC1721"],"region":"ريف دمشق","test":"Family Finder","name":"عائلة شبعانية","added":"2026-11-30"},{"id":"jfgc4708qn","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708"],"region":"القنيطرة","test":"YSEQ","name":"الخنيفس – عشيرة الباخات","added":"2026-12-01"},{"id":"jm6661qn","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411","J-FGC4423","J-FGC4708","J-M6661"],"region":"القنيطرة","test":"YSEQ","name":"البحاترة – قبيلة طيء","added":"2026-12-01"},{"id":"jfgc4411qn","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421","J-FGC4416","J-FGC4402","J-FGC4417","J-FGC4720","J-FGC4411"],"region":"القنيطرة","test":"Family Finder","name":"عشيرة الفحيلي – قبيلة طيء","added":"2026-12-01"},{"id":"jz39423dm","path":["J-M172","J-M410","J-CTS7683","J-L26","J-PF5088","J-PF5160","J-L24","J-Z393","J-L25","J-PF4888","J-PF5366","J-PF5383","J-L264","J-FGC5925","J-FGC5947","J-FGC41825","J-Z39423"],"region":"دمشق","test":"Big Y","added":"2026-12-01"},{"id":"jy284818dm","path":["J-M172","J-M410","J-CTS7683","J-L26","J-PF5088","J-PF5125","J-Z2227","J-Z1846","J-Z2231","J-M67","J-Z1847","J-Z7671","J-CTS3261","J-CTS6619","J-Z7675","J-CTS6804","J-Y3612","J-Y6959","J-Y18824","J-FT6314","J-F20274","J-Y284818"],"region":"دمشق","test":"Big Y","added":"2026-12-01"},{"id":"tcts11984alp","path":["T-M184","T-L490","T-M70","T-Z19859","T-L131","T-Z19935","T-L446","T-Y6055","T-CTS933","T-CTS10803","T-FT127659","T-Z19890","T-Z19939","T-CTS11984"],"region":"حلب","test":"YSEQ","name":"آل حاجي الدملخي – مدينة الباب","added":"2026-12-03"},{"id":"rpf7563id","path":["R-M207","R-M173","R-M343","R-L754","R-L761","R-L389","R-P297","R-M269","R-PF7562","R-BY1713","R-PF7563"],"region":"إدلب","test":"Family Finder","name":"عائلة قويدر","added":"2026-12-03"},{"id":"jfgc4474alp","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC1707","J-FGC1705","J-FGC1721","J-FGC1696","J-FGC23310","J-FGC5","J-FGC1","J-FGC2","J-FGC4474"],"region":"حلب","test":"YSEQ","name":"العضيب – آل الجلو، المطيلات، عشيرة النعيم","added":"2026-12-03"},{"id":"jfgc4421alp2","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421"],"region":"حلب","test":"YSEQ","name":"آل حمادة – عشيرة القوادرة الطائية","added":"2026-12-03"},{"id":"jby60502dr","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-PF4874","J-PF4876","J-PF4867","J-FGC12841","J-L829","J-CTS2572","J-BY79662","J-BY124057","J-BY63519","J-BY60502"],"region":"درعا","test":"Big Y","name":"الحطاب","added":"2026-12-03"},{"id":"jl829dr","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-PF4874","J-PF4876","J-PF4867","J-FGC12841","J-L829"],"region":"درعا","test":"Y-37","name":"العثامنة","added":"2026-12-03"},{"id":"jfgc4421alp3","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC1695","J-FGC4415","J-FGC4422","J-FGC4421"],"region":"حلب","test":"YSEQ","name":"فخذ البواسماعيل – عشيرة القوادرة، قبيلة طيء","added":"2026-12-03"},{"id":"jzs6056dr","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-YSC0000076","J-FGC8224","J-FGC8223","J-FGC8240","J-ZS6056"],"region":"درعا","test":"أخرى","name":"آل الفلاح","added":"2026-12-04"},{"id":"ects12227dr","path":["E-M96","E-CTS9083","E-P147","E-P177","E-P2","E-M215","E-M35","E-Z827","E-L19","E-M81","E-FGC22807","E-CTS4236","E-Z1200","E-PF2548","E-Y8827","E-PF2477","E-CTS6185","E-PF2546","E-CTS12227"],"region":"درعا","test":"YSEQ","added":"2026-12-04","name":"عماد الدين المصبح"},{"id":"rby14318dm","path":["R-M207","R-M479","R-P249","R-M124","R-P267","R-FGC12586","R-FGC46676","R-BY14309","R-BY14318"],"region":"دمشق","test":"Big Y","name":"آل ديروان","added":"2026-12-04"},{"id":"tftd72485alp","path":["T-M184","T-L490","T-M70","T-Z19859","T-L454","T-L208","T-CTS931","T-CTS11451","T-Y4119","T-CTS2214","T-BY28451","T-Z709","T-CTS7703","T-CTS8512","T-L906","T-CTS8603","T-CTS6174","T-P77","T-CTS2860","T-Z711","T-Y4956","T-CTS6507","T-FGC80980","T-BY28572","T-BY28589","T-B386","T-FTD72485"],"region":"حلب","test":"YSEQ","name":"فخذ المطايرة – قبيلة النعيم","added":"2026-12-04"},{"id":"tcts6280dm","path":["T-M184","T-L490","T-M70","T-Z19859","T-L454","T-L208","T-CTS931","T-CTS11451","T-Y4119","T-CTS2214","T-BY28451","T-Z709","T-CTS7703","T-CTS8512","T-L906","T-CTS8603","T-CTS6174","T-P77","T-CTS2860","T-Z711","T-Y4956","T-CTS6507","T-FGC80980","T-CTS6280"],"region":"دمشق","test":"أخرى","name":"آل القوتلي","added":"2026-12-04"},{"id":"tph46alp","path":["T-M184","T-L490","T-M70","T-Z19859","T-L131","T-PH141","T-P322","T-PH46"],"region":"حلب","test":"YSEQ","name":"آل الحمامي الطوبجي العرياني","added":"2026-12-04"},{"id":"jl859dz","path":["J-M267","J-CTS12238","J-Z2217","J-L620","J-PF4832","J-L136","J-Z1874","J-P58","J-CTS9721","J-PF4678","J-Z1865","J-Z1853","J-L862","J-PF4843","J-YSC0000235","J-PF4638","J-Z27715","J-YSC0000234","J-L858","J-FGC11","J-FGC7638","J-FGC1722","J-FGC1720","J-FGC1723","J-FGC8712","J-L859"],"region":"دير الزور","test":"Big Y","name":"البوسيد جاسم الحسيني","added":"2026-12-04"},{"id":"dft51782dm","path":["D-F974","D-FT75","D-FT51782"],"region":"دمشق","test":"Big Y","added":"2026-12-05","name":"آل البيطار"},{"id":"gz6554hs","path":["G-M201","G-L89","G-L156","G-P15","G-Z6552","G-Z6647","G-Z6554"],"region":"الحسكة","test":"Y-111","added":"2026-12-05","name":"الحسيني باڤي كال"},{"id":"lby194918hm","path":["L-M20","L-M22","L-M2357","L-M2533","L-M357","L-M2398","L-M2550","L-M2509","L-BY192975","L-BY193223","L-BY194918"],"region":"حماة","test":"Big Y","added":"2026-12-05","name":"آل الشيشكلي"},{"id":"tft252559alp","path":["T-M184","T-L490","T-M70","T-Z19859","T-L454","T-L208","T-CTS931","T-CTS11451","T-Y4119","T-CTS2214","T-BY28451","T-Z709","T-CTS7703","T-CTS8512","T-L906","T-CTS8603","T-CTS6174","T-P77","T-CTS2860","T-Z711","T-Y4956","T-CTS6507","T-FGC80980","T-Y4963","T-HU351","T-HU354","T-FT252559"],"region":"حلب","test":"Big Y","added":"2026-12-08","name":"آل أورفلي – عشيرة الشيخان"},{"id":"lm357dm","path":["L-M20","L-M22","L-M2357","L-M2533","L-M357"],"region":"دمشق","test":"Big Y","added":"2026-12-08"},{"id":"jl70lt","path":["J-M172","J-M410","J-CTS7683","J-L26","J-PF5088","J-PF5160","J-L24","J-Z393","J-L25","J-Z387","J-L70"],"region":"اللاذقية","test":"YSEQ","added":"2026-12-08","name":"عائلة السامرائي – الحميري"},{"id":"jpf5197hm","path":["J-M172","J-M410","J-CTS7683","J-L26","J-PF5088","J-PF5160","J-PF5197"],"region":"حماة","test":"أخرى","added":"2026-12-09","name":"عائلة زعيم"}],"ages":{"G-M201":"نحو 26,000 ق.م · FTDNA","G-L89":"نحو 24,000 ق.م · FTDNA","G-L156":"نحو 20,000 ق.م · FTDNA","G-P15":"نحو 16,000 ق.م · FTDNA","G-L1259":"نحو 16,000 ق.م · FTDNA","G-L30":"نحو 14,000 ق.م · FTDNA","G-CTS574":"نحو 13,000 ق.م · FTDNA","G-M406":"نحو 9,950 ق.م · FTDNA","G-PF3299":"نحو 7,150 ق.م · FTDNA","G-FGC5089":"نحو 6,200 ق.م · FTDNA","G-M3302":"نحو 5,450 ق.م · FTDNA","G-FT56871":"نحو 5,400 ق.م · FTDNA","G-FT56736":"نحو 2,700 ق.م · FTDNA","G-FT57515":"نحو 1,250 ق.م · FTDNA","GHIJK-F1329":"نحو 46,000 ق.م · FTDNA","F-M89":"نحو 46,000 ق.م · FTDNA","CF-P143":"نحو 63,000 ق.م · FTDNA","CT-M168":"نحو 63,000 ق.م · FTDNA","BT-M42":"نحو 86,000 ق.م · FTDNA","A-V221":"نحو 121,000 ق.م · FTDNA","A-V168":"نحو 126,000 ق.م · FTDNA","A-L1098":"نحو 152,000 ق.م · FTDNA","A-PR2921":"نحو 232,000 ق.م · FTDNA","A000-T":"نحو 368,000 ق.م · FTDNA","A0000":"نحو 705,000 ق.م · FTDNA","R-M207":"نحو 25,000 ق.م · FTDNA","R-M173":"نحو 19,000 ق.م · FTDNA","R-M420":"نحو 15,000 ق.م · FTDNA","R-M459":"نحو 12,000 ق.م · FTDNA","R-CTS7500":"نحو 11,000 ق.م · FTDNA","R-CTS5437":"نحو 11,000 ق.م · FTDNA","R-M515":"نحو 9,850 ق.م · FTDNA","R-M198":"نحو 6,500 ق.م · FTDNA","R-M417":"نحو 3,250 ق.م · FTDNA","R-PF6162":"نحو 2,950 ق.م · FTDNA","R-Z283":"نحو 2,800 ق.م · FTDNA","R-Z282":"نحو 2,750 ق.م · FTDNA","R-Y17491":"نحو 2,650 ق.م · FTDNA","R-YP4858":"نحو 1,850 ق.م · FTDNA","R-SK2014":"نحو 1,400 ق.م · FTDNA","R-FGC64133":"نحو 1,200 ق.م · FTDNA","P-P226":"نحو 29,000 ق.م · FTDNA","P-P284":"نحو 33,000 ق.م · FTDNA","P-M45":"نحو 34,000 ق.م · FTDNA","P-P295":"نحو 42,000 ق.م · FTDNA","P-PF5850":"نحو 42,000 ق.م · FTDNA","K-YSC0000186":"نحو 42,000 ق.م · FTDNA","K-M526":"نحو 43,000 ق.م · FTDNA","K-M9":"نحو 43,000 ق.م · FTDNA","IJK-L15":"نحو 44,000 ق.م · FTDNA","HIJK-PF3494":"نحو 45,000 ق.م · FTDNA","E-M96":"نحو 49,000 ق.م · FTDNA","E-CTS9083":"نحو 49,000 ق.م · FTDNA","E-P147":"نحو 48,000 ق.م · FTDNA","E-P177":"نحو 47,000 ق.م · FTDNA","E-P2":"نحو 40,000 ق.م · FTDNA","E-M215":"نحو 33,000 ق.م · FTDNA","E-M35":"نحو 23,000 ق.م · FTDNA","E-V68":"نحو 19,000 ق.م · FTDNA","E-M78":"نحو 12,000 ق.م · FTDNA","E-PF2179":"نحو 11,000 ق.م · FTDNA","E-Z1902":"نحو 11,000 ق.م · FTDNA","E-V12":"نحو 8,300 ق.م · FTDNA","E-CTS9007":"نحو 7,750 ق.م · FTDNA","E-CTS693":"نحو 7,150 ق.م · FTDNA","E-CTS4004":"نحو 6,950 ق.م · FTDNA","E-FGC7703":"نحو 6,850 ق.م · FTDNA","E-CTS3346":"نحو 4,650 ق.م · FTDNA","E-Z5007":"نحو 4,650 ق.م · FTDNA","E-CTS6667":"نحو 2,500 ق.م · FTDNA","E-FT264693":"نحو 2,200 ق.م · FTDNA","E-MF65337":"نحو 2,050 ق.م · FTDNA","DE-M145":"نحو 60,000 ق.م · FTDNA","R-FT187352":"نحو 950 م · FTDNA","R-FT185047":"نحو 950 ق.م · FTDNA","R-YP294":"نحو 1,950 ق.م · FTDNA","R-Y40":"نحو 2,500 ق.م · FTDNA","R-FT197453":"نحو 2,500 ق.م · FTDNA","R-Z94":"نحو 2,550 ق.م · FTDNA","R-Z93":"نحو 2,650 ق.م · FTDNA","J-BY69676":"نحو 850 م · FTDNA","J-Y134209":"نحو 550 ق.م · FTDNA","J-FT57872":"نحو 1,000 ق.م · FTDNA","J-FT58039":"نحو 1,400 ق.م · FTDNA","J-FT57936":"نحو 2,500 ق.م · FTDNA","J-FGC88568":"نحو 3,700 ق.م · FTDNA","J-PF7321":"نحو 3,700 ق.م · FTDNA","J-M205":"نحو 3,900 ق.م · FTDNA","J-Z529":"نحو 13,000 ق.م · FTDNA","J-Z2411":"نحو 13,000 ق.م · FTDNA","J-M102":"نحو 14,000 ق.م · FTDNA","J-M172":"نحو 25,000 ق.م · FTDNA","J-M304":"نحو 27,000 ق.م · FTDNA","IJ-P124":"نحو 38,000 ق.م · FTDNA","J-M267":"نحو 17,000 ق.م · FTDNA","J-CTS12238":"نحو 16,000 ق.م · FTDNA","J-Z2217":"نحو 16,000 ق.م · FTDNA","J-L620":"نحو 13,000 ق.م · FTDNA","J-PF4832":"نحو 12,000 ق.م · FTDNA","J-L136":"نحو 10,000 ق.م · FTDNA","J-Z1874":"نحو 9,250 ق.م · FTDNA","J-P58":"نحو 7,750 ق.م · FTDNA","J-CTS9721":"نحو 7,600 ق.م · FTDNA","J-PF4678":"نحو 6,650 ق.م · FTDNA","J-Z1865":"نحو 5,900 ق.م · FTDNA","J-Z1853":"نحو 4,900 ق.م · FTDNA","J-L862":"نحو 4,100 ق.م · FTDNA","J-PF4843":"نحو 4,000 ق.م · FTDNA","J-YSC0000235":"نحو 3,800 ق.م · FTDNA","J-PF4638":"نحو 3,750 ق.م · FTDNA","J-Z27715":"نحو 3,650 ق.م · FTDNA","J-YSC0000234":"نحو 3,350 ق.م · FTDNA","J-L858":"نحو 2,850 ق.م · FTDNA","J-FGC11":"نحو 2,750 ق.م · FTDNA","J-FGC7638":"نحو 2,600 ق.م · FTDNA","J-FGC1722":"نحو 1,900 ق.م · FTDNA","J-FGC1720":"نحو 1,650 ق.م · FTDNA","J-FGC1723":"نحو 1,250 ق.م · FTDNA","J-FGC1695":"نحو 1,200 ق.م · FTDNA","J-FGC4415":"نحو 1,100 ق.م · FTDNA","J-FGC4422":"نحو 1,050 ق.م · FTDNA","J-BY527":"نحو 900 ق.م · FTDNA","J-ZS5240":"نحو 800 ق.م · FTDNA","J-ZS5230":"نحو 150 ق.م · FTDNA","J-BY140263":"نحو 450 م · FTDNA","J-FT293439":"نحو 850 م · FTDNA","J-FTA47558":"نحو 1,150 م · FTDNA","J-FTA47568":"نحو 1,350 م · FTDNA","J-FTA83954":"نحو 1,550 م · FTDNA","L-M76":"نحو 13,000 ق.م · FTDNA","L-M2357":"نحو 15,000 ق.م · FTDNA","L-M22":"نحو 17,000 ق.م · FTDNA","L-M20":"نحو 22,000 ق.م · FTDNA","LT-L298":"نحو 40,000 ق.م · FTDNA","T-M184":"نحو 26,000 ق.م · FTDNA","T-L490":"نحو 18,000 ق.م · FTDNA","T-M70":"نحو 14,000 ق.م · FTDNA","T-Z19859":"نحو 14,000 ق.م · FTDNA","T-L131":"نحو 10,000 ق.م · FTDNA","T-Z19935":"نحو 9,950 ق.م · FTDNA","T-L446":"نحو 6,900 ق.م · FTDNA","T-Y6055":"نحو 6,750 ق.م · FTDNA","T-CTS933":"نحو 6,100 ق.م · FTDNA","T-CTS10803":"نحو 5,850 ق.م · FTDNA","T-FT127659":"نحو 5,800 ق.م · FTDNA","T-Z19890":"نحو 5,750 ق.م · FTDNA","T-Z19939":"نحو 5,700 ق.م · FTDNA","T-CTS11984":"نحو 2,450 ق.م · FTDNA","T-CTS8489":"نحو 1,950 ق.م · FTDNA","T-PH3117":"نحو 1,850 ق.م · FTDNA","T-CTS8862":"نحو 1,500 ق.م · FTDNA","T-Z19945":"نحو 1,400 ق.م · FTDNA","J-FGC1707":"نحو 650 ق.م · FTDNA","J-FGC1705":"نحو 300 ق.م · FTDNA","J-FGC1721":"نحو 200 ق.م · FTDNA","R-M343":"نحو 17,000 ق.م · FTDNA","R-L754":"نحو 17,000 ق.م · FTDNA","R-L761":"نحو 15,000 ق.م · FTDNA","R-L389":"نحو 15,000 ق.م · FTDNA","R-P297":"نحو 13,000 ق.م · FTDNA","R-M269":"نحو 4,450 ق.م · FTDNA","R-PF7562":"نحو 3,550 ق.م · FTDNA","G-FGC5081":"نحو 6,000 ق.م · FTDNA","G-Y2724":"نحو 5,750 ق.م · FTDNA","G-FGC5124":"نحو 4,600 ق.م · FTDNA","G-L14":"نحو 2,800 ق.م · FTDNA","J-FGC4453":"نحو 1 ق.م · FTDNA","E-Z827":"نحو 22,000 ق.م · FTDNA","E-L19":"نحو 12,000 ق.م · FTDNA","E-M81":"نحو 2,500 ق.م · FTDNA","E-FGC22807":"نحو 2,450 ق.م · FTDNA","E-CTS4236":"نحو 1,750 ق.م · FTDNA","E-Z1200":"نحو 950 ق.م · FTDNA","E-PF2548":"نحو 600 ق.م · FTDNA","E-Y8827":"نحو 600 ق.م · FTDNA","E-PF2477":"نحو 550 ق.م · FTDNA","E-CTS6185":"نحو 450 ق.م · FTDNA","E-PF2546":"نحو 350 ق.م · FTDNA","E-Z5009":"نحو 250 ق.م · FTDNA","E-Z5013":"نحو 100 ق.م · FTDNA","J-FGC4421":"نحو 1,050 ق.م · FTDNA","J-FGC4416":"نحو 600 ق.م · FTDNA","J-FGC4402":"نحو 300 ق.م · FTDNA","J-FGC4417":"نحو 200 ق.م · FTDNA","J-FGC4720":"نحو 50 ق.م · FTDNA","J-FGC4411":"نحو 250 م · FTDNA","J-FGC4423":"نحو 300 م · FTDNA","J-FGC4708":"نحو 350 م · FTDNA","J-ZS5341":"نحو 550 م · FTDNA","J-FT178147":"نحو 750 م · FTDNA","J-FGC82886":"نحو 750 م · FTDNA","J-FGC74016":"نحو 850 م · FTDNA","J-FT101155":"نحو 1,050 م · FTDNA","J-M6661":"نحو 550 م · FTDNA","J-YSC0000076":"نحو 2,500 ق.م · FTDNA","J-FTB633":"نحو 2,150 ق.م · FTDNA","J-MF217392":"نحو 2,050 ق.م · FTDNA","J-BY207613":"نحو 800 م · FTDNA","E-Z1919":"نحو 11,000 ق.م · FTDNA","E-L618":"نحو 7,250 ق.م · FTDNA","E-CTS1975":"نحو 6,900 ق.م · FTDNA","E-PF2252":"نحو 6,850 ق.م · FTDNA","E-V13":"نحو 3,200 ق.م · FTDNA","J-Z1827":"نحو 12,000 ق.م · FTDNA","J-Z593":"نحو 12,000 ق.م · FTDNA","J-M241":"نحو 7,500 ق.م · FTDNA","J-L283":"نحو 3,900 ق.م · FTDNA","J-Z622":"نحو 3,500 ق.م · FTDNA","J-Z600":"نحو 3,300 ق.م · FTDNA","J-Z2509":"نحو 3,250 ق.م · FTDNA","J-Z585":"نحو 3,150 ق.م · FTDNA","J-Z615":"نحو 3,050 ق.م · FTDNA","J-Z8418":"نحو 3,050 ق.م · FTDNA","J-Z597":"نحو 2,600 ق.م · FTDNA","J-FGC64027":"نحو 2,000 ق.م · FTDNA","J-FGC64043":"نحو 1,750 ق.م · FTDNA","J-BY46462":"نحو 1,550 ق.م · FTDNA","J-FGC64028":"نحو 250 ق.م · FTDNA","J-Y81251":"نحو 300 م · FTDNA","J-FTC73258":"نحو 350 م · FTDNA","J-FTC70095":"نحو 550 م · FTDNA","R-PF6323":"نحو 14,000 ق.م · FTDNA","R-PF6289":"نحو 12,000 ق.م · FTDNA","R-V88":"نحو 12,000 ق.م · FTDNA","R-PF6343":"نحو 11,000 ق.م · FTDNA","R-PF6287":"نحو 9,800 ق.م · FTDNA","R-FGC21056":"نحو 8,850 ق.م · FTDNA","R-FGC21027":"نحو 5,600 ق.م · FTDNA","R-FGC21028":"نحو 5,300 ق.م · FTDNA","R-FGC21009":"نحو 5,150 ق.م · FTDNA","R-V1589":"نحو 3,600 ق.م · FTDNA","R-Y8437":"نحو 3,600 ق.م · FTDNA","R-V3181":"نحو 2,950 ق.م · FTDNA","L-M27":"نحو 6,400 ق.م · FTDNA","J-L26":"نحو 14,000 ق.م · FTDNA","J-PF5088":"نحو 14,000 ق.م · FTDNA","J-PF5160":"نحو 14,000 ق.م · FTDNA","J-L24":"نحو 11,000 ق.م · FTDNA","J-Z393":"نحو 8,700 ق.م · FTDNA","J-L25":"نحو 6,750 ق.م · FTDNA","J-PF4888":"نحو 6,450 ق.م · FTDNA","J-PF5366":"نحو 6,000 ق.م · FTDNA","J-PF5383":"نحو 6,000 ق.م · FTDNA","J-L264":"نحو 5,900 ق.م · FTDNA","J-FGC5925":"نحو 5,650 ق.م · FTDNA","J-FGC5947":"نحو 5,600 ق.م · FTDNA","J-FGC41825":"نحو 4,450 ق.م · FTDNA","J-Z39423":"نحو 650 ق.م · FTDNA","J-PF5125":"نحو 14,000 ق.م · FTDNA","J-Z2227":"نحو 12,000 ق.م · FTDNA","J-Z1846":"نحو 12,000 ق.م · FTDNA","J-Z2231":"نحو 11,000 ق.م · FTDNA","J-M67":"نحو 11,000 ق.م · FTDNA","J-Z1847":"نحو 10,000 ق.م · FTDNA","J-Z7671":"نحو 10,000 ق.م · FTDNA","J-CTS3261":"نحو 9,550 ق.م · FTDNA","J-CTS6619":"نحو 6,800 ق.م · FTDNA","J-Z7675":"نحو 6,300 ق.م · FTDNA","J-CTS6804":"نحو 5,900 ق.م · FTDNA","J-Y3612":"نحو 2,250 ق.م · FTDNA","J-Y6959":"نحو 2,100 ق.م · FTDNA","J-Y18824":"نحو 2,000 ق.م · FTDNA","J-FT6314":"نحو 1,900 ق.م · FTDNA","J-F20274":"نحو 1,750 ق.م · FTDNA","J-Y284818":"نحو 1,400 ق.م · FTDNA","J-Z38370":"نحو 4,850 ق.م · FTDNA","J-Y26741":"نحو 5,100 ق.م · FTDNA","J-Z38363":"نحو 5,650 ق.م · FTDNA","J-Z44894":"نحو 5,800 ق.م · FTDNA","J-Y15611":"نحو 6,000 ق.م · FTDNA","J-Z32167":"نحو 6,100 ق.م · FTDNA","J-Z7700":"نحو 6,300 ق.م · FTDNA","J-CTS7683":"نحو 17,000 ق.م · FTDNA","J-M410":"نحو 18,000 ق.م · FTDNA","R-BY1713":"نحو 3,250 ق.م · FTDNA","R-PF7563":"نحو 2,900 ق.م · FTDNA","J-FGC1696":"نحو 100 ق.م · FTDNA","J-FGC23310":"نحو 100 ق.م · FTDNA","J-FGC5":"نحو 100 م · FTDNA","J-FGC1":"نحو 200 م · FTDNA","J-FGC2":"نحو 500 م · FTDNA","J-FGC4474":"نحو 600 م · FTDNA","J-PF4874":"نحو 2,400 ق.م · FTDNA","J-PF4876":"نحو 1,700 ق.م · FTDNA","J-PF4867":"نحو 1,150 ق.م · FTDNA","J-FGC12841":"نحو 1,000 ق.م · FTDNA","J-L829":"نحو 900 ق.م · FTDNA","J-CTS2572":"نحو 700 ق.م · FTDNA","J-BY79662":"نحو 700 ق.م · FTDNA","J-BY124057":"نحو 600 ق.م · FTDNA","J-BY63519":"نحو 150 م · FTDNA","J-BY60502":"نحو 800 م · FTDNA","J-FGC8224":"نحو 2,450 ق.م · FTDNA","J-FGC8223":"نحو 2,400 ق.م · FTDNA","J-FGC8240":"نحو 2,300 ق.م · FTDNA","J-ZS6056":"نحو 2,100 ق.م · FTDNA","E-CTS12227":"نحو 500 م · FTDNA","R-M479":"نحو 13,000 ق.م · FTDNA","R-P249":"نحو 11,000 ق.م · FTDNA","R-M124":"نحو 8,600 ق.م · FTDNA","R-P267":"نحو 7,900 ق.م · FTDNA","R-FGC12586":"نحو 7,750 ق.م · FTDNA","R-FGC46676":"نحو 7,650 ق.م · FTDNA","R-BY14309":"نحو 7,450 ق.م · FTDNA","R-BY14318":"نحو 4,000 ق.م · FTDNA","T-L454":"نحو 10,000 ق.م · FTDNA","T-L208":"نحو 7,150 ق.م · FTDNA","T-CTS931":"نحو 6,800 ق.م · FTDNA","T-CTS11451":"نحو 6,700 ق.م · FTDNA","T-Y4119":"نحو 6,600 ق.م · FTDNA","T-CTS2214":"نحو 6,450 ق.م · FTDNA","T-BY28451":"نحو 6,400 ق.م · FTDNA","T-Z709":"نحو 5,950 ق.م · FTDNA","T-CTS7703":"نحو 5,850 ق.م · FTDNA","T-CTS8512":"نحو 4,400 ق.م · FTDNA","T-L906":"نحو 4,300 ق.م · FTDNA","T-CTS8603":"نحو 3,950 ق.م · FTDNA","T-CTS6174":"نحو 3,950 ق.م · FTDNA","T-P77":"نحو 3,450 ق.م · FTDNA","T-CTS2860":"نحو 2,900 ق.م · FTDNA","T-Z711":"نحو 2,450 ق.م · FTDNA","T-Y4956":"نحو 2,350 ق.م · FTDNA","T-CTS6507":"نحو 2,200 ق.م · FTDNA","T-FGC80980":"نحو 2,150 ق.م · FTDNA","T-CTS6280":"نحو 1,850 ق.م · FTDNA","T-BY28572":"نحو 1,800 ق.م · FTDNA","T-BY28589":"نحو 1,700 ق.م · FTDNA","T-B386":"نحو 1,500 ق.م · FTDNA","T-FTD72485":"نحو 700 ق.م · FTDNA","T-PH141":"نحو 8,150 ق.م · FTDNA","T-P322":"نحو 5,500 ق.م · FTDNA","T-PH46":"نحو 1,500 ق.م · FTDNA","J-FGC8712":"نحو 1,250 ق.م · FTDNA","J-L859":"نحو 500 م · FTDNA","D-F974":"نحو 60,000 ق.م · FTDNA","D-FT75":"نحو 20,000 ق.م · FTDNA","D-FT51782":"نحو 550 ق.م · FTDNA","G-Z6552":"نحو 15,000 ق.م · FTDNA","G-Z6647":"نحو 14,000 ق.م · FTDNA","G-Z6554":"نحو 7,800 ق.م · FTDNA","L-M2533":"نحو 14,000 ق.م · FTDNA","L-M357":"نحو 5,550 ق.م · FTDNA","L-M2398":"نحو 5,450 ق.م · FTDNA","L-M2550":"نحو 4,800 ق.م · FTDNA","L-M2509":"نحو 4,450 ق.م · FTDNA","L-BY192975":"نحو 350 ق.م · FTDNA","L-BY193223":"نحو 500 م · FTDNA","L-BY194918":"نحو 1,750 م · FTDNA","T-Y4963":"نحو 2,050 ق.م · FTDNA","T-HU351":"نحو 1,850 ق.م · FTDNA","T-HU354":"نحو 1,700 ق.م · FTDNA","T-FT252559":"نحو 1,550 ق.م · FTDNA","J-PF5197":"نحو 13,000 ق.م · FTDNA"},"alias":{"J-BY69676":"J-Y134179","G-FT57515":"G-FT57914","J-Z38370":"J-Y146138"}}</script>
+<script id="main">
+(function(){
+const GOVS=["دمشق","ريف دمشق","حلب","حمص","حماة","اللاذقية","طرطوس","إدلب","الرقة","دير الزور","الحسكة","درعا","السويداء","القنيطرة","غير محدد"];
+const TESTS=["Big Y","YSEQ","YSEQ Panel","YSEQ (رأس السلالة)","SNP Pack","Y-111","Y-67","Y-37","Family Finder","أخرى"];
+const DEPTH={"Big Y":"deep","YSEQ":"deep","YSEQ (رأس السلالة)":"top","YSEQ Panel":"panel","SNP Pack":"deep","Y-111":"str","Y-67":"str","Y-37":"str","Family Finder":"ff","فحص جسدي":"ff"};
+const DEPTH_AR={deep:"فحص تحوّرات عميق",top:"تحوّر رأس السلالة فقط",panel:"فحص تحوّرات محددة (Panel)",str:"فحص ماركرات (سلالة متوقعة)",ff:"Family Finder (تحوّرات مؤكدة بعمق متوسط)",other:"أخرى"};
+const COLORS={J:"var(--gold)",E:"var(--teal)",T:"var(--rose)",G:"var(--green)",R:"var(--violet)",I:"var(--amber)",L:"var(--sky)",D:"var(--lime)"};
+const colorOf=l=>COLORS[l]||"var(--muted)";
+const depthOf=t=>DEPTH[t]||"other";
+let DATA;
+try{DATA=JSON.parse(document.getElementById('data').textContent)}catch(e){DATA={entries:[],ages:{}}}
+DATA.entries=DATA.entries||[];DATA.ages=DATA.ages||{};
+let draft=JSON.parse(JSON.stringify(DATA));
+let dirty=false,isAdmin=false,art=null,editId=null;
+const ui={q:"",gov:"",depth:"",view:"time",sel:"",mode:"step",ca:"",cb:"",cr:null};
+const open=new Set();
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.replace(/[^A-Za-z0-9-]/g,'-');
+
+const BACK_PRE="AFKP";
+function majorLetter(n){const i=n.indexOf('-');if(i<0)return '';const p=n.slice(0,i);return p.length===1&&!BACK_PRE.includes(p)?p:''}
+const isBack=n=>!majorLetter(n);
+const BASE=["A0000","A000-T","A-PR2921","A-L1098","A-V168","A-V221","BT-M42","CT-M168"];
+const GHIJK=[...BASE,"CF-P143","F-M89","GHIJK-F1329"];
+const K=[...GHIJK,"HIJK-PF3494","IJK-L15","K-M9"];
+const IJ=[...GHIJK,"HIJK-PF3494","IJK-L15","IJ-P124"];
+const LT=[...K,"LT-L298"];
+const P=[...K,"K-M526","K-YSC0000186","P-PF5850","P-P295","P-M45","P-P284","P-P226"];
+const BB={"R-M207":P,"G-M201":GHIJK,"J-M304":IJ,"I-M170":IJ,"J-M172":[...IJ,"J-M304"],"J-M267":[...IJ,"J-M304"],"T-M184":LT,"L-M20":LT,"E-M96":[...BASE,"DE-M145"],"D-F974":[...BASE,"DE-M145"]};
+function full(p){if(!p||!p.length)return [];
+  let i=0;while(i<p.length&&isBack(p[i]))i++;const core=p.slice(i);if(!core.length)return p;
+  if(BB[core[0]])return [...BB[core[0]],...core];
+  if(i>0){const last=p[i-1];for(const l of Object.values(BB)){const k=l.indexOf(last);if(k>=0)return [...l.slice(0,k+1),...core]}}
+  return p}
+function parsePath(txt){
+  let pref=null;const out=[];
+  for(let raw of txt.split(/\s*(?:>|→|›|»|←|,|،|\n|\|)\s*/)){
+    let s=raw.replace(/\(.*?\)/g,'').replace(/[^A-Za-z0-9-]/g,'');if(!s)continue;
+    if(/^A0+$/i.test(s)){out.push(s.toUpperCase());continue}
+    const k=s.indexOf('-');
+    if(k<0){if(/^[A-Za-z]+[0-9]+$/.test(s)&&pref)out.push(pref+'-'+s.toUpperCase());continue}
+    let pre=s.slice(0,k);if(/^[A-Za-z][0-9][0-9A-Za-z]*$/.test(pre))pre=pre[0];
+    pre=pre.toUpperCase();out.push(pre+'-'+s.slice(k+1).toUpperCase());if(!isBack(pre+'-x'))pref=pre;
+  }
+  if(out.length>1&&isBack(out[out.length-1])&&!isBack(out[0]))out.reverse();
+  return out;
+}
+function filtered(){return DATA.entries.filter(e=>(!ui.gov||e.region===ui.gov)&&(!ui.depth||depthOf(e.test)===ui.depth))}
+function build(entries){
+  const root={name:'',kids:new Map(),total:0,direct:0,regions:{},tests:{},names:[],people:[]};
+  for(const e of entries){
+    const chain=full(e.path);if(!chain.length)continue;let n=root;
+    for(const key of chain){
+      if(!n.kids.has(key)){const L=majorLetter(key);n.kids.set(key,{name:key,letter:L,top:!!L&&majorLetter(n.name||'')!==L,kids:new Map(),total:0,direct:0,regions:{},tests:{},names:[],people:[],parent:n});}
+      n=n.kids.get(key);n.total++;
+      n.regions[e.region]=(n.regions[e.region]||0)+1;
+      const d=depthOf(e.test);n.tests[d]=(n.tests[d]||0)+1;
+    }
+    n.direct++;const shown=e.name&&!e.hideName?e.name:'';if(shown)n.names.push(shown);n.people.push({name:shown,region:e.region});
+  }
+  /* start the drawing at the oldest shared ancestor of everyone shown */
+  let top=root;
+  while(top.kids.size===1){const c=[...top.kids.values()][0];if(!isBack(c.name)||c.direct||c.kids.size!==1){top=c;break}top=c}
+  return {name:'',kids:top===root?root.kids:new Map([[top.name,top]]),full:root,top:top===root?null:top};
+}
+const sorted=m=>[...m.values()].sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+function pathKey(n){const p=[];while(n&&n.name){p.unshift(n.name);n=n.parent}return p.join('>')}
+function ancestry(n){const p=[];while(n&&n.name){p.unshift(n);n=n.parent}return p}
+/* fold a run of single-child steps into one row */
+function chainOf(n){return [n]}
+function matches(n,q){if(!q)return false;const s=(n.name+' '+((DATA.alias||{})[n.name]||'')).toUpperCase();return s.includes(q)||s.replace(/^[A-Z]+-/,'').includes(q.replace(/^[A-Z]+-/,''))}
+function findAll(root,pred){const out=[];(function w(n){for(const c of n.kids.values()){if(pred(c))out.push(c);w(c)}})(root);return out}
+
+function rowHTML(n){
+  const chain=chainOf(n),last=chain[chain.length-1],key=pathKey(last),has=last.kids.size>0,isOpen=open.has(key);
+  const hit=chain.some(c=>matches(c,ui.q));const sel=chain.some(c=>pathKey(c)===ui.sel);
+  const label=chain.length>2?`${esc(chain[0].name)} <span class="skip">› ${chain.length-2} ›</span> ${esc(last.name)}`:chain.map(c=>esc(c.name)).join(' <span class="skip">›</span> ');
+  const age=DATA.ages[last.name]?`<span class="age">${esc(DATA.ages[last.name])}</span>`:'';
+  let h=`<li><div class="node${hit?' hit':''}${sel?' sel':''}" style="--c:${colorOf(n.letter)}" data-k="${esc(key)}" role="button" tabindex="0">`+
+    `<button type="button" class="tog${has?'':' leaf'}" aria-label="${isOpen?'طيّ':'توسيع'}" aria-expanded="${isOpen}" data-t="${esc(key)}">${isOpen?'−':'+'}</button>`+
+    `<span class="name${n.top?' top':''}">${label}</span><span class="count">${last.total}</span>${age}</div>`+
+    (last.people.length?`<div class="people" style="--c:${colorOf(n.letter)}">${last.people.slice().sort((x,y)=>(y.name?1:0)-(x.name?1:0)).map(p=>p.name?`<span class="person"><b>${esc(p.name)}</b> · ${esc(p.region)}</span>`:`<span class="person anon">📍 ${esc(p.region)}</span>`).join('')}</div>`:'');
+  if(has&&isOpen)h+=`<ul>${sorted(last.kids).map(rowHTML).join('')}</ul>`;
+  return h+'</li>';
+}
+
+function onPath(key){return !!ui.sel&&(ui.sel===key||ui.sel.startsWith(key+'>'))}
+function inFocus(key){return !ui.sel||onPath(key)||key.startsWith(ui.sel+'>')}
+function nodeByKey(key,r){let n=(r||build(filtered())).full;for(const p of key.split('>')){n=n&&n.kids.get(p)}return n||null}
+function openRun(key){let n=nodeByKey(key);if(!n){open.add(key);return}open.add(pathKey(n));
+  while(n.kids.size===1&&!n.direct){n=[...n.kids.values()][0];open.add(pathKey(n));}}
+function bpOf(name){const a=DATA.ages[name];if(!a)return null;const m=a.match(/([\d,]+)\s*(ق\.م|م)/);if(!m)return null;
+  const v=+m[1].replace(/,/g,'');return m[2]==='م'?2026-v:2026+v}
+function tlHTML(root){
+  /* time-scaled tree: height = FTDNA age on a log scale; each participant gets his own line down to today, like FTDNA's time tree */
+  const nodes=[],testers=[];let leaves=0;const dx=118;
+  function lay(n,d,par){const o={n,d,par,kids:[],tes:[],bp:bpOf(n.name)};nodes.push(o);const xs=[];
+    for(const k of sorted(n.kids)){const c=lay(k,d+1,o);o.kids.push(c);xs.push(c.x)}
+    for(const p of n.people){const t={p,o,x:leaves++*dx};o.tes.push(t);testers.push(t);xs.push(t.x)}
+    if(!xs.length)xs.push(leaves++*dx);
+    o.x=(Math.min(...xs)+Math.max(...xs))/2;return o}
+  sorted(root.kids).forEach(k=>lay(k,0,null));
+  const aged=nodes.filter(o=>o.bp);if(!aged.length)return '<div class="empty"><b>لا أعمار كافية بعد</b>أضف أعمار الفروع لتظهر الشجرة الزمنية.</div>';
+  const maxBP=Math.max(...aged.map(o=>o.bp))*1.08,minBP=Math.min(...aged.map(o=>o.bp))*0.82;
+  const top=40,ph=760,L=Math.log10;const yOf=bp=>top+(L(maxBP)-L(bp))/(L(maxBP)-L(minBP))*ph;
+  /* fill missing ages: interpolate toward an aged descendant, else hang just below the last aged ancestor */
+  function firstAgedDesc(o){let best=null;(function w(c){for(const k of c.kids){if(k.bp){if(!best||k.bp>best.bp)best={o:k,bp:k.bp}}else w(k)}})(o);return best}
+  for(const o of nodes){if(o.bp){o.y=yOf(o.bp);continue}
+    let a=o.par,steps=1;while(a&&!a.bp){a=a.par;steps++}
+    const dsc=firstAgedDesc(o);const ay=a?yOf(a.bp):top;
+    if(dsc){let s2=dsc.o.d-o.d;o.y=ay+(yOf(dsc.bp)-ay)*steps/(steps+s2);o.est=true}
+    else{o.y=(o.par?o.par.y:ay)+24;o.none=true}}
+  const yNow=Math.max(top+ph,...nodes.map(o=>o.y))+70;
+  const lab=t=>{const out=[];if(t.p.name)for(const ln of wrapName(t.p.name,16))out.push(['n',ln]);out.push(['r',t.p.region]);return out};
+  const W=Math.max(leaves*dx,dx)+150,H=yNow+Math.max(0,...testers.map(t=>lab(t).length))*15+50,ox=110+dx/2;let s='';
+  const LM=[[2026+9600,'بداية الزراعة في المشرق'],[2026+3300,'بداية العصر البرونزي'],[2026-610,'ظهور الإسلام']].filter(([b])=>b<=maxBP&&b>=minBP);
+  for(const v of [200000,100000,50000,20000,10000,5000,2000,1000]){if(v>maxBP||v<minBP)continue;const y=yOf(v);if(LM.some(([b])=>(y-yOf(b))>-30&&(y-yOf(b))<64))continue;
+    s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#2a4b66" stroke-dasharray="3 5"/><text class="ar" x="6" y="${y-5}" font-size="11.5" fill="#9fb1c4" text-anchor="start">قبل ${v.toLocaleString('en-US')} سنة</text>`}
+  for(const [bp,l] of LM){const y=yOf(bp);
+    s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#e8b866" stroke-opacity=".45" stroke-dasharray="8 4"/><text class="ar" x="6" y="${y+15}" font-size="11.5" fill="#e8b866" text-anchor="start">${l}</text>`}
+  s+=`<line x1="0" x2="${W}" y1="${yNow}" y2="${yNow}" stroke="#56cede" stroke-opacity=".5"/><text class="ar" x="6" y="${yNow-6}" font-size="11.5" fill="#56cede" text-anchor="start">اليوم</text>`;
+  for(const o of nodes)for(const k of o.kids){const on=onPath(pathKey(k.n)),dim=!inFocus(pathKey(k.n));
+    s+=`<path d="M${o.x+ox} ${o.y} H${k.x+ox} V${k.y}" fill="none" stroke="${colorOf(k.n.letter||o.n.letter)}" stroke-width="${on?3.5:2}" stroke-opacity="${dim?.25:.75}"${k.none?' stroke-dasharray="4 4"':''}/>`}
+  for(const t of testers){const o=t.o,key=pathKey(o.n),on=onPath(key)||ui.sel===key,dim=!inFocus(key),c=colorOf(o.n.letter),x0=o.x+ox,x1=t.x+ox,ym=(o.y+yNow)/2;
+    s+=`<g data-k="${esc(key)}" data-g="1" style="cursor:pointer" opacity="${dim?.35:1}"><path d="M${x0} ${o.y} C${x0} ${ym} ${x1} ${ym} ${x1} ${yNow}" fill="none" stroke="${c}" stroke-width="${on?3:1.8}" stroke-opacity=".7"/>`+
+      `<circle cx="${x1}" cy="${yNow}" r="7" fill="${c}" stroke="#0a1724" stroke-width="2"/>`+
+      lab(t).map(([k,ln],i)=>`<text class="ar" x="${x1}" y="${yNow+24+i*15}" font-size="${k==='n'?11.5:12}" text-anchor="middle" fill="${k==='n'?'#e278aa':'#56cede'}" font-weight="${k==='n'?700:400}">${esc(ln)}</text>`).join('')+`</g>`}
+  const placed=[],hitBox=(bx)=>placed.some(p=>bx[0]<p[2]&&p[0]<bx[2]&&bx[1]<p[3]&&p[1]<bx[3]);
+  const putLabel=(x,y,r,ty,fs,txt)=>{const w=txt.length*fs*0.6,lx=x+r+5;let dy=0;
+    for(const k of [0,-1,1,-2,2,-3,3,-4,4,-5,5,-6,6]){const d=k*(fs+2),bx=[lx,ty+d-fs,lx+w,ty+d+2];if(!hitBox(bx)){dy=d;placed.push(bx);break}}
+    return dy};
+  const isBig=o=>!o.kids.length||o.kids.length+o.tes.length>1||o.n.top;
+  const rOf=o=>isBig(o)?Math.min(13,6+Math.sqrt(o.n.total)*2.4):4;
+  for(const o of nodes)if(isBig(o)){const rr=rOf(o),cx=o.x+ox;placed.push([cx-rr,o.y-rr,cx+rr,o.y+rr])}
+  /* pass 1: labels of branching nodes, to the right of their circle */
+  for(const o of nodes)if(isBig(o)){const leaf=!o.kids.length,fs=o.n.top?14:11;o.fs=fs;o.ty=leaf?o.y+4:o.y-5;o.dy=putLabel(o.x+ox,o.y,rOf(o),o.ty,fs,o.n.name)}
+  /* horizontal connectors are obstacles for the small labels */
+  for(const o of nodes)for(const k of o.kids){const a=Math.min(o.x,k.x)+ox,b=Math.max(o.x,k.x)+ox;if(b-a>1)placed.push([a,o.y-2,b,o.y+2])}
+  /* pass 2: every unbranched SNP gets its name, stacked in order to the left of its line */
+  let under='',over='';const done=new Set(),FS=9.5,STEP=FS+2;
+  for(const o of nodes){if(isBig(o)||done.has(o)||(o.par&&!isBig(o.par)))continue;
+    const ch=[];let c=o;while(c&&!isBig(c)){ch.push(c);done.add(c);c=c.kids[0]}
+    let prev=-1e9;
+    for(const u of ch){const x=u.x+ox,w=u.n.name.length*FS*0.6,rx=x-9;let ly=Math.max(u.y+3,prev+STEP),n=0;
+      while(n++<60&&hitBox([rx-w,ly-FS,rx,ly+2]))ly+=STEP;
+      placed.push([rx-w,ly-FS,rx,ly+2]);prev=ly;
+      const key=pathKey(u.n),sel=key===ui.sel,dim=!inFocus(key),hit=matches(u.n,ui.q);
+      if(Math.abs(ly-3-u.y)>2.5)under+=`<line x1="${x}" y1="${u.y}" x2="${rx+1}" y2="${ly-3}" stroke="#8fa3b8" stroke-width=".7" opacity="${dim?.25:.6}"/>`;
+      over+=`<g data-k="${esc(key)}" data-g="1" style="cursor:pointer" opacity="${dim?.35:1}"><text x="${rx}" y="${ly}" font-size="${FS}" text-anchor="end" fill="${hit||sel?'#f6d696':'#8fa3b8'}">${esc(u.n.name)}</text></g>`}}
+  s+=under;
+  for(const o of nodes){const key=pathKey(o.n),sel=key===ui.sel,dim=!inFocus(key),hit=matches(o.n,ui.q),c=colorOf(o.n.letter),leaf=!o.kids.length;
+    const big=isBig(o),x=o.x+ox,y=o.y,r=rOf(o);
+    s+=`<g data-k="${esc(key)}" data-g="1" style="cursor:pointer" opacity="${dim?.35:1}"><circle cx="${x}" cy="${y}" r="${r+6}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}" fill="${o.none||o.est?'#0a1724':c}" stroke="${sel?'#f6d696':c}" stroke-width="${sel?3:1.6}"/>`;
+    if(big){s+=`<text x="${x}" y="${y+4}" font-size="10" text-anchor="middle" fill="${o.none||o.est?c:'#0a1724'}" font-weight="700">${o.n.total}</text>`;
+      if(o.dy)s+=`<line x1="${x+r}" y1="${y}" x2="${x+r+4}" y2="${o.ty+o.dy-o.fs*0.35}" stroke="#8fa3b8" stroke-width=".7" opacity=".7"/>`;
+      s+=`<text x="${x+r+5}" y="${o.ty+o.dy}" font-size="${o.fs}" fill="${hit||sel?'#f6d696':leaf?'#e9eef4':'#c9d6e3'}" font-weight="${o.n.top||leaf?700:500}">${esc(o.n.name)}</text>`}
+    s+='</g>'}
+  s+=over;
+  const hasNone=nodes.some(o=>o.none);
+  return `<div class="svgwrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="الشجرة الزمنية للسلالات">${s}</svg></div>
+  <p class="tlnote">الارتفاع يمثّل العمر التقديري لكل فرع بحسب FTDNA، على مقياس لوغاريتمي يفسح للفروع الحديثة، ولكل مشارك خطّه حتى اليوم.${hasNone?' الخطوط المتقطّعة لفروع لم نُضف أعمارها بعد.':''} اضغط أي نقطة لعرض بطاقتها.</p>`;
+}
+function wrapName(t,w){const out=[];let cur='';for(const word of t.split(/\s+/)){if(cur&&(cur+' '+word).length>w){out.push(cur);cur=word}else cur=cur?cur+' '+word:word}if(cur)out.push(cur);return out}
+function namesSVG(n,x,y){const named=n.people.filter(p=>p.name);let s='',dy=0;
+  for(const p of named){for(const ln of wrapName(p.name,16)){s+=`<text class="ar" x="${x}" y="${y+dy}" font-size="11.5" text-anchor="middle" fill="#e278aa" font-weight="700">${esc(ln)}</text>`;dy+=15}dy+=4}
+  return {s,h:dy}}
+function svgHTML(root){
+  /* top-down family-tree layout: root at the top, each opened branch drops one row */
+  const rows=[];let leaves=0,maxD=0;const dx=128,dy=78;
+  function lay(n,d){
+    const chain=chainOf(n),last=chain[chain.length-1];maxD=Math.max(maxD,d);
+    const kids=open.has(pathKey(last))?sorted(last.kids):[];const node={n,last,chain,d,kids:[]};
+    if(!kids.length){node.x=leaves++*dx}else{kids.forEach(k=>node.kids.push(lay(k,d+1)));node.x=(node.kids[0].x+node.kids[node.kids.length-1].x)/2}
+    rows.push(node);return node;
+  }
+  sorted(root.kids).forEach(k=>lay(k,0));
+  const W=Math.max(leaves*dx,dx)+40,ox=20+dx/2,oy=30;let s='',extra=0;
+  for(const r of rows){for(const k of r.kids){const x1=r.x+ox,y1=r.d*dy+oy+34,x2=k.x+ox,y2=k.d*dy+oy-16,ym=y2-10;
+    const on=onPath(pathKey(k.last)),dim=!inFocus(pathKey(k.last));s+=`<path d="M${x1} ${y1} V${ym} H${x2} V${y2}" fill="none" stroke="${colorOf(k.n.letter||r.n.letter)}" stroke-opacity="${dim?.22:on?1:.6}" stroke-width="${on?3.5:2}"/>`}}
+  for(const r of rows){const x=r.x+ox,y=r.d*dy+oy,rad=Math.min(15,8+Math.sqrt(r.last.total)*2),key=pathKey(r.last),sel=key===ui.sel,hit=matches(r.last,ui.q);
+    const closed=r.last.kids.size&&!open.has(key);
+    s+=`<g data-k="${esc(key)}" data-g="1" style="cursor:pointer" opacity="${inFocus(key)?1:.4}"><circle cx="${x}" cy="${y}" r="${rad}" fill="${colorOf(r.n.letter)}" fill-opacity="${sel?1:.8}" stroke="${sel?'#f6d696':'#0a1724'}" stroke-width="${sel?3:1.5}"/>`+
+      `<text x="${x}" y="${y+4}" font-size="11" text-anchor="middle" fill="#0a1724" font-weight="700">${r.last.total}</text>`+
+      `<text x="${x}" y="${y+rad+16}" font-size="${r.n.top?17:12.5}" text-anchor="middle" fill="${hit?'#f6d696':'#e9eef4'}" font-weight="${hit||sel?700:500}">${esc(r.last.name)}</text>`+
+      (closed?`<text x="${x+rad+4}" y="${y-rad+2}" font-size="11" text-anchor="middle" fill="#9fb1c4">＋${r.last.kids.size}</text>`:'')+(!r.kids.length?(()=>{const m=namesSVG(r.last,x,y+rad+33);extra=Math.max(extra,m.h);return m.s})():'')+`</g>`}
+  const H=(maxD+1)*dy+40+extra;return `<div class="svgwrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="رسم شجرة السلالات">${s}</svg></div>`;
+}
+
+const BRIEF={"src":{"laz22":{"t":"Lazaridis et al., The genetic history of the Southern Arc, Science","y":2022,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10064553/"},"sah21":{"t":"Sahakyan et al., Origin and diffusion of human Y chromosome haplogroup J1-M267, Scientific Reports","y":2021,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7987999/"},"agd23":{"t":"Agdzhoyan et al., Origins of East Caucasus Gene Pool… Y-Chromosome Data, Genes","y":2023,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10530682/"},"laz16":{"t":"Lazaridis et al., Genomic insights into the origin of farming in the ancient Near East, Nature","y":2016,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5003663/","old":1},"har18":{"t":"Harney et al., Ancient DNA from Chalcolithic Israel…, Nature Communications","y":2018,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6102297/"},"sol17":{"t":"Solé-Morata et al., Whole Y-chromosome sequences reveal an extremely recent origin of… E-M183 (M81), Scientific Reports","y":2017,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5698413/"},"nar19":{"t":"Narasimhan et al., The formation of human populations in South and Central Asia, Science","y":2019,"u":"https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/2019_Science_NarasimhanPatterson_CentralSouthAsia_1.pdf"},"dat18":{"t":"D'Atanasio et al., The peopling of the last Green Sahara…, Genome Biology","y":2018,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5809971/"},"gru12":{"t":"Grugni et al., Ancient Migratory Events in the Middle East… Modern Iranians, PLoS ONE","y":2012,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC3399854/","old":1},"hab19":{"t":"Haber et al., A rare deep-rooting D0 African Y-chromosomal haplogroup and its implications for the expansion of modern humans out of Africa, Genetics","y":2019,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6707464/"}},"b":{"J-M304":{"h":"السلالة J","p":[["تصنيف الشجرة","تنقسم إلى فرعين كبيرين: J1 ‏(J-M267) وJ2 ‏(J-M172)، وكلاهما حاضر بين مشاركينا."],["دراسة","في الأناضول خلال العصرين النحاسي والبرونزي كانت J وG أكثر السلالات الأبوية شيوعًا بين العينات الأثرية، ويرجّح الباحثون أن ازدياد J هناك رافق انتشار أصلٍ قادم من صيّادي القوقاز."]],"s":["laz22"]},"J-M267":{"h":"السلالة J1","p":[["دراسة","تقدّر دراسة حديثة عمر J1 بنحو 20 ألف سنة (بين 16 و24 ألفًا)، وترجّح نشأتها في منطقة تشمل شمال غرب إيران والقوقاز والمرتفعات الأرمنية وشمال الرافدين."],["دراسة","شهدت J1 توسّعها الأكبر في العصور النحاسية والبرونزية والحديدية. ويربط الباحثون ذلك احتمالًا بانتشار الرعي في البيئات الجافة وباللغات الأفروآسيوية، مع تأكيدهم أن هذا التفسير غير محسوم."],["دراسة","وخلصت الدراسة إلى أن انتشار الإسلام لم يغيّر توزيع J1 في غرب آسيا تغييرًا كبيرًا."]],"s":["sah21"]},"J-P58":{"h":"الفرع J1-P58","p":[["دراسة","ظهر هذا الفرع في مطلع الهولوسين قبل نحو 9,500 سنة، والأرجح أنه بدأ يتفرّع في منطقة تضمّ شبه الجزيرة العربية والمشرق وجنوب الرافدين."]],"s":["sah21"]},"J-L858":{"h":"الفرع J1-L858","p":[["دراسة","يضمّ هذا الفرع أكثر من نصف حاملي J1 في عينة الدراسة (نحو 56%)، ونحو 80% منهم من شبه الجزيرة العربية والمشرق وجنوب الرافدين ومصر."]],"s":["sah21"]},"J-M172":{"h":"السلالة J2","p":[["دراسة","تُرجَّح نشأة J2 في غرب آسيا، حيث يبلغ تنوّعها أقصاه."],["تصنيف الشجرة","ينتمي مشاركونا إلى فرعيها الكبيرين: J2a ‏(J-M410) وJ2b ‏(J-M102)."]],"s":["agd23"]},"E-M96":{"h":"السلالة E","p":[["دراسة","حمل النطوفيون، وهم صيّادو المشرق قبل الزراعة، وخلفاؤهم من مزارعي العصر الحجري الحديث في المشرق، السلالة E، وهي سلالة يُرجَّح أصلها الأفريقي."],["دراسة","وتؤكد دراسة لاحقة أن E كانت الغالبة على سكان المشرق في العصر الحجري الحديث وما قبله."],["تصنيف الشجرة","كل فروعنا من E1b1b ‏(E-M215)، ومنها E-M78 وفرعه V13، والفرع M81."]],"s":["laz16","har18"]},"E-M81":{"h":"الفرع E-M81","p":[["دراسة","هو أكثر السلالات الأبوية شيوعًا في شمال أفريقيا. وتصف دراسة 2017 نشأته بأنها حديثة جدًا، قبل 2,000 إلى 3,000 سنة، وترجّح أنها كانت في شمال غرب أفريقيا."],["ملاحظة","هذا التقدير أحدث من عمر M81 في شجرة FTDNA (نحو 2,500 ق.م)، والتقديرات تختلف عادةً باختلاف العينات وطرق الحساب."]],"s":["sol17"]},"R-M207":{"h":"السلالة R","p":[["تصنيف الشجرة","تنقسم إلى فرعين: R1 ‏(R-M173)، ومنه R1a وR1b، وR2 ‏(R-M479). ولدينا مشاركون من R1a وR1b (ومنه الفرع V88) وR2."]],"s":[]},"R-M198":{"h":"السلالة R1a","p":[["دراسة","حمل جميع الذكور المدروسين من سهوب آسيا الوسطى في العصر البرونزي الأوسط والمتأخر الفرع R1a-Z93، وهو الفرع نفسه الذي وصل مع أصل السهوب إلى جنوب آسيا."],["تصنيف الشجرة","لدينا عينتان من فرعين مختلفين: Z93 وZ282."]],"s":["nar19"]},"R-M343":{"h":"السلالة R1b","p":[["دراسة","لم يُعثر على أي كروموسوم من R-M269 بين عينات الأناضول الأثرية في العصرين النحاسي والبرونزي، بينما ارتبط فرعه R-Z2103 بثقافة اليمنايا في السهوب."],["دراسة","ووُجد فرع آخر من R1b، هو R-V1636، في موقع أرسلان تبه شرق الأناضول في العصر النحاسي المتأخر."]],"s":["laz22"]},"R-V88":{"h":"الفرع R1b-V88","p":[["دراسة","ترجّح دراسة 2018 نشأة V88 في أوروبا قبل نحو 12 ألف سنة، ثم وصوله إلى الصحراء الكبرى قبل نحو 8 آلاف سنة عبر شمال شرق أفريقيا لا عبر الجزيرة العربية، وتوسّعه في فترة «الصحراء الخضراء»."]],"s":["dat18"]},"L-M20":{"h":"السلالة L","p":[["تصنيف الشجرة","L شقيقة T، ويلتقيان في الجد LT-L298 قبل نحو 40,000 ق.م بحسب FTDNA."],["دراسة","في دراسة على الإيرانيين ظهرت L بنسب صغيرة (الفرع L1-M76 نحو 1.8%)، وكانت من السلالات التي تميّز سكان جنوب آسيا عن سكان الشرق الأدنى."],["ملاحظة","لم نعتمد بعد دراسة حديثة مخصّصة لأصل L، لذلك نكتفي بما سبق."]],"s":["gru12"]},"G-M201":{"h":"السلالة G","p":[["دراسة","كانت G أكثر السلالات الأبوية بين مزارعي العصر الحجري الحديث في منطقة مرمرة شمال غرب الأناضول (10 من 18 فردًا). وبحلول العصر النحاسي صارت G وJ منتشرتين في عموم الأناضول، لكلٍّ منهما 10 من 28 ذكرًا."]],"s":["laz22"]},"T-M184":{"h":"السلالة T","p":[["دراسة","في كهف بقيعين بالجليل، من العصر النحاسي، حمل تسعة من عشرة رجال السلالة T، وهي سلالة يُعتقد أنها تنوّعت في الشرق الأدنى، بينما كانت E غالبة على سكان المشرق قبلهم."],["تصنيف الشجرة","عيناتنا من الفرع T1a ‏(T-M70)."]],"s":["har18"]},"D-FT75":{"h":"الفرع D2 (D0)","p":[["دراسة","عُرف هذا الفرع النادر أولًا باسم D0 لدى ثلاثة رجال من نيجيريا. وتقدّر الدراسة انفصاله عن بقية السلالة D قبل نحو 71 ألف سنة، وترجّح أن السلالة الأم DE نشأت في أفريقيا وبقي فيها D0 وE."],["تصنيف الشجرة","تسمّيه FTDNA اليوم D2 ‏(D-FT75)، وحاملوه المعروفون قلّة نادرة."],["ملاحظة","عينة آل البيطار هي أول عينة سورية من هذا الفرع في شجرتنا."]],"s":["hab19"]}}};
+const LPAGE={"J-M267": "j1.html", "J-M172": "j2.html", "E-M96": "e.html", "R-M198": "r1a.html", "R-M343": "r1b.html", "L-M20": "l.html", "G-M201": "g.html", "T-M184": "t.html"};
+function lpageOf(node){let n=node;while(n&&n.name){if(LPAGE[n.name])return [n.name,LPAGE[n.name]];n=n.parent}return null}
+const bidiLat=h=>h.replace(/(^|[^&#\w])([A-Z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*)/g,(m,p,w)=>p+'<bdi>'+w+'</bdi>');
+function briefHTML(node){let n=node,inh=0;while(n&&n.name&&!BRIEF.b[n.name]){n=n.parent;inh=1}if(!n||!n.name)return'';
+  const b=BRIEF.b[n.name];
+  return `<details class="brief"${inh?'':' open'}><summary>📖 ${inh?'عن ':''}${esc(b.h)}${inh?` <span class="hint">(السلالة الأعلى: <bdi class="en">${esc(n.name)}</bdi>)</span>`:''}</summary>
+  ${b.p.map(([t,x])=>`<p><span class="bt${t==='دراسة'?' st':t==='ملاحظة'?' nt':''}">${esc(t)}</span> ${bidiLat(esc(x))}</p>`).join('')}
+  <p class="disc">السلالة الأبوية خطّ واحد من آلاف الأجداد، ولا تحدّد وحدها القومية ولا اللغة ولا النسب.</p>
+  ${(()=>{const lp=lpageOf(node);return lp?`<p style="margin:4px 0"><a href="https://syriangenome.com/${lp[1]}" target="_blank" rel="noopener" style="color:#9cc8ea">📄 صفحة السلالة كاملة: فروعها ومحافظاتها ومصادرها ←</a></p>`:''})()}
+  ${b.s.length?`<ol class="srcs">${b.s.map(k=>{const s=BRIEF.src[k];return `<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a> (${s.y})${s.old?' ⚠️ <span class="hint">دراسة قبل 2017</span>':''}</li>`}).join('')}</ol>`:''}</details>`}
+const ANC=[{"n":"رجل من صيدا الكنعانية","site":"صيدا، لبنان","d":"قبل نحو 3,650–3,750 سنة (العصر البرونزي)","y":-1700,"hg":"J-P58 (J1)","at":"J-P58","note":"أحد ذكرَين حُلِّلا من صيدا في العصر البرونزي.","s":{"t":"Haber et al., Continuity and Admixture in the Last Five Millennia of Levantine History…, American Journal of Human Genetics","y":2017,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5544389/"}},{"n":"رجل آخر من صيدا الكنعانية","site":"صيدا، لبنان","d":"قبل نحو 3,650–3,750 سنة (العصر البرونزي)","y":-1700,"hg":"J-M12 (J2b)","at":"J-M102","note":"تذكره الدراسة باسم J-M12 (J2b)، ونضعه في شجرتنا عند J-M102 الذي يمثّل الفرع J2b نفسه.","s":{"t":"Haber et al., Continuity and Admixture in the Last Five Millennia of Levantine History…, American Journal of Human Genetics","y":2017,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC5544389/"}},{"n":"رجال كهف بقيعين","site":"الجليل الأعلى، فلسطين","d":"4500–3900 ق.م (العصر النحاسي)","y":-4200,"hg":"T","at":"T-M184","note":"حمل تسعة من عشرة رجال حُلِّلوا السلالة T.","s":{"t":"Harney et al., Ancient DNA from Chalcolithic Israel…, Nature Communications","y":2018,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC6102297/"}},{"n":"صيّادو تافوغالت","site":"مغارة الحمام، تافوغالت، المغرب","d":"قبل 13,900–15,100 سنة","y":-12550,"hg":"E-M78","at":"E-M78","note":"كل الذكور الذين حُلِّل حمضهم النووي بكفاية حملوا E-M78. وهم أقدم من الجد المشترك لحاملي M78 اليوم بحسب FTDNA، لذلك تظهر علامتهم يسار الفرع.","s":{"t":"van de Loosdrecht et al., Pleistocene North African genomes link Near Eastern and sub-Saharan African human populations, Science","y":2018,"u":"https://www.eva.mpg.de/documents/AAAS/Loosdrecht_Pleistocene_Science_2018_2583534.pdf"}},{"n":"طفل مالطا (MA-1)","site":"مالطا قرب بحيرة بايكال، سيبيريا","d":"قبل نحو 23,900–24,400 سنة","y":-22150,"hg":"فرع قاعدي من R","at":"R-M207","note":"يقع كروموسومه Y على فرع قديم قريب من جذر السلالة R، لا على R1a ولا R1b.","s":{"t":"Raghavan et al., Upper Palaeolithic Siberian genome reveals dual ancestry of Native Americans, Nature","y":2014,"u":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4105016/","old":1}}];
+function ancFor(node){const names=new Set(ancestry(node).map(a=>a.name));return ANC.map((a,i)=>({a,i})).filter(o=>names.has(o.a.at))}
+function ancHTML(node){const L=ancFor(node);if(!L.length)return'';
+  return `<h3>🏺 عينات أثرية على خطّ هذا الفرع</h3><ul class="ancl">${L.map(({a,i})=>`<li><button type="button" class="ancb" data-ai="${i}"><b>${esc(a.n)}</b> · <bdi class="en">${esc(a.hg)}</bdi><span class="hint"> — ${esc(a.d)}</span></button></li>`).join('')}</ul><p class="hint" style="margin-top:2px">تحمل هذه العينات تحوّرًا من خطّ هذا الفرع، أي أنها تلتقي معه عند <bdi class="en">${esc(L[L.length-1].a.at)}</bdi> أو قبله، ولا يعني ذلك أنها جدّ مباشر لمشاركينا.</p>`}
+function showAnc(i){const a=ANC[i];if(!a)return;stopStory();const o=document.createElement('div');o.id='story';o.setAttribute('role','dialog');o.setAttribute('aria-label',a.n);
+  o.innerHTML=`<div class="sc"><span class="st">🏺 عينة أثرية</span><b class="ar">${esc(a.n)}</b><span class="er">${esc(a.site)}</span></div>
+  <p style="margin:8px 0 4px"><bdi class="en" style="color:var(--gold2)">${esc(a.hg)}</bdi> · ${esc(a.d)}</p><p class="hint" style="margin:0 0 6px">${esc(a.note)}</p>
+  <p style="margin:0;font-size:.78rem"><a href="${esc(a.s.u)}" target="_blank" rel="noopener" style="color:#9cc8ea">${esc(a.s.t)}</a> (${a.s.y})${a.s.old?' ⚠️ دراسة قبل 2017':''}</p>
+  <button type="button" class="sx" aria-label="إغلاق">✕</button>`;document.body.appendChild(o);o.querySelector('.sx').onclick=()=>o.remove()}
+function cardHTML(root){
+  let node=null;
+  if(ui.sel){const parts=ui.sel.split('>');let n=root.full||root;for(const p of parts){n=n&&n.kids.get(p)}node=n||null}
+  if(!node){return `<aside class="card"><h3>بطاقة الفرع</h3><p class="hint">اختر أي فرع من الشجرة لترى عدد المشاركين فيه، وتوزّعهم على المحافظات، ونوع فحوصاتهم، ومساره الكامل.</p>
+    <div class="legend"><span><span class="tag deep">عميق</span>Big Y وما يماثله</span><span><span class="tag str">ماركرات</span>Y-37 حتى Y-111</span><span><span class="tag ff">متوسط</span>Family Finder</span></div></aside>`}
+  const all0=ancestry(node),cut=root.top?all0.indexOf(root.top):-1,anc=cut>0?all0.slice(cut):all0,letter=node.letter;
+  const regs=Object.entries(node.regions).sort((a,b)=>b[1]-a[1]),max=regs.length?regs[0][1]:1;
+  const tests=Object.entries(node.tests).sort((a,b)=>b[1]-a[1]);
+  return `<aside class="card" style="--c:${colorOf(letter)}">
+    <h3 class="name" style="font-size:1.35rem">${esc(node.name)}</h3>
+    ${(DATA.alias||{})[node.name]?`<p class="hint" style="margin:2px 0 0">يُعرف في YFull باسم <span class="en">${esc(DATA.alias[node.name])}</span></p>`:''}<div class="crumbs">${anc.map(a=>`<button type="button" data-k="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('')}</div>
+    <div class="big"><div><b>${node.total}</b><span>مشاركًا في الفرع وما تحته</span></div><div><b>${node.direct}</b><span>آخر تحوّرهم هنا</span></div>${DATA.ages[node.name]?`<div><b class="age" style="font-size:1rem">${esc(DATA.ages[node.name])}</b><span>عمر الفرع</span></div>`:''}</div>
+    ${briefHTML(node)}
+    ${ancHTML(node)}
+    <h3>المحافظات</h3><div class="mini">${regs.map(([r,c])=>`<div class="r"><span>${esc(r)}</span><span class="t"><i style="width:${c/max*100}%"></i></span><b>${c}</b></div>`).join('')}</div>
+    <h3>نوع الفحص</h3><div style="margin:6px 0 12px">${tests.map(([d,c])=>`<span class="tag ${d}">${DEPTH_AR[d]} · ${c}</span>`).join(' ')}</div>
+    ${node.names.length?`<h3>الأسماء والأنساب</h3><p class="names">${node.names.map(esc).join('، ')}</p>`:''}
+    <div class="shr"><button type="button" class="btn" id="shLink">🔗 نسخ رابط الفرع</button><button type="button" class="btn" id="shMap">🗺️ خريطة الفرع</button><button type="button" class="btn solid" id="shImg">🖼️ صورة للمشاركة</button><button type="button" class="btn" id="shStory">▶️ قصة الفرع عبر الزمن</button></div><p class="hint" style="margin-top:8px">الصورة لا تتضمّن أسماء المشاركين، بل الفرع وعمره ومحافظاته فقط.</p>
+  </aside>`;
+}
+
+function calcHTML(full){
+  const names=[...new Set(findAll(full,()=>true).map(n=>n.name))].sort();
+  let res='';
+  if(ui.cr){const r=ui.cr;
+    if(r.err)res=`<div class="res">${r.err}</div>`;
+    else{const age=DATA.ages[r.m]?`، ويقدّر FTDNA عمر هذا الفرع بنحو <b>${esc(DATA.ages[r.m].replace(/\s*·\s*FTDNA/,'').replace(/^نحو\s*/,''))}</b>`:'، ولم نُضف عمر هذا الفرع بعد';
+      res=r.same?`<div class="res">التحوّران على الخط نفسه: <span class="en">${esc(r.m)}</span> هو أحد أجداد <span class="en">${esc(r.other)}</span> في خط الأب نفسه، وبينهما ${r.sb} من الفروع${age}.</div>`:
+      `<div class="res">يلتقي الخطّان عند <span class="en">${esc(r.m)}</span>${age}.<br>المسافة منه إلى <span class="en">${esc(r.a)}</span> ${r.sa} من الفروع، وإلى <span class="en">${esc(r.b)}</span> ${r.sb}.<br><button type="button" class="btn" data-k="${esc(r.key)}" style="margin-top:6px">اعرضه على الشجرة</button></div>`}}
+  return `<section class="calc"><h2>🧭 حاسبة الجد المشترك</h2><p class="hint" style="margin:0">اختر تحوّرين من الشجرة لتعرف أين يلتقي خطّا الأب ومتى.</p>
+  <datalist id="snps">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  <div class="grid" style="margin-top:8px"><label>التحوّر الأول<input type="text" id="cA" list="snps" placeholder="J-FGC4708" value="${esc(ui.ca)}"></label><label>التحوّر الثاني<input type="text" id="cB" list="snps" placeholder="J-FGC1721" value="${esc(ui.cb)}"></label></div>
+  <div class="controls" style="margin-top:10px"><button type="button" class="btn solid" id="cGo">احسب</button></div>${res}</section>`;
+}
+function calc(){
+  const full=build(DATA.entries).full,all=findAll(full,()=>true);
+  const find=q=>{q=q.trim().toUpperCase();if(!q)return null;return all.find(n=>n.name===q)||all.find(n=>n.name.replace(/^[A-Z0-9]+-/,'')===q.replace(/^[A-Z0-9]+-/,''))};
+  const A=find(ui.ca),B=find(ui.cb);
+  if(!A||!B){ui.cr={err:'لم نجد '+(!A?'التحوّر الأول':'التحوّر الثاني')+' في الشجرة. اختر من القائمة المقترحة.'};return}
+  const pa=ancestry(A),pb=ancestry(B);let i=0;while(i<pa.length&&i<pb.length&&pa[i]===pb[i])i++;const m=pa[i-1];
+  if(!m){ui.cr={err:'تعذّر إيجاد جدّ مشترك.'};return}
+  if(m===A||m===B){const o=m===A?B:A;ui.cr={same:true,m:m.name,other:o.name,sb:ancestry(o).length-ancestry(m).length,key:pathKey(m)};return}
+  ui.cr={m:m.name,a:A.name,b:B.name,sa:pa.length-i,sb:pb.length-i,key:pathKey(m)};
+}
+function linOf(e){const last=e.path[e.path.length-1]||'',L=majorLetter(last)||'?';if(L!=='J')return L;
+  if(e.path.some(p=>/^J-(M267|P58|L620|L136|Z2215|FGC1695|FGC1720|FGC1723|Z1828|Z1884|ZS2604|YSC0000076)$/.test(p)))return 'J1';
+  if(e.path.some(p=>/^J-(M172|M410|M102|M12|M205|M67|M241|L26)$/.test(p)))return 'J2';return 'J'}
+function govHTML(){const g={};for(const e of DATA.entries){if(!e.region||e.region==='غير محدد')continue;(g[e.region]=g[e.region]||{n:0,l:{}}).n++;const L=linOf(e);g[e.region].l[L]=(g[e.region].l[L]||0)+1}
+  const rows=Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([r,v])=>{const ch=Object.entries(v.l).sort((a,b)=>b[1]-a[1]).map(([L,c])=>`<span class="chip" style="color:${colorOf(L[0])};border-color:${colorOf(L[0])}">${esc(L)}${c>1?' ×'+c:''}</span>`).join('');
+    return `<button type="button" class="gv" data-gov="${esc(r)}" aria-pressed="${ui.gov===r}"><span class="n">${esc(r)}</span><span class="c">${v.n}</span><span class="ch">${ch}</span></button>`}).join('');
+  return rows?`<section class="dist"><h2>السلالات حسب المحافظة</h2><div class="govs">${rows}</div><p class="sub">اضغط على محافظة لتعرض عيناتها فقط في الشجرة. هذه أعداد المشاركين، لا نسب السلالات بين سكان المحافظة؛ فالعينات ما تزال قليلة، وبعضها من عائلات أو عشائر متقاربة.</p></section>`:''}
+
+const GEO={"w":1040,"h":940,"g":{"دمشق":{"d":"M108.3,700.0L106.1,702.4L106.4,704.3L107.8,704.0L107.6,712.4L112.9,710.5L116.4,712.5L118.2,711.2L118.8,714.3L121.2,713.8L121.1,712.6L122.9,713.8L124.5,711.6L123.5,710.4L128.8,703.1L127.8,702.3L129.6,696.7L123.9,694.0Z","x":119.2,"y":704.0,"r":7.3},"حلب":{"d":"M467.5,118.8L455.6,106.4L438.8,98.7L431.2,95.9L409.7,93.0L401.1,94.1L382.8,102.8L378.4,108.2L368.9,110.1L358.8,115.9L341.6,122.6L332.0,122.6L321.5,125.7L303.6,135.6L298.8,140.5L294.5,142.5L264.1,137.7L252.0,139.7L246.1,138.0L242.7,138.7L240.0,144.5L238.1,145.1L228.8,138.4L233.0,127.0L227.6,124.7L223.1,120.2L216.5,116.7L210.3,117.4L195.8,113.6L176.1,105.7L177.2,111.4L169.2,122.9L171.1,130.4L164.4,140.3L163.8,143.8L166.2,153.1L164.3,160.6L158.7,167.1L164.0,185.7L169.0,186.9L169.7,193.6L166.8,197.9L173.0,196.8L175.8,199.6L180.0,199.4L184.7,198.3L184.2,196.5L187.1,196.5L190.1,202.5L193.2,202.8L194.2,206.6L198.4,206.3L198.5,212.2L200.4,212.4L201.1,214.4L199.3,218.2L192.3,219.9L190.0,222.8L191.2,223.8L189.3,227.6L182.6,229.4L181.9,230.9L184.7,235.1L188.6,237.6L187.0,239.3L187.3,242.8L190.8,245.2L199.8,245.3L201.9,250.0L207.3,249.6L205.2,260.6L206.6,269.1L208.2,268.7L210.6,273.1L216.0,273.2L215.2,276.1L218.6,279.1L218.7,284.2L223.3,286.7L222.8,292.3L226.3,289.6L228.7,290.0L229.7,285.4L234.5,286.0L238.2,289.9L240.8,287.6L242.5,288.0L241.7,292.9L244.9,293.9L244.9,296.6L242.6,296.8L240.6,299.2L242.4,300.8L240.0,302.7L242.0,304.0L242.4,309.8L239.4,314.9L244.4,316.6L243.6,321.2L246.2,322.7L241.1,330.7L247.8,332.3L249.8,338.1L253.8,337.0L254.1,338.9L256.5,339.2L257.4,336.6L259.3,336.3L263.2,341.7L266.5,341.3L269.1,338.8L269.5,340.1L272.6,339.7L271.1,342.9L275.8,345.9L279.1,344.4L281.6,345.7L281.3,340.7L286.3,337.2L296.3,343.8L298.4,352.0L313.2,354.2L332.9,353.8L332.8,350.7L340.8,350.7L344.0,357.5L367.3,359.4L398.4,367.8L405.8,368.6L419.2,366.0L408.5,357.2L416.6,342.1L417.1,334.9L411.8,332.5L411.5,329.4L409.8,330.7L403.0,328.0L400.8,319.7L401.1,310.4L400.0,307.9L395.6,305.4L397.4,295.6L393.8,294.5L397.8,286.7L389.4,287.2L392.5,279.3L402.0,267.6L396.6,265.9L395.1,258.8L387.6,254.2L386.6,250.0L388.0,248.0L381.0,240.8L382.6,239.5L385.4,241.5L387.1,239.4L383.3,232.5L385.2,226.3L388.4,225.4L389.4,219.7L392.2,217.1L392.3,211.6L396.5,211.0L402.8,206.5L413.9,208.1L421.0,206.3L424.3,209.9L422.1,213.3L421.6,218.8L429.0,222.2L429.3,228.2L433.4,229.8L437.1,229.3L437.7,224.2L434.1,217.2L435.0,216.4L446.6,214.5L448.1,220.5L450.2,220.2L454.8,215.9L450.4,212.8L453.2,205.1L456.7,205.6L457.2,210.9L465.7,206.5L465.1,202.7L468.0,201.0L466.2,185.4L467.2,183.1L470.5,181.6L468.9,177.0L472.4,171.5L469.3,170.5L468.8,167.6L473.4,159.5L471.7,156.6L474.9,145.9L476.3,142.5L478.7,141.9L476.5,140.0L471.1,142.5L470.3,139.7L465.2,141.5L466.0,147.4L464.5,148.3L460.4,146.9L458.7,135.3L463.4,135.9L464.2,137.3L471.7,134.2L470.5,128.6L468.4,128.2L466.3,125.4L467.5,123.0L466.2,119.0Z","x":300.0,"y":228.5,"r":81.9},"ريف دمشق":{"d":"M538.6,701.2L510.2,660.2L321.5,633.2L314.9,630.7L313.9,628.2L314.7,621.8L310.3,619.5L296.2,620.4L287.1,625.6L283.2,624.7L268.4,629.3L226.1,627.7L227.5,613.2L224.2,613.2L217.5,608.0L225.6,600.8L216.3,593.2L210.0,583.6L203.5,583.2L198.9,579.9L198.1,577.1L194.2,576.3L194.3,573.5L179.6,576.6L174.9,574.9L165.7,576.9L169.4,580.8L165.0,583.6L160.9,589.6L161.0,592.3L157.7,593.8L153.0,599.4L151.6,606.9L153.6,608.8L151.0,608.2L150.3,612.1L149.2,608.2L148.0,610.0L139.9,607.1L138.5,609.5L136.4,609.6L137.0,612.0L134.8,611.8L133.8,615.2L125.5,622.4L119.6,631.8L118.8,634.3L123.3,636.3L124.5,639.1L131.1,640.0L134.4,643.6L134.6,647.2L131.3,649.6L113.4,643.3L112.1,646.5L106.9,647.9L102.6,646.9L100.1,643.3L97.6,646.5L93.7,647.0L92.8,649.1L90.0,650.2L87.5,649.0L81.6,659.2L79.3,658.4L75.9,666.8L72.8,669.4L72.3,674.8L66.9,680.1L70.7,683.1L73.9,682.3L77.6,686.3L80.3,686.4L85.3,690.7L86.2,693.6L81.1,699.7L73.3,700.4L68.8,703.1L67.9,704.9L69.6,706.2L69.5,711.8L62.6,718.3L51.2,725.5L49.8,732.4L59.7,743.0L57.1,746.3L60.1,751.1L65.2,748.9L71.7,750.2L71.1,760.2L76.2,761.0L75.5,768.3L78.4,767.3L82.3,769.1L87.4,767.8L89.6,761.5L98.4,762.3L101.2,758.6L104.0,757.6L107.8,759.1L110.5,748.3L111.9,747.6L116.5,750.8L118.7,754.7L123.7,756.3L124.6,759.1L131.4,763.7L135.8,762.0L135.1,757.7L143.4,748.6L149.5,746.5L153.0,743.5L158.3,750.1L161.5,764.0L182.2,762.1L207.7,786.7L230.1,788.0L243.7,793.5L265.6,797.7L267.1,813.6L293.3,857.2L489.4,729.4ZM108.3,700.0L123.9,694.0L129.6,696.7L127.8,702.3L128.8,703.1L127.3,703.6L123.9,711.6L123.5,713.6L121.1,712.6L121.2,713.8L118.8,714.3L118.2,711.2L116.4,712.5L112.9,710.5L107.6,712.4L107.8,704.0L106.4,704.3L106.1,702.4Z","x":322.7,"y":727.2,"r":90.7},"حمص":{"d":"M538.6,701.2L706.9,604.7L581.6,407.9L564.0,392.0L550.2,385.2L547.8,379.4L501.1,370.4L457.4,365.4L437.7,365.8L438.9,384.2L436.5,393.2L431.2,403.0L422.4,409.3L420.0,414.9L423.9,422.8L421.1,426.0L396.1,436.1L392.2,440.0L385.7,453.7L380.8,458.3L372.1,447.5L360.2,439.2L358.3,430.1L355.6,426.4L343.9,418.3L329.9,420.7L326.4,431.7L319.4,442.4L305.1,448.5L294.4,441.9L276.7,441.2L269.6,445.3L270.1,447.9L267.6,448.5L266.5,452.5L262.5,451.5L259.4,452.9L257.5,449.0L252.9,448.2L248.0,453.6L246.6,451.8L238.1,453.4L226.9,461.3L224.0,461.7L220.3,458.1L220.3,450.2L218.5,450.1L211.9,441.5L209.7,441.1L197.2,444.6L197.4,446.1L194.7,447.3L190.9,446.2L189.2,448.9L187.2,447.7L185.8,449.4L185.5,447.4L183.4,446.8L181.6,448.7L178.6,448.9L173.7,454.3L166.0,454.4L166.9,452.0L165.2,450.2L161.6,451.5L161.5,454.9L159.2,456.4L156.8,450.9L153.5,450.9L156.2,447.8L155.8,446.3L151.8,445.6L148.6,448.0L148.9,450.7L145.0,451.5L145.9,458.3L139.7,459.9L136.0,462.8L133.7,463.2L131.0,459.6L129.2,462.6L127.4,461.9L125.8,457.0L124.4,457.5L124.9,455.9L121.3,453.7L121.0,451.8L118.9,452.5L118.8,455.5L116.4,457.6L117.1,460.7L119.7,461.7L122.9,459.0L125.1,458.5L125.5,459.8L119.1,466.3L116.8,471.8L107.7,476.2L98.4,484.8L98.8,491.1L95.8,492.9L94.3,502.2L95.7,501.5L102.5,504.0L106.7,502.4L110.4,504.5L113.1,502.6L115.9,504.2L119.7,503.6L122.4,499.2L122.4,495.2L124.2,493.8L127.8,494.8L128.7,498.2L133.6,503.3L137.1,503.8L140.0,506.2L145.5,502.7L144.2,510.7L141.1,510.6L140.0,508.3L137.0,507.8L136.5,511.7L138.5,516.3L126.2,522.8L126.2,526.1L131.4,527.3L138.5,525.1L143.1,525.8L142.9,529.5L145.4,533.5L152.0,536.0L154.5,539.9L155.2,538.9L158.6,541.1L158.7,545.7L155.3,550.0L160.2,560.2L165.8,562.2L161.9,567.2L164.2,576.5L174.9,574.9L179.6,576.6L194.3,573.5L194.2,576.3L198.1,577.1L198.9,579.9L203.5,583.2L210.0,583.6L216.3,593.2L225.6,600.8L217.5,608.0L224.2,613.2L227.5,613.2L226.1,627.7L268.4,629.3L283.2,624.7L287.1,625.6L296.2,620.4L310.3,619.5L314.7,621.8L313.9,628.2L314.9,630.7L321.5,633.2L510.2,660.2Z","x":507.7,"y":530.5,"r":127.4},"حماة":{"d":"M254.1,338.9L252.6,342.9L248.9,345.2L245.8,354.6L242.0,352.2L240.1,352.8L240.1,360.0L236.5,363.2L227.2,362.9L224.8,359.4L217.0,368.7L209.3,369.1L206.8,368.3L206.6,364.7L204.2,363.0L194.6,362.7L187.2,364.6L176.8,364.2L171.4,369.2L171.5,366.0L163.8,364.6L163.4,361.4L159.0,363.5L153.6,363.7L154.6,359.0L152.1,357.5L151.8,355.5L147.2,353.8L147.0,351.6L144.5,351.3L144.7,346.0L142.9,344.2L142.7,340.9L140.5,341.8L135.2,340.0L135.2,332.8L137.2,329.0L135.4,327.0L136.4,317.6L134.0,316.1L137.0,315.5L137.7,312.8L135.2,307.1L128.1,307.7L128.1,303.5L124.7,300.0L123.0,302.9L110.9,301.9L115.3,308.1L113.9,308.4L113.4,316.3L112.7,313.8L112.3,316.2L109.4,316.4L108.1,314.5L107.3,317.1L109.9,320.4L108.9,327.5L111.0,331.4L109.7,335.0L109.8,353.1L107.4,361.0L111.6,369.6L110.5,372.1L112.1,381.8L110.5,391.4L113.1,393.3L114.7,399.0L117.2,417.4L116.2,421.8L113.6,423.5L114.5,425.1L112.7,432.0L106.5,432.8L100.5,436.2L99.2,440.2L97.3,440.9L98.5,442.0L104.7,439.5L112.2,441.2L116.7,446.4L116.3,451.6L121.0,451.8L122.9,455.1L124.9,455.9L124.4,457.5L125.8,457.0L127.6,462.9L131.0,459.6L133.7,463.2L145.9,458.3L145.0,451.5L148.9,450.7L148.6,448.0L151.8,445.6L155.8,446.3L156.2,447.8L153.5,450.9L156.8,450.9L159.2,456.4L161.5,454.9L161.6,451.5L165.2,450.2L166.9,452.0L166.0,454.4L173.7,454.3L178.6,448.9L181.6,448.7L183.4,446.8L185.5,447.4L185.8,449.4L187.2,447.7L189.2,448.9L190.9,446.2L194.7,447.3L202.5,442.4L210.9,441.1L218.5,450.1L220.3,450.2L220.3,458.1L224.0,461.7L226.9,461.3L238.1,453.4L246.6,451.8L248.0,453.6L252.9,448.2L257.5,449.0L259.4,452.9L262.5,451.5L266.5,452.5L267.6,448.5L270.1,447.9L269.6,445.3L276.7,441.2L294.4,441.9L305.1,448.5L319.4,442.4L326.4,431.7L329.9,420.7L343.9,418.3L355.6,426.4L358.3,430.1L360.2,439.2L372.1,447.5L380.8,458.3L385.7,453.7L392.2,440.0L396.1,436.1L421.1,426.0L424.0,421.8L421.0,418.9L420.0,414.9L422.4,409.3L431.2,403.0L436.5,393.2L438.9,384.2L437.7,365.8L419.2,366.0L405.8,368.6L398.4,367.8L367.3,359.4L344.0,357.5L340.8,350.7L332.8,350.7L332.9,353.8L313.2,354.2L298.4,352.0L296.3,343.8L286.3,337.2L281.3,340.7L281.6,345.7L279.1,344.4L275.8,345.9L274.2,344.3L273.1,345.1L271.1,342.9L272.6,339.7L269.5,340.1L269.1,338.8L266.5,341.3L261.7,341.2L259.3,336.3L257.4,336.6L257.1,339.0Z","x":276.6,"y":393.9,"r":47.1},"اللاذقية":{"d":"M110.9,301.9L107.7,301.8L104.9,297.7L99.3,295.3L99.9,289.6L96.8,283.3L94.2,281.4L79.8,278.6L80.4,270.8L78.3,268.0L67.5,271.9L65.5,269.8L63.0,271.7L59.4,280.9L54.0,284.0L51.1,282.6L48.2,283.6L50.5,284.3L50.0,286.6L54.5,296.0L55.3,302.6L48.5,313.7L44.3,316.1L43.7,317.9L46.0,321.6L45.0,327.5L43.5,326.8L41.4,330.8L36.7,332.0L40.1,331.7L39.1,335.5L44.7,340.0L43.5,345.8L45.7,347.2L47.1,345.8L49.8,346.4L59.7,353.9L65.8,360.9L66.5,387.6L68.8,387.8L71.6,388.4L72.6,390.8L69.1,388.4L72.7,390.9L73.4,393.2L75.7,391.8L79.2,395.5L84.5,396.6L101.4,397.4L107.0,392.4L110.5,391.4L112.1,381.8L110.5,372.1L111.6,369.6L107.4,361.0L109.8,353.1L109.7,335.0L111.0,331.4L108.9,327.5L109.9,320.4L107.3,317.1L108.1,314.5L109.4,316.4L112.3,316.2L112.7,313.8L113.4,316.3L113.9,308.4L115.3,308.1Z","x":78.0,"y":327.2,"r":30.9},"إدلب":{"d":"M175.8,199.6L176.1,202.9L180.4,204.7L179.3,208.4L181.3,211.4L176.7,216.0L171.6,216.0L168.3,218.3L163.2,215.5L150.2,215.1L146.6,221.0L135.7,217.1L136.2,222.8L132.7,226.8L134.9,231.6L133.3,235.9L135.8,242.2L132.9,257.1L127.8,258.6L123.9,256.5L121.0,258.7L121.7,264.9L113.1,263.8L108.4,266.0L103.7,274.9L105.0,278.0L104.0,286.8L102.0,290.4L99.9,289.6L98.8,294.2L104.9,297.7L107.7,301.8L123.0,302.9L124.7,300.0L128.1,303.5L128.1,307.7L135.2,307.1L137.7,312.8L137.0,315.5L134.0,316.1L136.4,317.6L135.4,327.0L137.2,329.0L135.2,332.8L135.2,340.0L140.5,341.8L142.7,340.9L142.9,344.2L144.7,346.0L144.5,351.3L147.0,351.6L147.2,353.8L151.8,355.5L152.1,357.5L154.6,359.0L153.6,363.7L159.0,363.5L163.4,361.4L163.8,364.6L171.5,366.0L171.4,369.2L176.8,364.2L204.2,363.0L206.6,364.7L206.8,368.3L217.0,368.7L224.8,359.4L227.2,362.9L236.5,363.2L240.1,360.0L240.1,352.8L242.0,352.2L245.8,354.6L248.9,345.2L252.6,342.9L254.6,338.2L252.5,336.8L249.8,338.1L247.8,332.3L241.1,330.7L246.2,322.7L243.6,321.2L244.4,316.6L239.4,314.9L242.4,309.8L242.0,304.0L240.0,302.7L242.4,300.8L240.6,299.2L242.6,296.8L244.9,296.6L244.9,293.9L241.7,292.9L242.5,288.0L240.8,287.6L238.2,289.9L234.5,286.0L229.7,285.4L228.7,290.0L226.3,289.6L222.8,292.3L223.3,286.7L218.7,284.2L218.6,279.1L215.2,276.1L216.0,273.2L210.6,273.1L208.2,268.7L206.6,269.1L205.2,260.6L207.3,249.6L201.9,250.0L199.8,245.3L190.8,245.2L187.3,242.8L187.0,239.3L188.6,237.6L184.7,235.1L181.9,230.9L182.6,229.4L189.3,227.6L191.2,223.8L190.0,222.8L192.3,219.9L199.3,218.2L201.1,214.4L200.4,212.4L198.5,212.2L198.4,206.3L194.2,206.6L193.2,202.8L190.1,202.5L187.1,196.5L184.2,196.5L184.7,198.3L182.7,199.2Z","x":183.2,"y":316.0,"r":45.6},"الحسكة":{"d":"M858.1,348.3L873.7,323.7L871.7,286.9L853.6,247.4L858.5,209.8L858.9,193.2L876.2,163.2L937.8,150.6L954.1,136.7L983.4,102.5L1020.0,65.3L1019.4,62.6L1015.4,59.8L1015.8,52.3L1012.9,45.9L1015.9,36.5L1008.5,30.4L1006.7,26.9L1003.8,28.6L999.7,27.0L995.7,27.5L997.8,20.6L996.4,20.0L991.8,26.6L983.7,32.5L978.8,39.1L959.5,48.7L927.5,56.3L912.5,57.2L897.9,62.1L855.5,63.1L847.7,66.0L845.6,63.1L840.5,60.8L803.8,54.5L798.6,55.0L793.4,58.2L789.2,55.9L783.2,55.7L777.1,59.0L772.3,59.8L748.4,72.6L732.5,75.8L724.8,82.0L706.2,91.8L698.5,97.6L680.6,102.5L675.4,106.9L644.4,121.4L626.8,123.5L618.3,126.7L594.5,131.0L603.4,146.1L632.1,176.0L638.2,190.8L640.3,190.3L652.9,196.9L659.5,213.1L668.1,219.6L668.7,224.5L679.1,232.7L682.4,241.7L697.3,252.0L702.2,252.6L706.1,260.1L721.6,268.3L729.2,281.9L741.8,295.3L747.2,298.3L765.4,315.9L778.8,326.1L811.2,338.3L846.3,340.3Z","x":761.2,"y":175.9,"r":96.7},"دير الزور":{"d":"M706.9,604.7L817.3,541.4L836.0,497.5L850.6,475.8L847.7,413.3L849.9,392.5L856.0,367.9L858.1,348.3L846.3,340.3L811.2,338.3L778.8,326.1L765.4,315.9L747.2,298.3L741.8,295.3L726.0,278.1L721.6,268.3L706.1,260.1L702.2,252.6L697.3,252.0L682.4,241.7L679.1,232.7L668.7,224.5L668.1,219.6L659.5,213.1L652.9,196.9L652.0,213.2L642.6,230.2L644.6,233.6L643.8,235.7L640.7,237.6L635.3,248.3L630.3,251.4L629.7,254.4L623.9,259.2L623.5,298.6L617.2,297.6L615.0,300.1L556.2,387.1L564.0,392.0L581.6,407.9Z","x":734.8,"y":431.2,"r":113.6},"طرطوس":{"d":"M56.0,462.4L55.6,462.8L55.7,463.2L56.0,463.5L56.6,463.3L56.7,463.0L56.3,463.1L56.0,462.6L56.5,462.7ZM118.9,452.5L116.3,451.6L116.7,446.4L112.2,441.2L104.7,439.5L97.4,442.1L100.5,436.2L106.5,432.8L112.7,432.0L114.5,425.1L113.6,423.5L116.2,421.8L117.3,414.2L114.7,399.0L113.1,393.3L110.5,391.4L107.0,392.4L101.4,397.4L94.5,397.2L79.2,395.5L75.7,391.8L73.4,393.2L72.7,390.9L69.1,388.4L67.8,389.0L71.6,401.0L67.1,405.7L66.8,409.4L61.9,417.7L61.0,426.5L62.9,435.1L60.4,438.5L59.3,453.4L68.0,477.5L68.3,483.7L74.2,501.2L74.6,499.7L75.9,501.3L78.1,500.8L82.1,504.1L86.3,502.6L87.9,504.0L93.8,503.0L96.1,497.4L95.8,492.9L98.8,491.1L98.4,484.8L107.7,476.2L116.8,471.8L119.1,466.3L125.5,459.8L125.1,458.5L122.9,459.0L119.7,461.7L117.1,460.7L116.4,457.6L118.8,455.5Z","x":86.6,"y":462.6,"r":22.8},"الرقة":{"d":"M419.2,366.0L457.4,365.4L501.1,370.4L539.9,378.8L545.9,378.5L549.3,380.4L550.2,385.2L556.2,387.1L615.0,300.1L617.2,297.6L623.5,298.6L623.9,259.2L629.7,254.4L630.3,251.4L635.3,248.3L640.7,237.6L643.8,235.7L644.6,233.6L642.6,230.2L644.5,225.0L652.2,214.1L652.2,196.4L640.3,190.3L638.2,190.8L632.1,176.0L603.4,146.1L594.5,131.0L571.0,133.2L553.7,137.6L532.7,131.9L523.1,130.8L490.7,131.8L479.3,129.5L467.5,118.8L466.2,119.0L467.5,123.0L466.3,125.4L468.4,128.2L470.5,128.6L471.7,134.2L464.2,137.3L463.4,135.9L458.7,135.3L460.4,146.9L464.5,148.3L466.0,147.4L465.2,141.5L470.3,139.7L471.1,142.5L476.5,140.0L478.7,141.9L476.3,142.5L472.2,153.8L473.4,159.5L468.8,167.6L469.3,170.5L472.4,171.5L468.9,177.0L470.5,181.6L467.2,183.1L466.2,185.8L468.0,201.0L465.1,202.7L465.7,206.5L457.2,210.9L456.7,205.6L453.2,205.1L450.4,212.8L454.8,215.9L450.2,220.2L448.1,220.5L446.6,214.5L435.0,216.4L434.1,217.2L437.4,221.9L437.1,229.3L429.8,228.6L429.0,222.2L421.6,218.8L422.1,213.3L424.3,209.9L421.0,206.3L413.9,208.1L402.8,206.5L396.5,211.0L392.3,211.6L392.2,217.1L389.4,219.7L388.4,225.4L385.2,226.3L383.3,232.5L387.1,239.4L385.4,241.5L381.2,239.8L381.4,242.3L388.0,248.0L386.6,250.0L387.6,254.2L395.1,258.8L396.6,265.9L402.0,267.6L392.5,279.3L389.4,287.2L397.8,286.7L393.8,294.5L397.4,295.6L395.6,305.4L400.0,307.9L401.1,310.4L400.8,319.7L403.0,328.0L409.8,330.7L411.5,329.4L411.8,332.5L417.1,334.9L416.6,342.1L408.5,357.2Z","x":519.2,"y":282.0,"r":89.6},"درعا":{"d":"M75.5,768.3L75.1,775.6L69.1,790.3L74.6,799.2L76.6,808.0L73.4,809.7L71.1,807.3L69.6,809.6L68.1,809.2L68.4,814.9L61.8,818.0L55.2,824.7L53.9,830.0L48.6,835.7L44.6,837.7L39.6,845.0L42.9,841.6L47.7,840.1L48.6,843.9L51.4,845.2L59.1,844.4L62.4,846.3L67.7,846.4L69.9,850.2L74.5,852.5L73.1,856.0L82.4,859.0L82.2,867.5L87.4,873.1L90.4,883.5L96.8,882.4L103.4,883.5L107.4,881.6L126.7,897.1L136.2,907.0L147.9,909.5L150.9,911.6L154.1,898.0L157.3,893.3L152.9,885.0L152.7,876.7L149.6,874.3L138.0,874.5L136.1,865.9L144.8,862.6L145.5,858.2L129.9,849.0L132.4,842.8L135.0,842.2L132.0,823.0L133.4,811.9L132.6,807.2L140.3,798.9L155.9,795.8L158.9,793.8L156.0,787.1L153.5,786.4L149.7,777.9L151.4,766.7L154.4,764.6L161.5,764.0L158.3,750.1L156.1,746.4L151.7,743.5L149.5,746.5L143.4,748.6L139.9,752.1L135.1,757.7L135.8,762.0L131.4,763.7L124.6,759.1L123.7,756.3L118.7,754.7L115.6,750.0L110.9,747.7L107.8,759.1L104.0,757.6L101.2,758.6L98.4,762.3L89.6,761.5L87.4,767.8L82.3,769.1L78.4,767.3Z","x":99.6,"y":831.7,"r":31.9},"السويداء":{"d":"M161.5,764.0L154.4,764.6L151.4,766.7L149.7,773.9L151.0,781.0L153.5,786.4L156.0,787.1L158.9,793.8L155.9,795.8L140.3,798.9L132.6,807.2L133.4,811.9L132.0,823.0L135.0,842.2L132.4,842.8L129.9,849.0L144.4,857.0L145.5,861.1L143.9,863.3L136.1,865.9L138.0,874.5L151.6,874.8L152.9,885.0L157.2,891.2L150.9,911.6L179.2,915.7L181.0,917.9L183.6,916.8L200.3,919.8L205.0,915.1L293.3,857.2L267.1,813.6L265.6,797.7L243.7,793.5L230.1,788.0L207.7,786.7L181.6,761.9Z","x":202.1,"y":844.8,"r":58.1},"القنيطرة":{"d":"M49.8,732.4L39.6,738.3L35.3,738.1L34.0,742.1L26.6,747.5L24.3,746.5L21.0,748.2L21.6,753.2L25.5,751.9L30.4,753.1L27.8,756.3L28.4,769.3L25.8,774.5L22.4,794.4L21.9,812.7L20.0,814.8L24.5,821.2L24.5,830.9L26.2,831.3L27.2,836.9L23.0,853.2L24.5,854.8L28.9,853.4L33.9,846.8L39.6,845.0L43.5,839.0L50.9,833.6L53.9,830.0L54.6,825.4L61.8,818.0L68.4,814.9L68.1,809.2L69.6,809.6L71.1,807.3L73.4,809.7L76.6,808.0L74.6,799.2L69.1,790.3L75.1,775.6L76.2,761.0L71.1,760.2L72.0,752.0L70.7,749.2L65.2,748.9L60.1,751.1L57.1,746.3L59.7,743.0Z","x":46.9,"y":798.7,"r":23.7}}};
+const LIN_ORDER=['J1','J2','J','E','R','L','G','T','I','Q','?'];
+const LINCOL={J1:'var(--gold)',J2:'#c98a38',J:'var(--gold)',E:'var(--teal)',T:'var(--rose)',G:'var(--green)',R:'var(--violet)',L:'var(--sky)',I:'var(--amber)',D:'var(--lime)'};
+const linCol=L=>LINCOL[L]||'var(--muted)';
+ui.mapL='';ui.mapB='';ui.mapG='';
+function inBranch(e,key){const fp=full(e.path).join('>');return fp===key||fp.startsWith(key+'>')}
+function mapEntries(){return DATA.entries.filter(e=>GEO.g[e.region]&&(!ui.mapL||linOf(e)===ui.mapL)&&(!ui.mapB||inBranch(e,ui.mapB)))}
+function branchOpts(){const all=build(DATA.entries).full;
+  const L0=findAll(all,n=>!isBack(n.name)&&n.total>=2&&(n.top||n.kids.size!==1||n.direct>0||n.name==="J-M267")&&Object.keys(n.regions).filter(r=>GEO.g[r]).length>=2)
+    .map(n=>({k:pathKey(n),n:n.name,t:n.total,r:Object.keys(n.regions).filter(r=>GEO.g[r]).length,d:pathKey(n).split('>').length,L:linOfNode(n)}))
+    .slice(0,120);if(ui.mapB&&!L0.some(o=>o.k===ui.mapB)){const n=nodeByKey(ui.mapB,{full:all});if(n)L0.unshift({k:ui.mapB,n:n.name,t:n.total,r:Object.keys(n.regions).filter(r=>GEO.g[r]).length,d:0,L:linOfNode(n)})}return L0}
+function arcPath(a,b){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,h=Math.min(120,L*.28);
+  return `M${a.x},${a.y} Q${(mx-dy/L*h).toFixed(1)},${(my+dx/L*h).toFixed(1)} ${b.x},${b.y}`}
+function mapHTML(){
+  const es=mapEntries(),by={};
+  for(const e of es){(by[e.region]=by[e.region]||{n:0,l:{}}).n++;const L=linOf(e);by[e.region].l[L]=(by[e.region].l[L]||0)+1}
+  const max=Math.max(1,...Object.values(by).map(v=>v.n));
+  const present=[...new Set(DATA.entries.filter(e=>GEO.g[e.region]).map(linOf))].sort((a,b)=>LIN_ORDER.indexOf(a)-LIN_ORDER.indexOf(b));
+  const chips=`<button type="button" class="lchip all" data-ml="" aria-pressed="${!ui.mapL}">الكل</button>`+present.map(L=>`<button type="button" class="lchip" data-ml="${L}" style="--c:${linCol(L)}" aria-pressed="${ui.mapL===L}">${L}</button>`).join('');
+  const cnt=(n,one,two,few,many)=>n===1?one:n===2?two:n<=10?`${n} ${few}`:`${n} ${many}`;
+  const bo=branchOpts(),grp={};for(const o of bo)(grp[o.L||'?']=grp[o.L||'?']||[]).push(o);
+  const opts=Object.keys(grp).sort((a,b)=>LIN_ORDER.indexOf(a)-LIN_ORDER.indexOf(b)).map(L=>`<optgroup label="السلالة ${esc(L)}">${grp[L].map(o=>`<option value="${esc(o.k)}"${ui.mapB===o.k?' selected':''}>\u2066${esc(o.n)}\u2069 — ${cnt(o.t,'مشارك واحد','مشاركان','مشاركين','مشاركًا')} في ${cnt(o.r,'محافظة واحدة','محافظتين','محافظات','محافظة')}</option>`).join('')}</optgroup>`).join('');
+  let paths='',dons='',labels='';
+  for(const [g,v] of Object.entries(GEO.g)){const c=by[g]?by[g].n:0;
+    const fill=c?`rgba(232,184,102,${(.16+.69*c/max).toFixed(2)})`:'var(--bg2)';
+    paths+=`<path class="gv-p${ui.mapG===g?' on':''}" d="${v.d}" fill="${fill}" data-mg="${esc(g)}" role="button" tabindex="0" aria-label="${esc(g)}: ${c} مشاركين"><title>${esc(g)} · ${c}</title></path>`;
+    if(!c){labels+=`<text class="nm z" x="${v.x}" y="${v.y+7}" text-anchor="middle">${esc(g)}</text>`;continue}
+    const mob=window.innerWidth<600,R=Math.min(40,18+Math.sqrt(c)*6)*(mob?1.1:1),W=Math.max(7,R*.32),C=2*Math.PI*R;let off=0,ring='';
+    for(const [L,k] of Object.entries(by[g].l).sort((a,b)=>LIN_ORDER.indexOf(a[0])-LIN_ORDER.indexOf(b[0]))){const len=C*k/c;
+      ring+=`<circle class="ring" r="${R}" fill="none" stroke="${linCol(L)}" stroke-width="${W}" stroke-dasharray="${Math.max(0,len-1.5).toFixed(2)} ${(C-len+1.5).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90)"/>`;off+=len}
+    dons+=`<g class="dn" transform="translate(${v.x},${v.y})" data-mg="${esc(g)}">${ui.mapB?`<circle class="pulse" r="${R+W/2}" style="transform-origin:0 0"/>`:''}<circle r="${R+W/2+1}" fill="#0a1724" opacity=".55"/>${ring}<circle r="${R-W/2}" fill="#0a1724"/><text class="cnt" y="${mob?11:8}" text-anchor="middle">${c}</text></g>`;
+    labels+=`<text class="nm" x="${v.x}" y="${v.y+R+W/2+(mob?34:24)}" text-anchor="middle">${esc(g)}</text>`}
+  let arcs='';
+  if(ui.mapB){const gs=Object.keys(by);for(let i=0;i<gs.length;i++)for(let j=i+1;j<gs.length;j++)arcs+=`<path class="arc" d="${arcPath(GEO.g[gs[i]],GEO.g[gs[j]])}"/>`}
+  const bnode=ui.mapB?ui.mapB.split('>').pop():'',bage=bnode&&DATA.ages[bnode]?` (${esc(DATA.ages[bnode].replace(' · FTDNA',''))})`:'';
+  const cap=ui.mapB?`<p class="hint" style="margin:8px 4px 0">الخطوط المتحركة تصل بين المحافظات التي يلتقي مشاركوها عند <b dir="ltr">${esc(bnode)}</b>${bage}.</p>`:`<p class="hint" style="margin:8px 4px 0">اختر فرعًا لترى كيف يتوزّع حاملوه على المحافظات، واضغط على محافظة لترى عيناتها.</p>`;
+  return `<div class="mapwrap"><div class="maptools"><span class="lab">السلالة:</span>${chips}</div>
+  <div class="maptools"><span class="lab">الفرع:</span><select id="mapB" aria-label="اختر فرعًا"><option value="">كل الفروع</option>${opts}</select>${ui.mapB||ui.mapL?'<button type="button" class="btn" id="mapReset">إلغاء التحديد</button>':''}${ui.mapB?'<button type="button" class="btn" id="mapLink">🔗 رابط هذه الخريطة</button>':''}</div>
+  <div class="map"><svg viewBox="0 0 ${GEO.w} ${GEO.h}" role="img" aria-label="خريطة توزّع المشاركين على المحافظات السورية">${paths}<g>${arcs}</g>${dons}${labels}</svg></div>
+  <div class="scale"><span>أقل</span><i></i><span>أكثر مشاركين</span></div>${cap}</div>`}
+function mapPanelHTML(){
+  const es=mapEntries(),g=ui.mapG,list=g?es.filter(e=>e.region===g):[];
+  const lg=[...new Set(DATA.entries.filter(e=>GEO.g[e.region]).map(linOf))].sort((a,b)=>LIN_ORDER.indexOf(a)-LIN_ORDER.indexOf(b)).map(L=>`<span><span class="chip" style="color:${linCol(L)};border-color:${linCol(L)}">${L}</span></span>`).join('');
+  const note=`<p class="hint" style="margin-top:12px">نعرض المحافظة فقط، لا المدينة أو القرية، حفاظًا على خصوصية المشاركين. والأعداد تخص من شاركونا، لا السكان.</p>`;
+  if(!g)return `<aside class="card"><h3>خريطة المشاركين</h3><p class="hint">${es.length} مشاركة على الخريطة${ui.mapL?` من السلالة ${esc(ui.mapL)}`:''}${ui.mapB?` في الفرع <span dir="ltr">${esc(ui.mapB.split('>').pop())}</span>`:''}. اضغط على أي محافظة لترى عيناتها.</p><div class="legend">${lg}</div>${note}</aside>`;
+  const items=list.map(e=>{const L=linOf(e),last=e.path[e.path.length-1],age=DATA.ages[last]?DATA.ages[last].replace(' · FTDNA',''):'',nm=e.name&&!e.hideName?e.name:'';
+    return `<div class="pi${nm?'':' anon'}" style="--c:${linCol(L)}"><b>${nm?esc(nm):'مشارك'}</b><span class="s">${esc(last)}${age?' · '+esc(age):''}</span></div>`}).join('');
+  return `<aside class="card" style="--c:var(--gold)"><h3>${esc(g)}</h3><p class="hint">${list.length} مشاركة${ui.mapL||ui.mapB?' ضمن التحديد الحالي':''}</p>
+  <div class="plist">${items||'<p class="hint">لا مشاركات هنا ضمن هذا التحديد.</p>'}</div>
+  <div class="controls" style="margin-top:12px"><button type="button" class="btn solid" id="mapShow">اعرض عيناتها في الشجرة</button><button type="button" class="btn" id="mapClose">إغلاق</button></div>${note}</aside>`}
+function wireMap(){
+  document.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{ui.mapL=b.dataset.ml;render();});
+  const s=document.getElementById('mapB');if(s)s.onchange=()=>{ui.mapB=s.value;render();};
+  const r=document.getElementById('mapReset');if(r)r.onclick=()=>{ui.mapB='';ui.mapL='';render();};
+  document.querySelectorAll('[data-mg]').forEach(el=>{const go=()=>{ui.mapG=ui.mapG===el.dataset.mg?'':el.dataset.mg;render();if(ui.mapG&&window.innerWidth<880){const c=document.querySelector('.card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})}};
+    el.addEventListener('click',go);el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go()}})});
+  const sh=document.getElementById('mapShow');if(sh)sh.onclick=()=>{ui.gov=ui.mapG;ui.view='draw';render();const t=document.getElementById('tree');if(t)t.scrollIntoView({block:'start',behavior:'smooth'});};
+  const cl=document.getElementById('mapClose');if(cl)cl.onclick=()=>{ui.mapG='';render();};
+}
+
+const SITE='https://syriangenome.com/tree.html';
+function toast(t){let el=document.querySelector('.toast');if(el)el.remove();el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=t;document.body.appendChild(el);setTimeout(()=>el.remove(),2600)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(_){return false}}}
+async function copyLink(t){const ok=await copyText(t);toast(ok?'تم نسخ الرابط ✓':'انسخ الرابط: '+t)}
+function yearsAgo(name){const b=bpOf(name);if(!b)return null;const st=b<3000?50:100;return Math.round(b/st)*st}
+function linOfNode(n){const k=pathKey(n),ls=new Set(DATA.entries.filter(x=>inBranch(x,k)).map(linOf));return ls.size===1?[...ls][0]:(n.letter||[...ls][0]||'')}
+async function branchImage(node){
+  try{await document.fonts.ready}catch(e){}
+  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const AR="'Noto Naskh Arabic','Amiri',serif",DI="Lemonada,'Noto Naskh Arabic',serif",LA="Lora,Georgia,serif";
+  const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0a1724');gr.addColorStop(1,'#10263a');c.fillStyle=gr;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(80,170,190,.10)';c.lineWidth=1;for(let x=0;x<W;x+=36){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=36){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  const glow=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)};
+  glow(900,180,320,'rgba(232,184,102,.16)');glow(160,1000,360,'rgba(86,206,222,.10)');
+  c.direction='rtl';c.textAlign='center';c.textBaseline='alphabetic';
+  const T=(t,x,y,f,col)=>{c.font=f;c.fillStyle=col;c.fillText(t,x,y)};
+  T('شجرة الجينوم السوري',540,92,`700 46px ${DI}`,'#e8b866');
+  T('فرعٌ من شجرة السلالات الأبوية السورية',540,146,`400 30px ${AR}`,'#c9d6e3');
+  /* branch name box */
+  const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+  rr(60,186,960,196,30);c.fillStyle='rgba(10,24,38,.88)';c.fill();c.strokeStyle='#e8b866';c.lineWidth=3;c.stroke();
+  const L=linOfNode(node);T(L?`السلالة ${L}`:'',540,232,`700 28px ${AR}`,'#9fb1c4');
+  c.direction='ltr';let fs=104;c.font=`700 ${fs}px ${LA}`;while(c.measureText(node.name).width>900&&fs>50){fs-=4;c.font=`700 ${fs}px ${LA}`}
+  c.fillStyle='#f6d696';c.fillText(node.name,540,320);
+  const anc=ancestry(node).map(a=>a.name).filter(n=>!isBack(n));const tail=anc.slice(-4,-1);
+  if(tail.length){c.font=`400 24px ${LA}`;c.fillStyle='#8fa3b8';c.fillText((anc.length>4?'… › ':'')+tail.join(' › ')+' ›',540,362)}
+  c.direction='rtl';
+  /* age */
+  const age=DATA.ages[node.name],ya=yearsAgo(node.name);
+  if(age){T('يقدّر FamilyTreeDNA عمر هذا الفرع بـ',540,440,`400 30px ${AR}`,'#c9d6e3');
+    T(age.replace(/\s*·\s*FTDNA/,''),540,510,`700 58px ${AR}`,'#e8b866');
+    if(ya)T(`أي قبل قرابة ${ya.toLocaleString('en-US')} سنة`,540,562,`400 30px ${AR}`,'#9fb1c4');}
+  /* mini map */
+  const regs=Object.keys(node.regions).filter(r=>GEO.g[r]);const s=.40,mw=GEO.w*s,mh=GEO.h*s,ox=540-mw/2,oy=age?600:430;
+  c.save();c.translate(ox,oy);c.scale(s,s);
+  for(const [g,v] of Object.entries(GEO.g)){const p=new Path2D(v.d);const on=regs.includes(g);c.fillStyle=on?'rgba(232,184,102,.85)':'#132a40';c.fill(p);c.strokeStyle=on?'#f6d696':'#2a4b66';c.lineWidth=on?3:1.6;c.stroke(p)}
+  c.restore();
+  for(const g of regs){const v=GEO.g[g];const x=ox+v.x*s,y=oy+v.y*s;c.beginPath();c.arc(x,y,9,0,7);c.fillStyle='#0a1724';c.fill();c.lineWidth=3;c.strokeStyle='#f6d696';c.stroke()}
+  /* stats */
+  const sy=oy+mh+24;
+  const box=(x,n,lab)=>{rr(x-200,sy,400,128,24);c.fillStyle='rgba(10,24,38,.88)';c.fill();c.strokeStyle='#56cede';c.lineWidth=2.5;c.stroke();
+    c.direction='ltr';T(String(n),x,sy+66,`700 54px ${LA}`,'#f6d696');c.direction='rtl';T(lab,x,sy+108,`700 26px ${AR}`,'#e9eef4')};
+  box(760,node.total,'مشاركًا في الفرع');box(320,regs.length,regs.length===1?'محافظة':'محافظات');
+  const gl=regs.join(' • ');let gf=30;c.font=`400 ${gf}px ${AR}`;while(c.measureText(gl).width>960&&gf>18){gf-=2;c.font=`400 ${gf}px ${AR}`}
+  T(gl,540,sy+172,`400 ${gf}px ${AR}`,'#c9d6e3');
+  /* footer */
+  rr(60,H-140,960,96,26);c.fillStyle='rgba(40,32,16,.92)';c.fill();c.strokeStyle='#e8b866';c.lineWidth=2.5;c.stroke();
+  T('ما فرعك أنت؟ اكتشف مكانك في الشجرة',540,H-96,`700 32px ${AR}`,'#f6d696');
+  c.direction='ltr';T('syriangenome.com/tree.html',540,H-58,`400 26px ${LA}`,'#e8b866');
+  return new Promise(r=>cv.toBlob(r,'image/png'));
+}
+async function shareBranch(node){
+  toast('جارٍ تجهيز الصورة…');
+  const blob=await branchImage(node);if(!blob){toast('تعذّر إنشاء الصورة');return}
+  const fn=`syrian-genome-${slug(node.name)}.png`,file=new File([blob],fn,{type:'image/png'}),url=SITE+'#n-'+slug(node.name);
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'شجرة الجينوم السوري',text:`فرع ${node.name} في شجرة الجينوم السوري: ${url}`});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(window.claude&&claude.use){const d=await claude.use('downloads');if(d){const b64=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.readAsDataURL(blob)});await d.save({filename:fn,data:b64});return}}}catch(e){}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('تم تنزيل الصورة ✓');
+}
+
+function goalHTML(){const n=DATA.entries.length,steps=[50,100,150,200,300,500,1000],g=steps.find(x=>x>n)||Math.ceil((n+1)/500)*500,prev=[0,...steps].filter(x=>x<=n).pop()||0,left=g-n;
+  return `<section class="goal" aria-label="الهدف التالي"><div class="top"><span>🎯 الهدف التالي: <b>${g} ${g%100===0?'مشارك':'مشاركًا'}</b></span><span class="k">${n} / ${g}</span></div><div class="tr" role="progressbar" aria-valuemin="0" aria-valuemax="${g}" aria-valuenow="${n}"><i style="width:${Math.max(3,n/g*100).toFixed(1)}%"></i></div><p class="hint" style="margin:6px 0 0">${left===1?'بقي مشارك واحد!':left===2?'بقي مشاركان فقط!':`بقي ${left} ${left<=10?'مشاركين':left%100===0?'مشارك':'مشاركًا'}؛`} <a href="${FORM}" target="_blank" rel="noopener">أرسل نتيجتك</a> وكن منهم.</p>${howHTML()}</section>`}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform';
+function howHTML(){return `<details class="how"><summary>كيف أشارك نتيجتي؟ ثلاث خطوات</summary><ol>
+<li><b>تأكّد أن نتيجتك تحدّد فرعًا عميقًا</b>، مثل <bdi class="en">J-FGC1695</bdi>، لا الحرف العام <bdi class="en">J1</bdi> وحده. نقبل Big Y وYSEQ وSNP Pack وFamily Finder، ونضيف فحوص الماركرات (Y-37 حتى Y-111) إلى مستوى أعلى متوقَّع فقط.</li>
+<li><b>املأ نموذج المشاركة</b> وأرفق لقطة شاشة تُظهر فرعك الأخير ومسار تحوّراته (من FTDNA Discover أو نتيجة YSEQ)، مع محافظتك ونوع فحصك. لا ترسل رقم الكيت ولا كلمة المرور ولا ملفات البيانات الخام.</li>
+<li><b>وافق على النشر</b>: لا نعرض إلا المحافظة، والاسم اختياري ولا يظهر إلا بموافقتك الصريحة. الشجرة حاليًا للسوريين.</li></ol>
+<a class="btn solid" href="${FORM}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📩 افتح نموذج المشاركة</a></details>`}
+function feedHTML(){const es=DATA.entries.map((e,i)=>({e,i})).sort((a,b)=>(b.e.added||'').localeCompare(a.e.added||'')||b.i-a.i).slice(0,10);if(!es.length)return'';
+  const lastDay=es[0].e.added||'';
+  const cards=es.map(({e})=>{const last=e.path[e.path.length-1],L=linOf(e),nm=e.name&&!e.hideName?e.name:'',key=full(e.path).join('>');
+    return `<button type="button" class="fc" data-fk="${esc(key)}" style="--c:${(typeof linCol==='function'?linCol(L):colorOf(L[0]))}"><div class="w"><span>📍 ${esc(e.region)}</span>${e.added===lastDay?'<span class="new">جديد</span>':`<span>${esc((e.added||'').slice(5).split('-').reverse().join('/'))}</span>`}</div><div class="s">${esc(last)}</div><div class="n">${nm?esc(nm):'<span style="color:var(--muted)">مشارك</span>'}</div></button>`}).join('');
+  return `<section class="dist"><h2>آخر المنضمّين إلى الشجرة</h2><div class="feed">${cards}</div></section>`}
+
+ui.ftZ=1;ui.ftRow=46;ui.ftL='';ui.ftRoot='';
+const ERAS=[[-99999,-3300,'العصر الحجري','#3a3524'],[-3300,-1200,'العصر البرونزي','#4b3621'],[-1200,-330,'العصر الحديدي','#3b2c40'],[-330,636,'العصور الكلاسيكية','#23334c'],[636,1516,'العصور الوسطى','#24402f'],[1516,4000,'العصر الحديث','#1d4256']];
+const HEADS={'J-M267':'J1','J-M172':'J2','R-M173':'R1','R-M343':'R1b','R-M198':'R1a','R-V88':'R1b-V88','R-M479':'R2'};
+const headOf=n=>HEADS[n.name]||(n.top&&n.letter)||'';
+function ftHTML(){
+  const es=filtered().filter(e=>!ui.ftL||linOf(e)===ui.ftL);
+  const present=[...new Set(DATA.entries.map(linOf))].sort((a,b)=>LIN_ORDER.indexOf(a)-LIN_ORDER.indexOf(b));
+  const chips=`<button type="button" class="lchip all" data-fl="" aria-pressed="${!ui.ftL}">الكل</button>`+present.map(L=>`<button type="button" class="lchip" data-fl="${L}" style="--c:${linCol(L)}" aria-pressed="${ui.ftL===L}">${L}</button>`).join('');
+  const tools=`<div class="fttools"><span class="lab">السلالة:</span>${chips}</div><div class="fttools"><span class="lab">تكبير:</span><button type="button" class="zb" data-z="-1" aria-label="تصغير">−</button><button type="button" class="zb" data-z="1" aria-label="تكبير">+</button><button type="button" class="zb" data-z="0" aria-label="ملاءمة" style="width:auto;padding:0 10px">ملاءمة</button><label class="anct"><input type="checkbox" id="ftAnc"${ui.ftAnc!==false?' checked':''}> 🏺 عينات أثرية</label><span class="lab" style="margin-inline-start:10px">المسافات:</span><input type="range" id="ftRow" min="30" max="80" step="2" value="${ui.ftRow}" aria-label="المسافة بين الأسطر"></div>`;
+  if(!es.length)return tools+`<div class="empty"><b>لا مشاركات تطابق هذا الاختيار</b></div>`;
+  const B=build(es);let start=B.top||(B.kids.size===1?[...B.kids.values()][0]:null);
+  let focus=null,backKey='';
+  if(ui.ftRoot){const fk=findAll(B.full,n=>pathKey(n)===ui.ftRoot)[0];
+    if(fk&&(!ui.sel||ui.sel===ui.ftRoot||ui.sel.startsWith(ui.ftRoot+'>')))focus=fk;else ui.ftRoot='';}
+  if(focus){let p=focus.parent;while(p&&p.name&&p.kids.size<2&&!p.direct)p=p.parent;backKey=p&&p.name?pathKey(p):'';
+    if(backKey&&B.top&&(pathKey(B.top)+'>').startsWith(backKey+'>'))backKey='';start=focus}
+  const crumbs=focus?`<div class="ftcrumb"><button type="button" class="ftback" data-fr="${esc(backKey)}">↩ الفرع الأب</button><button type="button" class="crb all" data-fr="">كل الشجرة</button>${(()=>{const A=ancestry(focus).filter(a=>a===focus||a.kids.size>1||a.direct);return (A.length>4?'<span class="sep">…</span>':'')+A.slice(-4).map(a=>`<button type="button" class="crb${a===focus?' cur':''}" data-fr="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('<span class="sep">‹</span>')})()}</div>`:`<div class="fthint">اضغط على أي تحوّر لتعرض فرعه وحده، وارجع بسهم «الفرع الأب».</div>`;
+  const nqc=ui.nq?`<div class="ftcrumb"><button type="button" class="nqchip" id="nqx">✕ إلغاء تمييز «${esc(ui.nq)}»</button></div>`:'';
+  const virt=!start;if(virt)start={name:'',kids:B.kids,people:[],total:es.length,direct:0,parent:null,virtual:1};
+  const hitKeys=ui.q?new Set(findAll(B.full,n=>matches(n,ui.q)).map(pathKey)):new Set();
+  function comp(n,via){const D={n,via,kids:[],people:n.people||[]};
+    for(const c of sorted(n.kids)){const chain=[];let m=c;while(m.kids.size===1&&!m.direct&&!headOf(m)&&!hitKeys.has(pathKey(m))&&pathKey(m)!==ui.sel){chain.push(m);m=[...m.kids.values()][0]}D.kids.push(comp(m,chain))}return D}
+  const R=comp(start,[]);
+  let row=0;const RH=ui.ftRow,top=98;
+  /* time scale */
+  let Tmax=0;(function w(D){const b=bpOf(D.n.name);if(b)Tmax=Math.max(Tmax,b);for(const v of D.via){const bv=bpOf(v.name);if(bv)Tmax=Math.max(Tmax,bv)}D.kids.forEach(w)})(R);
+  Tmax=Math.max(Tmax*1.12,600);
+  const box=document.getElementById('ftbox'),vw=Math.max(320,(box?box.clientWidth:(document.querySelector('.tree')||{}).clientWidth||900)-20);
+  const Lm=focus?74:28,Rm=250;let plotW=Math.max(380,(vw-Lm-Rm)*ui.ftZ);
+  const f=t=>Math.log(Math.max(0,t)+250),f0=f(0),fM=f(Tmax);
+  const X=t=>Lm+(fM-f(t))/(fM-f0)*plotW;let X0=X(0);
+  const radOf=D=>D.n.virtual?0:Math.min(16,8+Math.sqrt(D.n.total)*1.6);
+  /* positions at the true FTDNA ages (estimate missing ages between parent and children) */
+  const place=()=>{X0=X(0);(function pos(D,px){const b=bpOf(D.n.name);D.est=0;D.x=b!=null?X(b):null;D.kids.forEach(k=>pos(k,D.x));
+    if(D.x==null){const cx=D.kids.map(k=>k.x).filter(v=>v!=null);const lo=px!=null?px:Lm,hi=cx.length?Math.min(...cx):X0-30;D.x=(lo+hi)/2;D.est=1}})(R,null);if(virt)R.x=Lm};
+  place();
+  /* widen the scale (not the ages) until close parent/child circles have room */
+  {let need=1;const kMax=vw<600?2.4:1.7;(function w(D){for(const k of D.kids){const dx=k.x-D.x,g=radOf(D)+radOf(k)+10;if(!D.n.virtual&&dx>=6&&dx<g)need=Math.max(need,g/dx);w(k)}})(R);
+   if(need>1){plotW*=Math.min(kMax,need);place()}}
+  /* tiny visual nudge only (max 14px from the true age) */
+  (function gap(D,px,pr){const r=radOf(D),t=D.x;if(px!=null)D.x=Math.min(Math.max(t,px+pr+r+10),t+14,X0-r-4);D.kids.forEach(k=>gap(k,D.x,r))})(R,null,0);
+  const W=Lm+plotW+Rm;
+  /* rows: an ancestor sits on its first child's row, or on its own row above when they would touch */
+  (function lay(D){const ys=[];const own=!D.n.virtual&&D.kids.length&&D.kids[0].x-D.x<radOf(D)+radOf(D.kids[0])+4;
+    if(own){D.y=top+RH/2+(row++)*RH}
+    for(const k of D.kids){lay(k);ys.push(k.y)}D.rows=[];for(const p of D.people){const y=top+RH/2+(row++)*RH;D.rows.push({p,y});ys.push(y)}
+    if(!own)D.y=ys.length?Math.min(...ys):top+RH/2+(row++)*RH})(R);
+  const H=top+row*RH+40;
+  const sel=ui.sel,anc=new Set();if(sel){const parts=sel.split('>');for(let i=1;i<=parts.length;i++)anc.add(parts.slice(0,i).join('>'))}
+  const bez=(x1,y1,x2,y2)=>{const dy=y2-y1;let d;if(Math.abs(dy)<1)d=`M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`;else{const rr=Math.max(0,Math.min(12,Math.abs(dy),(x2-x1)*.5)),sg=dy>0?1:-1;d=`M${x1.toFixed(1)},${y1.toFixed(1)} L${x1.toFixed(1)},${(y2-sg*rr).toFixed(1)} Q${x1.toFixed(1)},${y2.toFixed(1)} ${(x1+rr).toFixed(1)},${y2.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`}return {d,x1,y1,y2}};
+  const yAt=(L,x)=>L.y2;
+  let links='',dots='',nodes='',leaves='';const POS={};
+  (function draw(D){const key=D.n.virtual?'':pathKey(D.n);
+    for(const K of D.kids){const kk=pathKey(K.n),L=bez(D.x,D.y,K.x,K.y),onp=anc.has(kk);
+      links+=`<path class="ln${onp?' hl':''}" data-to="${esc(kk)}" d="${L.d}"/>`;
+      for(const v of K.via){const b=bpOf(v.name);if(b==null)continue;const vx=X(b);if(vx<=D.x||vx>=K.x)continue;POS[v.name]={x:vx,y:yAt(L,vx)};dots+=`<circle class="vd" data-vk="${esc(pathKey(v))}" cx="${vx.toFixed(1)}" cy="${yAt(L,vx).toFixed(1)}" r="3.6"><title>${esc(v.name)}${DATA.ages[v.name]?' · '+esc(DATA.ages[v.name].replace(' · FTDNA','')):''}</title></circle>`}
+      draw(K)}
+    for(const r of D.rows){const L=bez(D.x,D.y,X0,r.y),pk=key,Lc=linCol(linOfNode(D.n));
+      links+=`<path class="ln p${anc.has(pk)&&sel===pk?' hl':''}" data-to="${esc(pk)}" data-pr="1" d="${L.d}"/>`;
+      const nm0=r.p.name||'مشارك',nm=window.innerWidth<600&&nm0.length>20?nm0.slice(0,19)+'…':nm0,w=Math.min(Rm-16,24+(String(r.p.region).length+String(nm).length)*7.2);
+      leaves+=`<g class="pr${ui.nq&&normAr(r.p.name).includes(normAr(ui.nq))?' nmh':''}" data-fk="${esc(pk)}" tabindex="0" role="button" transform="translate(${(X0+6).toFixed(1)},${r.y.toFixed(1)})" style="--c:${Lc}"><rect x="0" y="-13" width="${w.toFixed(0)}" height="26" rx="13"/><text x="${(w-12).toFixed(0)}" y="5" text-anchor="start" direction="rtl"><tspan class="rg">${esc(r.p.region)}</tspan> · ${esc(nm)}</text></g>`}
+    if(D.n.virtual)return;
+    POS[D.n.name]={x:D.x,y:D.y};
+    const isS=sel===key,hit=hitKeys.has(key),col=linCol(linOfNode(D.n)),rad=Math.min(16,8+Math.sqrt(D.n.total)*1.6);
+    nodes+=`<g class="nd${hit?' hit':''}" data-k2="${esc(key)}" tabindex="0" role="button" aria-label="${esc(D.n.name)}" transform="translate(${D.x.toFixed(1)},${D.y.toFixed(1)})"><circle class="b" r="${rad.toFixed(1)}" fill="${D.est?'#0c1c2b':col}" stroke="${isS?'#fff':col}" stroke-width="${isS?3.5:2}"/><circle cx="0" cy="${(-rad*.28).toFixed(1)}" r="${(rad*.28).toFixed(1)}" fill="${D.est?col:'#0c1c2b'}" opacity=".9"/><path d="M${(-rad*.5).toFixed(1)},${(rad*.55).toFixed(1)} a${(rad*.5).toFixed(1)},${(rad*.42).toFixed(1)} 0 0 1 ${(rad).toFixed(1)},0" fill="${D.est?col:'#0c1c2b'}" opacity=".9"/><title>${esc(D.n.name)}${DATA.ages[D.n.name]?' · '+esc(DATA.ages[D.n.name].replace(' · FTDNA','')):''} · ${D.n.total}</title></g>`+
+      `<text class="nl${isS?' s':''}" x="${D.x.toFixed(1)}" y="${(D.y-rad-6).toFixed(1)}" text-anchor="middle">${esc(D.n.name)}${headOf(D.n)?`<tspan class="hd"> · ${esc(headOf(D.n))}</tspan>`:''}</text>`})(R);
+  if(focus){const r0=radOf(R),ax0=R.x-r0-24;links+=`<path class="ln" d="M${(ax0+11).toFixed(1)},${R.y.toFixed(1)} L${(R.x-r0).toFixed(1)},${R.y.toFixed(1)}" stroke-dasharray="3 4"/>`;
+    nodes+=`<g class="ftup" data-fr="${esc(backKey)}" tabindex="0" transform="translate(${ax0.toFixed(1)},${R.y.toFixed(1)})" role="button" aria-label="الرجوع إلى الفرع الأب"><title>الرجوع إلى الفرع الأب</title><circle r="12"/><path d="M3,-6 L-4,0 L3,6"/></g>`}
+  if(ui.ftAnc!==false)ANC.forEach((a,i)=>{const p=POS[a.at];if(!p)return;const xa=X(2026-a.y);if(!(xa>=6))return;const ya=p.y-33;
+    links+=`<path class="ancln" d="M${p.x.toFixed(1)},${p.y.toFixed(1)} L${p.x.toFixed(1)},${ya.toFixed(1)} L${xa.toFixed(1)},${ya.toFixed(1)}"/>`;
+    nodes+=`<g class="anc" data-ai="${i}" tabindex="0" role="button" aria-label="عينة أثرية: ${esc(a.n)}" transform="translate(${xa.toFixed(1)},${ya.toFixed(1)})"><title>${esc(a.n)} · ${esc(a.hg)} · ${esc(a.d)}</title><path d="M0,-8 L8,0 L0,8 L-8,0Z"/></g>`});
+  /* axis + eras */
+  const yrs=[-60000,-40000,-20000,-10000,-5000,-3000,-2000,-1000,1,500,1000,1500,2026];let lastX=-1e9,ax='',grid='';
+  for(const d of yrs){const t=2026-d;if(t>Tmax)continue;const x=X(t);if(x-lastX<64)continue;lastX=x;
+    const lab=d===2026?'اليوم':d<0?`${(-d).toLocaleString('en-US')} ق.م`:`${d} م`;
+    ax+=`<text x="${x.toFixed(1)}" y="30" text-anchor="middle" font-size="12.5" fill="#cfe0ef" direction="rtl">${lab}</text><line x1="${x.toFixed(1)}" y1="38" x2="${x.toFixed(1)}" y2="46" stroke="#4a6a86"/>`;
+    grid+=`<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${H}" stroke="#1f3a52" stroke-width="1"/>`}
+  let era='';for(const [a,b,nm,c] of ERAS){const xa=Math.max(Lm,X(Math.max(0,2026-a))),xb=Math.min(X0,X(Math.max(0,2026-b)));if(xb-xa<2)continue;
+    era+=`<rect x="${xa.toFixed(1)}" y="0" width="${(xb-xa).toFixed(1)}" height="30" fill="${c}"/>`+(xb-xa>70?`<text x="${((xa+xb)/2).toFixed(1)}" y="20" text-anchor="middle" font-size="12.5" fill="#e9eef4" direction="rtl">${nm}</text>`:'')}
+  return tools+crumbs+nqc+`<div class="ftbox" id="ftbox" dir="ltr"><svg class="ftax" width="${W}" height="48" aria-hidden="true">${ax}</svg><svg class="ft${sel?' dim':''}" width="${W}" height="${H}" role="img" aria-label="الشجرة الزمنية للسلالات الأبوية السورية" style="margin-top:-48px"><g>${grid}</g><line x1="${X0}" y1="0" x2="${X0}" y2="${H}" stroke="#4a6a86" stroke-dasharray="4 5"/>${links}${dots}${nodes}${leaves}</svg><svg class="ftera" width="${W}" height="30" aria-hidden="true">${era}</svg></div><p class="tlnote">المحور الأفقي هو الزمن: كلما اتجه الفرع يسارًا كان أقدم، بحسب أعمار FTDNA التقديرية، على مقياس مضغوط يفسح للفروع الحديثة. الدوائر الصغيرة تحوّرات لا تتفرّع (مرّر عليها لترى اسمها)، والأشرطة على اليمين هي المشاركون اليوم. أسماء العصور تقريبية. والمعيّنات البنفسجية 🏺 عينات أثرية منشورة في دراسات محكّمة، اضغط عليها لترى تفاصيلها ومصدرها.</p>`}
+function wireFt(){
+  document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{ui.ftL=b.dataset.fl;ui.ftRoot='';ui.ftSL=null;ui.ftST=null;render();});
+  document.querySelectorAll('.zb').forEach(b=>b.onclick=()=>{const z=+b.dataset.z,box=document.getElementById('ftbox');const fr=box?(box.scrollLeft+box.clientWidth/2)/box.scrollWidth:0;
+    ui.ftZ=z===0?1:Math.max(.6,Math.min(6,ui.ftZ*(z>0?1.5:1/1.5)));render();const nb=document.getElementById('ftbox');if(nb){nb.scrollLeft=fr*nb.scrollWidth-nb.clientWidth/2;ui.ftSL=nb.scrollLeft}});
+  const r=document.getElementById('ftRow');if(r)r.oninput=()=>{ui.ftRow=+r.value;render();const n=document.getElementById('ftRow');if(n)n.focus()};
+  const svg=document.querySelector('svg.ft');if(!svg)return;
+  {let need=0;svg.querySelectorAll('.pr').forEach(g=>{const t=g.querySelector('text'),r=g.querySelector('rect');let L=0;try{L=t.getComputedTextLength()}catch(e){}if(!L)return;const w=L+26;r.setAttribute('width',w.toFixed(0));t.setAttribute('x',(w-13).toFixed(0));const m=/translate\(([\d.]+)/.exec(g.getAttribute('transform'));if(m)need=Math.max(need,+m[1]+w+12)});
+   if(need){const W0=+svg.getAttribute('width');if(need>W0){svg.setAttribute('width',need.toFixed(0));document.querySelectorAll('.ftax,.ftera').forEach(x=>x.setAttribute('width',need.toFixed(0)))}}
+   const boxes=[];svg.querySelectorAll('.nd,.anc').forEach(g=>{const b=g.getBBox(),m=/translate\(([\d.-]+),([\d.-]+)/.exec(g.getAttribute('transform'));if(m)boxes.push([+m[1]+b.x,+m[2]+b.y,+m[1]+b.x+b.width,+m[2]+b.y+b.height])});
+   const placed=[];const hit=r=>boxes.concat(placed).some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3]);
+   svg.querySelectorAll('.nl').forEach(t=>{let b;try{b=t.getBBox()}catch(e){return}const x=+t.getAttribute('x'),y=+t.getAttribute('y'),h=b.height;
+     for(const dy of [0,-h-2,h+2,-(h+2)*2,(h+2)*2,-(h+2)*3]){const r=[b.x,b.y+dy,b.x+b.width,b.y+b.height+dy];if(!hit(r)){if(dy)t.setAttribute('y',(y+dy).toFixed(1));placed.push(r);return}}placed.push([b.x,b.y,b.x+b.width,b.y+b.height])});}
+  const anc=k=>{const s=new Set(),p=k.split('>');for(let i=1;i<=p.length;i++)s.add(p.slice(0,i).join('>'));return s};
+  const hl=k=>{const a=anc(k);svg.classList.add('dim');svg.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hl',a.has(l.dataset.to)&&(!l.dataset.pr||l.dataset.to===k)))};
+  const clear=()=>{if(ui.sel){hl(ui.sel)}else{svg.classList.remove('dim');svg.querySelectorAll('.ln.hl').forEach(l=>l.classList.remove('hl'))}};
+  svg.querySelectorAll('.pr,.nd').forEach(g=>{const k=g.dataset.fk||g.dataset.k2;g.addEventListener('mouseenter',()=>hl(k));g.addEventListener('mouseleave',clear);
+    g.addEventListener('click',()=>{const isN=g.classList.contains('nd');if(isN&&k!==ui.ftRoot){ui.ftRoot=k;ui.ftReset=1}const parts=k.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));select(k);if(!isN&&window.innerWidth<880){const c=document.querySelector('.card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})}})});
+  document.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',()=>{ui.ftRoot=b.dataset.fr;ui.ftReset=1;render()}));
+  {const x=document.getElementById('nqx');if(x)x.onclick=()=>{ui.nq='';render()}}
+  {const c=document.getElementById('ftAnc');if(c)c.onchange=()=>{ui.ftAnc=c.checked;render()}}
+  svg.querySelectorAll('.anc').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();showAnc(+g.dataset.ai)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAnc(+g.dataset.ai)}})});
+  svg.querySelectorAll('.pr,.nd,.ftup').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}));
+  const box=document.getElementById('ftbox');
+  if(box){if(ui.ftSL==null&&box.scrollWidth>box.clientWidth+20){const pl=svg.querySelector('line[stroke-dasharray]');const x0=pl?+pl.getAttribute('x1'):box.scrollWidth;{const up=svg.querySelector('.ftup'),m=up&&/translate\(([\d.-]+)/.exec(up.getAttribute('transform'));box.scrollLeft=m?Math.max(0,+m[1]-24):0}ui.ftSL=box.scrollLeft}else if(ui.ftSL!=null)box.scrollLeft=ui.ftSL;if(ui.ftST!=null)box.scrollTop=ui.ftST;box.addEventListener('scroll',()=>{ui.ftSL=box.scrollLeft;ui.ftST=box.scrollTop},{passive:true});
+    if(ui.ftJump){ui.ftJump=0;const t=svg.querySelector('.nd.hit')||svg.querySelector(`.nd[data-k2="${CSS.escape(ui.sel||'')}"]`);if(t){const bb=t.getBoundingClientRect(),bx=box.getBoundingClientRect();box.scrollTop+=bb.top-bx.top-box.clientHeight/2;box.scrollLeft+=bb.left-bx.left-box.clientWidth/2}}}
+}
+
+let storyT=null;
+function stopStory(){clearTimeout(storyT);storyT=null;const o=document.getElementById('story');if(o)o.remove();document.querySelectorAll('svg.ft .stm').forEach(x=>x.remove())}
+function eraOf(y){for(const [a,b,nm] of ERAS)if(y>=a&&y<b)return nm;return ''}
+function startStory(key){
+  ui.view='time';if(ui.ftRoot&&!(key===ui.ftRoot||key.startsWith(ui.ftRoot+'>')))ui.ftRoot='';ui.ftReset=1;ui.sel=key;render();
+  const svg=document.querySelector('svg.ft'),box=document.getElementById('ftbox');if(!svg||!box)return;
+  const parts=key.split('>'),steps=[];
+  for(let i=1;i<=parts.length;i++){const k=parts.slice(0,i).join('>'),nm=parts[i-1];
+    const el=svg.querySelector(`.nd[data-k2="${CSS.escape(k)}"]`)||svg.querySelector(`.vd[data-vk="${CSS.escape(k)}"]`);if(!el)continue;
+    let x,y;if(el.classList.contains('vd')){x=+el.getAttribute('cx');y=+el.getAttribute('cy')}else{const m=/translate\(([\d.-]+),([\d.-]+)/.exec(el.getAttribute('transform'));x=+m[1];y=+m[2]}
+    steps.push({k,nm,x,y,nd:el.classList.contains('nd')})}
+  const S=steps.filter((s,i)=>i===steps.length-1||s.nd);if(!S.length)return;
+  const node=nodeByKey(key,build(DATA.entries)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  svg.classList.add('dim');svg.querySelectorAll('.ln.hl').forEach(l=>l.classList.remove('hl'));
+  const NS='http://www.w3.org/2000/svg',mk=document.createElementNS(NS,'g');mk.setAttribute('class','stm');
+  mk.innerHTML='<circle r="20" class="p"/><circle r="8" class="c"/>';mk.style.transform=`translate(${S[0].x}px,${S[0].y}px)`;svg.appendChild(mk);
+  const o=document.createElement('div');o.id='story';o.setAttribute('role','status');o.setAttribute('aria-live','polite');
+  o.innerHTML='<div class="sc"></div><div class="sb"><i></i></div><button type="button" class="sx" aria-label="إيقاف القصة">✕</button>';document.body.appendChild(o);
+  o.querySelector('.sx').onclick=()=>{stopStory();render()};
+  const cap=o.querySelector('.sc'),bar=o.querySelector('.sb i');
+  box.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+  let i=0;
+  const step=()=>{if(!document.getElementById('story'))return;
+    if(i<S.length){const s=S[i],b=bpOf(s.nm),ya=yearsAgo(s.nm),age=DATA.ages[s.nm]?DATA.ages[s.nm].replace(/\s*·\s*FTDNA/,''):'';
+      mk.style.transform=`translate(${s.x}px,${s.y}px)`;
+      svg.querySelectorAll('.ln').forEach(l=>{const t=l.dataset.to;if(t&&!l.dataset.pr&&(s.k===t||s.k.startsWith(t+'>')))l.classList.add('hl')});
+      box.scrollTo({left:Math.max(0,s.x-box.clientWidth*.45),top:Math.max(0,s.y-box.clientHeight*.42),behavior:reduce?'auto':'smooth'});
+      cap.innerHTML=`<span class="st">${i===0?'البداية':i===S.length-1?'الفرع':'ثم'}</span><b class="en">${esc(s.nm)}</b>${age?`<span class="ag">${esc(age)}${ya?` · قبل نحو ${ya.toLocaleString('en-US')} سنة`:''}</span>`:''}${b!=null?`<span class="er">${esc(eraOf(2026-b))}</span>`:''}`;
+      bar.style.width=((i+1)/(S.length+1)*100).toFixed(1)+'%';i++;storyT=setTimeout(step,i===1?1500:1700)}
+    else{const regs=node?Object.entries(node.regions).filter(([r])=>r&&r!=='غير محدد').sort((a,b)=>b[1]-a[1]):[];
+      svg.querySelectorAll(`.ln[data-pr][data-to="${CSS.escape(key)}"]`).forEach(l=>l.classList.add('hl'));
+      cap.innerHTML=`<span class="st">واليوم</span><b class="ar">${node?(node.total===1?'مشارك واحد':nmCount(node.total)):''} في ${regs.length===1?'محافظة واحدة':regs.length===2?'محافظتين':regs.length+' محافظات'}</b><span class="ag">${regs.slice(0,6).map(r=>esc(r[0])).join('، ')}</span><button type="button" class="btn sr">↻ أعِد القصة</button>`;
+      bar.style.width='100%';cap.querySelector('.sr').onclick=()=>startStory(key);storyT=null}};
+  storyT=setTimeout(step,reduce?50:500)}
+function render(){
+  stopStory();
+  {const fb=document.getElementById('ftbox');if(ui.ftReset){ui.ftSL=null;ui.ftST=null;ui.ftReset=0}else if(fb){ui.ftSL=fb.scrollLeft;ui.ftST=fb.scrollTop}}
+  const all=build(DATA.entries),root=build(filtered());
+  const regions=new Set(DATA.entries.map(e=>e.region).filter(r=>r&&r!=='غير محدد'));
+  const deep=DATA.entries.filter(e=>depthOf(e.test)==='deep').length;
+  let hint='';
+  if(ui.q){const hits=findAll(root,n=>matches(n,ui.q));hits.forEach(h=>ancestry(h).slice(0,-1).forEach(a=>open.add(pathKey(a))));hint=hits.length?`عدد الفروع المطابقة: ${hits.length}`:'لا يوجد فرع مطابق بعد';}
+  const byL={};for(const e of DATA.entries){const L=majorLetter(e.path[e.path.length-1]||'')||'?';byL[L]=(byL[L]||0)+1}
+  const tops=Object.entries(byL).map(([name,total])=>{const r=findAll(all,n=>n.top&&n.letter===name)[0];return {name,total,key:r?pathKey(r):''}}).sort((a,b)=>b.total-a.total),tot=DATA.entries.length||1,maxTop=tops.length?tops[0].total:1;
+  const bars=tops.map(t=>`<button type="button" class="bar" data-k="${esc(t.key)}"><span class="l" style="color:${colorOf(t.name)}">${esc(t.name)}</span><span class="t"><i style="width:${t.total/maxTop*100}%;background:${colorOf(t.name)}"></i></span><span class="v">${t.total} · ${Math.round(t.total/tot*100)}%</span></button>`).join('');
+  if(ui.view==='map'&&ui.sel&&!ui.mapB&&!ui.mapAuto){ui.mapB=ui.sel;ui.mapAuto=1}if(ui.view!=='map')ui.mapAuto=0;
+  const body=ui.view==='map'?mapHTML():!DATA.entries.length?`<div class="empty"><b>الشجرة بانتظار أول المشاركات</b>املأ بطاقة المشاركة من زر «شارك فرعك في الشجرة» أعلاه، وسيظهر فرعك هنا.</div>`:
+    !root.kids.size?`<div class="empty"><b>لا مشاركات تطابق هذا الاختيار</b>غيّر المحافظة أو نوع الفحص.</div>`:
+    ui.view==='map'?mapHTML():ui.view==='list'?`<ul>${sorted(root.kids).map(rowHTML).join('')}</ul>`:ui.view==='time'?ftHTML():svgHTML(root);
+  app.innerHTML=`<div class="wrap">
+  <header><h1>شجرة السلالات الأبوية السورية</h1><div class="en">Syrian paternal-lineage tree</div>
+  <p class="lead">مشروع تشاركي من صفحة «الجينوم السوري» يجمع السلالات الأبوية التي يشاركنا بها المختبرون السوريون. اضغط على أي تحوّر لتعرض فرعه وحده عبر الزمن، أو ابحث عن تحوّر أو عائلة أو عشيرة أو محافظة.</p><p style="margin:12px 0 0"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📩 شارك فرعك في الشجرة</a> <a class="btn" href="https://syriangenome.com/privacy.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">🔒 سياسة الخصوصية</a></p></header>
+  <div class="stats">
+    <div class="stat"><b>${DATA.entries.length}</b><span>مشاركة</span></div>
+    <div class="stat"><b>${tops.length}</b><span>سلالة كبرى</span></div>
+    <div class="stat"><b>${regions.size}</b><span>محافظة</span></div>
+    <div class="stat"><b>${deep}</b><span>بفحص تحوّرات عميق</span></div>
+  </div>
+  ${goalHTML()}
+  ${feedHTML()}
+  ${tops.length?`<section class="dist"><h2>توزّع السلالات الكبرى بين المشاركين</h2><div class="bars">${bars}</div></section>`:''}
+  ${govHTML()}
+  <div class="controls">
+    <span class="qwrap"><input id="q" type="search" placeholder="🔍 ابحث عن تحوّر أو عائلة أو عشيرة" value="${esc(ui.q)}" aria-label="ابحث عن تحوّر" autocomplete="off">${sugHTML(root.full)}</span>
+    <select id="gov" aria-label="المحافظة"><option value="">كل المحافظات</option>${GOVS.map(g=>`<option${ui.gov===g?' selected':''}>${g}</option>`).join('')}</select>
+    <select id="dep" aria-label="نوع الفحص"><option value="">كل الفحوصات</option>${['deep','panel','top','str','ff','other'].map(d=>`<option value="${d}"${ui.depth===d?' selected':''}>${DEPTH_AR[d]}</option>`).join('')}</select>
+    <span class="seg" role="group" aria-label="طريقة العرض"><button type="button" data-v="time" aria-pressed="${ui.view==='time'}">الشجرة الزمنية</button><button type="button" data-v="map" aria-pressed="${ui.view==='map'}">خريطة 🗺️</button><button type="button" data-v="draw" aria-pressed="${ui.view==='draw'}">مخطّط</button><button type="button" data-v="list" aria-pressed="${ui.view==='list'}">قائمة</button></span>
+    ${ui.view!=='time'&&ui.view!=='map'?`<span class="seg" role="group" aria-label="طريقة الفتح"><button type="button" data-m="step" aria-pressed="${ui.mode==='step'}">فرعًا فرعًا</button><button type="button" data-m="run" aria-pressed="${ui.mode==='run'}">حتى التفرّع</button></span>`:''}
+    ${ui.view!=='map'&&ui.view!=='time'?`<button type="button" class="btn" id="all">فتح الكل</button><button type="button" class="btn" id="none">طيّ الكل</button>`:''}
+  </div>
+  <div class="hint" aria-live="polite">${hint}</div>
+  <div class="main${ui.view==='time'?' wide':''}"><div class="tree" id="tree">${body}</div>${ui.view==='map'?mapPanelHTML():cardHTML(root)}</div>
+  ${DATA.entries.length>1?calcHTML(all.full):''}
+  <p class="note">الأرقام تعكس من شاركونا نتائجهم، لا نسب السلالات بين السوريين جميعًا. وفحوصات الماركرات (Y-37 حتى Y-111) تُظهر سلالة متوقعة في مستوى أعلى من الشجرة، ونتائج Family Finder مبنية على تحوّرات مفحوصة فعلًا لكنها تقف عند فرع متوسط العمق، بينما يحدد Big Y الفرع بأدق تفصيل. لا نعرض أسماء المشاركين إلا لمن وافق على ذلك صراحة.</p>
+  ${isAdmin?adminHTML():''}
+  <footer><span><a href="https://syriangenome.com/" target="_blank" rel="noopener">الجينوم السوري</a> <span class="en">· Syrian Genome</span></span><span><a href="https://syriangenome.com/" target="_blank" rel="noopener">الرئيسية</a> · <a href="https://syriangenome.com/privacy.html" target="_blank" rel="noopener">الخصوصية</a> · <a href="https://syriangenome.com/lineages.html" target="_blank" rel="noopener">السلالات في سوريا</a> · <a href="https://syriangenome.com/en.html" target="_blank" rel="noopener" lang="en">English</a> · <a href="https://www.facebook.com/SyrianGenome" target="_blank" rel="noopener">فيسبوك</a> · <a href="https://x.com/SyrianGenome" target="_blank" rel="noopener">X</a></span></footer>
+  </div>`;
+  wire();
+}
+
+const normAr=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و').replace(/ء/g,'').replace(/طاي/g,'طي').toLowerCase().trim();
+const entryKey=e=>full(e.path).join('>');
+const nmCount=n=>`${n} ${n===1?'مشارك':n===2?'مشاركان':n<=10?'مشاركين':'مشاركًا'}`;
+function sugHTML(root){if(!ui.q)return'';const Q=ui.q,Qs=Q.replace(/^[A-Z]+-/,''),nq=normAr(Q);
+  const isLat=/^[A-Z0-9-]+$/.test(Q);
+  const hs=isLat?findAll(root,n=>matches(n,Q)):[];
+  const ex=n=>{const a=n.name.toUpperCase();return a===Q||a.replace(/^[A-Z]+-/,'')===Qs?1:0};
+  hs.sort((a,b)=>ex(b)-ex(a)||a.name.length-b.name.length||b.total-a.total);
+  const fams=!isLat&&nq.length>=2?filtered().filter(e=>e.name&&!e.hideName&&normAr(e.name).includes(nq)):[];
+  const govs=!isLat&&nq.length>=2?GOVS.filter(g=>g!=='غير محدد'&&normAr(g).includes(nq)&&DATA.entries.some(e=>e.region===g)):[];
+  let out='';
+  if(hs.length)out+=hs.slice(0,8).map(n=>`<button type="button" class="sug" role="option" data-sk="${esc(pathKey(n))}"><b dir="ltr">${esc(n.name)}</b><span>${nmCount(n.total)}</span></button>`).join('');
+  if(govs.length)out+=`<div class="sugh">محافظات</div>`+govs.map(g=>`<button type="button" class="sug" role="option" data-sg="${esc(g)}"><b class="ar">📍 ${esc(g)}</b><span>${nmCount(DATA.entries.filter(e=>e.region===g).length)}</span></button>`).join('');
+  if(fams.length){out+=`<div class="sugh">عائلات وعشائر</div>`;
+    if(fams.length>1)out+=`<button type="button" class="sug all" role="option" data-sn="${esc(Q)}"><b class="ar">اعرض كل العينات المطابقة لـ«${esc(Q)}»</b><span>${nmCount(fams.length)}</span></button>`;
+    out+=fams.slice(0,8).map(e=>`<button type="button" class="sug" role="option" data-sk="${esc(entryKey(e))}" data-sn1="${esc(Q)}"><b class="ar">${esc(e.name)}</b><span><i class="rg">${esc(e.region)}</i> · <i dir="ltr">${esc(e.path[e.path.length-1])}</i></span></button>`).join('')}
+  if(!out)return `<div class="sugs"><div class="sugn">${isLat?'هذا التحوّر غير موجود بين عيّنات الشجرة بعد':'لا توجد عائلة أو عشيرة أو محافظة بهذا الاسم في الشجرة بعد'}</div></div>`;
+  return `<div class="sugs" role="listbox">${out}</div>`}
+function pickSnp(k,nq){ui.q='';ui.nq=nq||'';if(ui.view==='map')ui.view='time';if(ui.view==='time'){ui.ftRoot=k;ui.ftReset=1}select(k);const t=document.getElementById('tree');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})}
+function pickName(q){const es=filtered().filter(e=>e.name&&!e.hideName&&normAr(e.name).includes(normAr(q)));if(!es.length)return;
+  const ks=es.map(e=>entryKey(e).split('>'));let i=0;while(ks.every(k=>i<k.length&&k[i]===ks[0][i]))i++;
+  let lca=ks[0].slice(0,Math.max(1,i)).join('>');if(es.length===1)lca=ks[0].join('>');pickSnp(lca,q)}
+function select(key){ui.sel=key;const parts=key.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));
+  try{history.replaceState(null,'','#n-'+slug(parts[parts.length-1]))}catch(e){}render();}
+
+function adminHTML(){
+  const ed=editId?draft.entries.find(x=>x.id===editId):null;
+  const rows=draft.entries.slice().reverse().map(e=>`<div class="row"><span class="p">${esc(e.path.join(' > '))}</span><span class="acts"><button type="button" class="mini-btn" data-edit="${esc(e.id)}">تعديل</button>${e.name?`<button type="button" class="mini-btn" data-hide="${esc(e.id)}">${e.hideName?'إظهار الاسم':'إخفاء الاسم'}</button>`:''}<button type="button" class="mini-btn del" data-del="${esc(e.id)}">حذف</button></span><span>${esc(e.region)} · ${esc(e.test)}${e.name?` · ${esc(e.name)}${e.hideName?' (مخفي)':''}`:''}</span></div>`).join('');
+  return `<section class="admin" aria-label="لوحة المشرف"><h2>لوحة المشرف</h2>
+  <p class="hint">تظهر لك وحدك. أضف المشاركات ثم اضغط «حفظ ونشر» مرة واحدة.</p>
+  <div class="grid">
+    <label style="grid-column:1/-1">المسار الأبوي، أو آخر تحوّر فقط إذا كان فرعه موجودًا في الشجرة<textarea id="fPath" placeholder="J-M267 > J-P58 > J-FGC12">${ed?esc(ed.path.join(' > ')):''}</textarea></label>
+    <label>المحافظة<select id="fGov">${GOVS.map(g=>`<option${ed&&ed.region===g?' selected':''}>${g}</option>`).join('')}</select></label>
+    <label>نوع الفحص<select id="fTest">${TESTS.map(t=>`<option${ed&&ed.test===t?' selected':''}>${esc(t)}</option>`).join('')}</select></label>
+    <label>الاسم (اختياري)<input type="text" id="fName" placeholder="يُعرض فقط بموافقة صاحبه" value="${ed&&ed.name?esc(ed.name):''}"></label>
+    <label class="check"><input type="checkbox" id="fOk"${ed&&ed.name?' checked':''}> وافق صاحبه كتابيًا على عرض اسمه</label>
+  </div>
+  <div class="controls" style="margin-top:12px">${ed?'<span class="pending">تعديل مشاركة: غيّر الحقول ثم اضغط «تحديث»</span><button type="button" class="btn" id="add">تحديث المشاركة</button><button type="button" class="btn" id="cancel">إلغاء</button>':'<button type="button" class="btn" id="add">إضافة إلى المسودة</button>'}
+  <button type="button" class="btn solid" id="save" ${dirty?'':'disabled'}>حفظ ونشر</button><span class="pending">${dirty?'تعديلات غير محفوظة':''}</span></div>
+  <div class="grid" style="margin-top:14px">
+    <label>عمر فرع (اسم التحوّر)<input type="text" id="aNode" placeholder="J-FGC12" dir="ltr"></label>
+    <label>العمر كما يظهر<input type="text" id="aText" placeholder="نحو 3,300 سنة"></label>
+  </div>
+  <div class="controls" style="margin-top:8px"><button type="button" class="btn" id="addAge">إضافة العمر إلى المسودة</button></div>
+  <p class="hint" id="aMsg"></p>
+  <div class="rows">${rows||'<p class="hint">لا مشاركات بعد.</p>'}</div></section>`;
+}
+
+function commit(){DATA=JSON.parse(JSON.stringify(draft));dirty=true;render();}
+function wire(){
+  const q=document.getElementById('q');
+  document.querySelectorAll('.sug').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.sg){ui.gov=b.dataset.sg;ui.q='';ui.ftRoot='';ui.ftReset=1;render()}else if(b.dataset.sn)pickName(b.dataset.sn);else pickSnp(b.dataset.sk,b.dataset.sn1||'')}));
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=document.querySelector('.sug');if(s){e.preventDefault();s.click()}}else if(e.key==='Escape'&&ui.q){ui.q='';render()}});
+  q.addEventListener('input',()=>{ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
+    const f=document.querySelector('.node.hit');if(f)f.scrollIntoView({block:'nearest'});});
+  document.getElementById('gov').onchange=e=>{ui.gov=e.target.value;render();};
+  document.querySelectorAll('.gv[data-gov]').forEach(x=>x.onclick=()=>{ui.gov=ui.gov===x.dataset.gov?'':x.dataset.gov;render();const t=document.getElementById('tree');if(t&&ui.gov)t.scrollIntoView({block:'start',behavior:'smooth'});});
+  document.getElementById('dep').onchange=e=>{ui.depth=e.target.value;render();};
+  wireMap();
+  wireFt();
+  document.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const k=b.dataset.fk;if(ui.view==='map')ui.view='draw';ui.gov='';select(k);const n=document.querySelector('.card');const t=document.getElementById('tree');(window.innerWidth<880&&n?n:t)&&(window.innerWidth<880&&n?n:t).scrollIntoView({block:'start',behavior:'smooth'})});
+  {const cur=ui.sel?nodeByKey(ui.sel,build(DATA.entries)):null;
+   const b1=document.getElementById('shLink');if(b1&&cur)b1.onclick=()=>copyLink(SITE+'#n-'+slug(cur.name));
+   const b2=document.getElementById('shMap');if(b2&&cur)b2.onclick=()=>{ui.mapB=pathKey(cur);ui.view='map';render();const t=document.getElementById('tree');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})};
+   const b3=document.getElementById('shImg');if(b3&&cur)b3.onclick=()=>shareBranch(cur);
+   const b5=document.getElementById('shStory');if(b5&&cur)b5.onclick=()=>startStory(pathKey(cur));
+   document.querySelectorAll('.ancb').forEach(b=>b.onclick=()=>showAnc(+b.dataset.ai));
+   const b4=document.getElementById('mapLink');if(b4)b4.onclick=()=>copyLink(SITE+'#m-'+slug(ui.mapB.split('>').pop()));}
+  document.querySelectorAll('.seg button[data-v]').forEach(b=>b.onclick=()=>{ui.view=b.dataset.v;render();});
+  document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{ui.mode=b.dataset.m;render();});
+  const cA=document.getElementById('cA'),cB=document.getElementById('cB'),cGo=document.getElementById('cGo');
+  if(cA){cA.oninput=()=>{ui.ca=cA.value};cB.oninput=()=>{ui.cb=cB.value};cGo.onclick=()=>{calc();render();const r=document.querySelector('.calc .res');if(r)r.scrollIntoView({block:'nearest'});};}
+  const all=document.getElementById('all');if(all)all.onclick=()=>{findAll(build(filtered()),()=>true).forEach(n=>open.add(pathKey(n)));render();};
+  const none=document.getElementById('none');if(none)none.onclick=()=>{open.clear();render();};
+  document.querySelectorAll('.tog').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.t;open.has(k)?open.delete(k):(ui.mode==='run'?openRun(k):open.add(k));render();});
+  document.querySelectorAll('.node,[data-k]').forEach(el=>{if(el.classList.contains('tog'))return;
+    el.addEventListener('click',()=>{const k=el.dataset.k;if(ui.view==='time'&&!el.classList.contains('node')){ui.ftRoot=k;ui.ftReset=1}if(el.dataset.g||el.classList.contains('node')){if(open.has(k)&&ui.sel===k)open.delete(k);else if(ui.mode==='run')openRun(k);else open.add(k);}select(k);});
+    if(el.classList.contains('node'))el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(el.dataset.k)}});});
+  if(!isAdmin)return;
+  const m=document.getElementById('aMsg');
+  document.getElementById('add').onclick=()=>{
+    let path=parsePath(document.getElementById('fPath').value);
+    if(!path.length){m.textContent='اكتب المسار أولًا.';return;}
+    /* auto-complete: if the first step is already on the tree, prepend its known ancestors */
+    const known=!isBack(path[0])&&findAll(build(draft.entries.filter(x=>x.id!==editId)).full,n=>n.name===path[0])[0];
+    let filled=0;
+    if(known){const pre=ancestry(known).slice(0,-1).map(n=>n.name);filled=pre.length;path=[...pre,...path];}
+    else if(path.length===1&&!BB[path[0]]){m.textContent='هذا التحوّر غير موجود في الشجرة بعد، فالصق مساره الكامل مرة واحدة، وبعدها يكفي اسمه.';return;}
+    if(!known)path=full(path);
+    const nm=document.getElementById('fName').value.trim(),ok=document.getElementById('fOk').checked;
+    if(nm&&!ok){m.textContent='لا يُضاف الاسم إلا بعد تأكيد موافقة صاحبه.';return;}
+    const rec={path,region:document.getElementById('fGov').value,test:document.getElementById('fTest').value,name:nm||undefined};
+    if(editId){const e=draft.entries.find(x=>x.id===editId);if(e){Object.assign(e,rec);e.updated=new Date().toISOString().slice(0,10);if(!nm)delete e.hideName;}editId=null;}
+    else draft.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...rec,added:new Date().toISOString().slice(0,10)});
+    commit();
+    if(filled){const mm=document.getElementById('aMsg');if(mm)mm.textContent=`أُكمل المسار تلقائيًا من الشجرة، وعدد التحوّرات المضافة: ${filled}.`;}
+  };
+  document.getElementById('addAge').onclick=()=>{
+    const n=parsePath(document.getElementById('aNode').value)[0],t=document.getElementById('aText').value.trim();
+    if(!n||!t){m.textContent='اكتب اسم التحوّر والعمر.';return;}
+    draft.ages[n]=t;commit();
+  };
+  const cancel=document.getElementById('cancel');if(cancel)cancel.onclick=()=>{editId=null;render();};
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{editId=b.dataset.edit;render();const t=document.getElementById('fPath');if(t){t.scrollIntoView({block:'center'});t.focus();}});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{draft.entries=draft.entries.filter(e=>e.id!==b.dataset.del);commit();});
+  document.querySelectorAll('[data-hide]').forEach(b=>b.onclick=()=>{const e=draft.entries.find(x=>x.id===b.dataset.hide);if(e){e.hideName=!e.hideName;commit();}});
+  document.getElementById('save').onclick=async()=>{
+    const btn=document.getElementById('save');btn.disabled=true;btn.textContent='جارٍ النشر…';
+    try{await art.publish(buildDoc(draft));}
+    catch(e){const c=e&&e.code;btn.textContent='حفظ ونشر';btn.disabled=false;
+      m.textContent=c==='conflict'?'نُشرت نسخة أحدث، وستُحدَّث الصفحة الآن.':(c==='not_writer'||c==='not_granted')?'هذه النسخة للقراءة فقط.':'تعذّر النشر الآن، حاول بعد قليل.';}
+  };
+}
+
+function buildDoc(state){
+  const head='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body>';
+  const links=[...document.querySelectorAll('link[href*="fonts.g"]')].map(l=>l.outerHTML).join('');
+  const css=document.getElementById('st').textContent,js=document.getElementById('main').textContent;
+  const json=JSON.stringify(state).replace(/</g,'\\u003c');
+  return head+'<title>شجرة السلالات السورية</title><meta name="claude:viewport-fit-sides" content="cover">'+links+
+    '<style id="st">'+css+'</style><div id="app" dir="rtl" lang="ar"></div><script type="application/json" id="data">'+json+'<\/script><script id="main">'+js+'<\/script></body></html>';
+}
+
+function fromHash(){const raw=location.hash||'',isMap=/^#m-/.test(raw),h=raw.replace(/^#[nm]-/,'');if(!h)return;
+  const hit=findAll(build(DATA.entries),n=>slug(n.name)===h)[0];if(hit){ui.sel=pathKey(hit);ancestry(hit).slice(0,-1).forEach(a=>open.add(pathKey(a)));if(isMap){ui.view='map';ui.mapB=ui.sel;ui.mapAuto=1}}}
+fromHash();
+if(!ui.sel){const r0=build(DATA.entries);const tp=[...r0.kids.values()][0];if(tp&&isBack(tp.name))open.add(pathKey(tp));}
+window.addEventListener('hashchange',()=>{fromHash();render();});
+render();
+(async()=>{try{if(!window.claude||!claude.use)return;
+  const [u,a]=await Promise.all([claude.use("user"),claude.use("artifact")]);
+  if(!u||!a)return;if(await u.canEdit()){art=a;isAdmin=true;render();}}catch(e){}})();
+})();
+</script>
+
+</body>
+</html>
