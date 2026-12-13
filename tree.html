@@ -78,8 +78,8 @@ select,textarea,input[type=text]{font:inherit;background:var(--bg2);color:var(--
 .btn.solid{background:var(--gold);color:var(--bg);font-weight:700}
 .btn:disabled{opacity:.5;cursor:default}
 .hint{color:var(--muted);font-size:.88rem;min-height:1.4em}
-.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
-.main.wide{grid-template-columns:minmax(0,2.7fr) minmax(0,1fr)}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.main.wide{grid-template-columns:minmax(0,1fr)}
 @media (max-width:880px){.main,.main.wide{grid-template-columns:1fr}}
 .tree{background:var(--panel);border:1.5px solid var(--gold);border-radius:18px;padding:12px 8px;overflow-x:auto;min-height:220px}
 .tree ul{list-style:none;margin:0;padding:0}
@@ -884,9 +884,9 @@ function commit(){DATA=JSON.parse(JSON.stringify(draft));dirty=true;render();}
 function wire(){
   const q=document.getElementById('q');
   document.querySelectorAll('.sug').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.sg){ui.gov=b.dataset.sg;ui.q='';ui.ftRoot='';ui.ftReset=1;render()}else if(b.dataset.sn)pickName(b.dataset.sn);else pickSnp(b.dataset.sk,b.dataset.sn1||'')}));
-  q.addEventListener('keydown',e=>{if(e.key==='Enter'){const s=document.querySelector('.sug');if(s){e.preventDefault();s.click()}}else if(e.key==='Escape'&&ui.q){ui.q='';render()}});
-  q.addEventListener('input',()=>{ui.qRaw=q.value;clearTimeout(window.__qT);window.__qT=setTimeout(()=>{const q=document.getElementById('q');if(!q)return;ui.qRaw=q.value;ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
-    const f=document.querySelector('.node.hit');if(f)f.scrollIntoView({block:'nearest'});},300)});
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&window.__qT){clearTimeout(window.__qT);e.preventDefault();window.__qRun();return}if(e.key==='Enter'){const s=document.querySelector('.sug');if(s){e.preventDefault();s.click()}}else if(e.key==='Escape'&&ui.q){ui.q='';render()}});
+  q.addEventListener('input',()=>{ui.qRaw=q.value;clearTimeout(window.__qT);window.__qT=setTimeout(window.__qRun=()=>{window.__qT=0;const q=document.getElementById('q');if(!q)return;ui.qRaw=q.value;ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
+    const f=document.querySelector('.node.hit');if(f)f.scrollIntoView({block:'nearest'});},700)});
   document.getElementById('gov').onchange=e=>{ui.gov=e.target.value;render();};
   document.querySelectorAll('.gv[data-gov]').forEach(x=>x.onclick=()=>{ui.gov=ui.gov===x.dataset.gov?'':x.dataset.gov;render();const t=document.getElementById('tree');if(t&&ui.gov)t.scrollIntoView({block:'start',behavior:'smooth'});});
   document.getElementById('dep').onchange=e=>{ui.depth=e.target.value;render();};
