@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيف تقرأ صفحة المسار في FamilyTreeDNA؟ | الجينوم السوري</title>
+<meta name="description" content="شرح صفحة Ancestral Path في أداة Discover من FamilyTreeDNA: ترتيب الفروع، وتقدير العمر، وما الذي نحتاجه منك لإضافة عيّنتك إلى الشجرة.">
+<link rel="canonical" href="https://syriangenome.com/guide-path.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="الجينوم السوري">
+<meta property="og:title" content="كيف تقرأ صفحة المسار في FamilyTreeDNA؟ | الجينوم السوري">
+<meta property="og:description" content="شرح صفحة Ancestral Path في أداة Discover من FamilyTreeDNA: ترتيب الفروع، وتقدير العمر، وما الذي نحتاجه منك لإضافة عيّنتك إلى الشجرة.">
+<meta property="og:url" content="https://syriangenome.com/guide-path.html">
+<meta property="og:image" content="https://syriangenome.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--bg:#0a1724;--panel:#102538;--line:#1d3a52;--line2:#2a4b66;--fg:#e9eef4;--muted:#9fb1c4;--gold:#e8b866;--gold2:#f6d696;--teal:#56cede;--rose:#e278aa;--green:#6ec88c;--violet:#c9a0ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Naskh Arabic","Amiri",serif;font-size:17px;line-height:1.9;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 48px}
+nav a{color:var(--teal);text-decoration:none;font-size:.95rem}
+h1,h2{font-family:"Lemonada","Noto Naskh Arabic",serif;line-height:1.5;margin:0}
+h1{color:var(--gold);font-size:clamp(1.5rem,5vw,2.1rem);margin-top:14px}
+.date{color:var(--muted);font-size:.9rem;margin:4px 0 18px}
+section{background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 18px;margin:14px 0}
+h2{color:var(--gold2);font-size:1.08rem;margin-bottom:8px}
+.en{font-family:"Lora",Georgia,serif;direction:ltr;unicode-bidi:isolate}
+a{color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
+.stat{background:rgba(255,255,255,.03);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-family:"Lora",Georgia,serif;font-size:1.35rem;color:var(--gold2);line-height:1.4}
+.stat span{color:var(--muted);font-size:.88rem}
+.tag{display:inline-block;font-size:.74rem;border:1px solid var(--line2);border-radius:999px;padding:0 9px;color:var(--muted);vertical-align:2px;margin-inline-end:4px}
+.tag.st{border-color:#3d8f6a;color:#7fd6ae}.tag.nt{border-color:#8f7a3d;color:var(--gold2)}
+.brief p{margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:start;padding:7px 6px;border-bottom:1px solid var(--line2);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.85rem}
+td.en,td a.en{white-space:nowrap}
+.anc{border-inline-start:3px solid var(--violet);padding-inline-start:12px;margin:10px 0}
+.anc b{color:var(--violet)}
+.btn{display:inline-block;background:var(--gold);color:#0a1724;text-decoration:none;font-weight:700;border-radius:999px;padding:7px 18px;margin:6px 0 2px}
+.note{border-inline-start:3px solid var(--gold);padding-inline-start:12px;color:var(--muted);font-size:.95rem}
+ol.src{padding-inline-start:22px;font-size:.88rem;line-height:1.7}
+ol.src a{font-family:"Lora",Georgia,serif;word-break:break-word}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--gold)}
+.card h2{margin:0 0 4px}
+.card .m{color:var(--muted);font-size:.92rem}
+footer{margin-top:26px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media (max-width:520px){table{font-size:.88rem}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./">الرئيسية</a> · <a href="tree.html">شجرة السلالات</a> · <a href="lineages.html">السلالات</a> · <a href="governorates.html">المحافظات</a> · <a href="families.html">العائلات</a> · <a href="guide-tests.html">الدليل</a></nav>
+<p style="margin:0 0 6px;font-size:.95rem">الدليل: <a href="guide-tests.html">أيّ فحص أختار؟</a> · <a href="guide-path.html">كيف أقرأ صفحة المسار؟</a> · <a href="glossary.html">قاموس المصطلحات</a></p><h1>كيف تقرأ صفحة المسار في FamilyTreeDNA؟</h1>
+<p class="date">آخر تحديث: 19 كانون الأول 2026</p>
+<section><h2>أين تجدها؟</h2><p style="margin:0">افتح أداة <span class="en">Discover</span> من <span class="en">FamilyTreeDNA</span>، واكتب تحوّرك في خانة البحث، ثم افتح صفحة <span class="en">Ancestral Path</span>. ويكون رابطها على هذا الشكل: <span class="en">discover.familytreedna.com/y-dna/J-FGC4453/path</span></p></section>
+<section><h2>ماذا في الصفحة؟</h2>
+<p>في أعلاها سطر <span class="en">Your detailed haplogroup path is</span>، وهو تسلسل مختصر من أصل السلالة إلى فرعك، مثل <span class="en">J-M304&gt;…&gt;FTB80148</span>.</p>
+<table><thead><tr><th>العمود</th><th>معناه</th></tr></thead><tbody>
+<tr><td class="en">Steps</td><td>رقم 1 هو فرعك، وكل سطر بعده هو الفرع الأب للسطر الذي قبله، صعودًا نحو أصل السلالة.</td></tr>
+<tr><td class="en">Haplogroup</td><td>اسم الفرع: حرف السلالة ثم اسم التحوّر، مثل <span class="en">J-ZS10558</span>.</td></tr>
+<tr><td class="en">Age Estimate</td><td>تقدير الشركة لزمن الجدّ المشترك لحاملي هذا الفرع. <span class="en">BCE</span> قبل الميلاد، و<span class="en">CE</span> بعده.</td></tr>
+<tr><td class="en">Archaeology Era</td><td>الحقبة الأثرية التي يقع فيها ذلك التقدير.</td></tr>
+</tbody></table></section>
+<section><h2>كيف تقرؤها؟</h2>
+<p>خذ مثلًا هذا التسلسل: <span class="en">J-FTB80148</span> (نحو 1650 م) ← <span class="en">J-ZS10558</span> (نحو 150 م) ← <span class="en">J-A31550</span> (نحو 50 م). معناه أن صاحب العيّنة يشترك مع أقرب المختبرين إليه في جدّ عاش نحو 1650 م، ومع دائرة أوسع في جدّ عاش نحو 150 م، وهكذا.</p>
+<p>وكلما كبر الفرق بين عمرين متتاليين، طالت المدة التي لا نعرف فيها فروعًا وسيطة، لأن أقارب تلك المرحلة لم يفحصوا بعد.</p>
+<p>وإذا بحثت عن تحوّر فأحالتك الصفحة إلى فرع باسم آخر، فالتحوّر الذي بحثت عنه مكافئ لذلك الفرع، أي في الكتلة نفسها.</p>
+<p style="margin-bottom:0">ولا تعتمد على شكل «شجرة الزمن» (<span class="en">Time Tree</span>) لمعرفة أيّ الفروع أب لأيّها، بل على صفحة المسار.</p></section>
+<section><h2>ماذا نحتاج منك لإضافة عيّنتك؟</h2><p style="margin:0">لقطة لصفحة المسار كاملة، والمحافظة التي يتحدّر منها خط الأب، ونوع الفحص، واسم العائلة أو العشيرة إن أردت عرضه. ولا ترسل رقم عُدّتك ولا كلمة مرورك. وتفاصيل قواعدنا في <a href="methodology.html">المنهجية</a>.</p></section>
+<footer><span>الجينوم السوري <span class="en">· Syrian Genome</span></span><span><a href="./">الرئيسية</a> · <a href="tree.html">شجرة السلالات</a> · <a href="methodology.html">المنهجية</a> · <a href="privacy.html">الخصوصية</a> · <a href="videos.html">الفيديوهات</a> · <a href="latest.html">آخر الإضافات</a> · <a href="en.html">English</a></span></footer>
+</div>
+</body>
+</html>
