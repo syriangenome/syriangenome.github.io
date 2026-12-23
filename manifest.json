@@ -1,0 +1,38 @@
+{
+ "name": "الجينوم السوري",
+ "short_name": "الجينوم السوري",
+ "description": "شجرة السلالات الأبوية السورية",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0a1724",
+ "theme_color": "#081420",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "شجرة السلالات",
+   "url": "tree.html"
+  },
+  {
+   "name": "قصة عائلتك",
+   "url": "story.html"
+  },
+  {
+   "name": "أين موقعي؟",
+   "url": "where.html"
+  }
+ ]
+}
