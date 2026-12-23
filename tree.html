@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r7U5R07sLN+RM+5DDjKuIC/c4wz9nboARHQZUPqzObo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LqG+k7yAt69RGaxB2wKVXdtKs/SWEO7ljGWCdi5zgtU='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شجرة السلالات الأبوية السورية | الجينوم السوري</title>
 <meta name="description" content="شجرة تفاعلية تجمع السلالات الأبوية (Y-DNA) التي يشاركها المختبرون السوريون: ابحث عن أي تحوّر، وتصفّح الفروع حسب المحافظة ونوع الفحص.">
@@ -850,17 +850,7 @@ function render(){
   app.innerHTML=`<div class="wrap">
   <header><h1>شجرة السلالات الأبوية السورية</h1><div class="en">Syrian paternal-lineage tree</div>
   <p class="lead">مشروع تشاركي من صفحة «الجينوم السوري» يجمع السلالات الأبوية التي يشاركنا بها المختبرون السوريون. اضغط على أي تحوّر لتعرض فرعه وحده عبر الزمن، أو ابحث عن تحوّر أو عائلة أو عشيرة أو محافظة.</p><p style="margin:12px 0 0"><a class="btn solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">📩 شارك فرعك في الشجرة</a> <a class="btn" href="https://syriangenome.com/privacy.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">🔒 سياسة الخصوصية</a></p></header>
-  <div class="stats">
-    <div class="stat"><b>${DATA.entries.length}</b><span>مشاركة</span></div>
-    <div class="stat"><b>${new Set(tops.map(t=>t.name[0])).size}</b><span>سلالة كبرى</span></div>
-    <div class="stat"><b>${regions.size}</b><span>محافظة</span></div>
-    <div class="stat"><b>${deep}</b><span>بفحص تحوّرات عميق</span></div>
-  </div>
-  ${goalHTML()}
-  ${feedHTML()}
-  ${tops.length?`<section class="dist"><h2>توزّع السلالات الكبرى بين المشاركين</h2><div class="bars">${bars}</div></section>`:''}
-  ${govHTML()}
-  <div class="controls">
+  <div class="controls" style="margin-top:20px">
     <span class="qwrap"><input id="q" type="search" placeholder="🔍 ابحث عن تحوّر أو عائلة أو عشيرة" value="${esc(ui.qRaw!=null&&ui.qRaw.trim().toUpperCase()===ui.q?ui.qRaw:ui.q)}" aria-label="ابحث عن تحوّر" autocomplete="off">${sugHTML(root.full)}</span>
     <select id="gov" aria-label="المحافظة"><option value="">كل المحافظات</option>${GOVS.map(g=>`<option${ui.gov===g?' selected':''}>${g}</option>`).join('')}</select>
     <select id="dep" aria-label="نوع الفحص"><option value="">كل الفحوصات</option>${['deep','panel','top','str','ff','other'].map(d=>`<option value="${d}"${ui.depth===d?' selected':''}>${DEPTH_AR[d]}</option>`).join('')}</select>
@@ -870,6 +860,16 @@ function render(){
   </div>
   <div class="hint" aria-live="polite">${hint}</div>
   <div class="main${ui.view==='time'?' wide':''}"><div class="tree" id="tree">${body}</div>${ui.view==='map'?mapPanelHTML():cardHTML(root)}</div>
+  <div class="stats" style="margin-top:24px">
+    <div class="stat"><b>${DATA.entries.length}</b><span>مشاركة</span></div>
+    <div class="stat"><b>${new Set(tops.map(t=>t.name[0])).size}</b><span>سلالة كبرى</span></div>
+    <div class="stat"><b>${regions.size}</b><span>محافظة</span></div>
+    <div class="stat"><b>${deep}</b><span>بفحص تحوّرات عميق</span></div>
+  </div>
+  ${goalHTML()}
+  ${feedHTML()}
+  ${tops.length?`<section class="dist"><h2>توزّع السلالات الكبرى بين المشاركين</h2><div class="bars">${bars}</div></section>`:''}
+  ${govHTML()}
   ${DATA.entries.length>1?calcHTML(all.full):''}
   <p class="note">الأرقام تعكس من شاركونا نتائجهم، لا نسب السلالات بين السوريين جميعًا. وفحوصات الماركرات (Y-37 حتى Y-111) تُظهر سلالة متوقعة في مستوى أعلى من الشجرة، ونتائج Family Finder مبنية على تحوّرات مفحوصة فعلًا لكنها تقف عند فرع متوسط العمق، بينما يحدد Big Y الفرع بأدق تفصيل. لا نعرض أسماء المشاركين إلا لمن وافق على ذلك صراحة.</p>
   
@@ -931,7 +931,7 @@ function wire(){
   const none=document.getElementById('none');if(none)none.onclick=()=>{open.clear();render();};
   document.querySelectorAll('.tog').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.t;open.has(k)?open.delete(k):(ui.mode==='run'?openRun(k):open.add(k));render();});
   document.querySelectorAll('.node,[data-k]').forEach(el=>{if(el.classList.contains('tog'))return;
-    el.addEventListener('click',()=>{const k=el.dataset.k;if(ui.view==='time'&&!el.classList.contains('node')){ui.ftRoot=k;ui.ftReset=1}if(el.dataset.g||el.classList.contains('node')){if(open.has(k)&&ui.sel===k)open.delete(k);else if(ui.mode==='run')openRun(k);else open.add(k);}select(k);});
+    el.addEventListener('click',()=>{const k=el.dataset.k;if(ui.view==='time'&&!el.classList.contains('node')){ui.ftRoot=k;ui.ftReset=1}if(el.dataset.g||el.classList.contains('node')){if(open.has(k)&&ui.sel===k)open.delete(k);else if(ui.mode==='run')openRun(k);else open.add(k);}select(k);if(el.classList.contains('bar'))document.getElementById('tree').scrollIntoView({block:'start',behavior:'smooth'});});
     if(el.classList.contains('node'))el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(el.dataset.k)}});});
 
 }
