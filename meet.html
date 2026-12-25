@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bNCfv6dETz/YCvF1Fy9jAV2eBA6Xzp4SVi548WVvHZ8=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4+JI5Iwz+7JBm9rTMzFYbpKNbv6E9giDydBmTyzebX0=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أين نلتقي؟ قارن بين عائلتين | الجينوم السوري</title>
 <meta name="description" content="أداة تقارن بين عائلتين سوريتين في شجرة الجينوم السوري وتُظهر أين يلتقي خطّاهما الأبويان، وعمر الجدّ المشترك التقريبي بحسب FTDNA.">
@@ -166,7 +166,7 @@ function setup(k){
   document.addEventListener('click',ev=>{if(!ev.target.closest('#pk-'+k))box.style.display='none';});
 }
 function choose(k,id){const f=byId[id];if(!f)return;SEL[k]=f;document.getElementById('in-'+k).value=f[1];
-  document.getElementById('ch-'+k).innerHTML=esc(f[2])+' · '+f[4]+' · آخر تحوّر: '+tl(D.n[f[3]])+(f[5]?' <small class="sd">(Syrian DNA)</small>':'')+' · <a href="story.html#'+f[0]+'">قصة الخط</a>';run();}
+  document.getElementById('ch-'+k).innerHTML=esc(f[2])+' · '+f[4]+' · آخر تحوّر: <a class="en" href="tree.html#e-'+f[0]+'">'+D.n[f[3]]+'</a>'+(f[5]?' <small class="sd">(Syrian DNA)</small>':'')+' · <a href="story.html#'+f[0]+'">قصة الخط</a>';run();}
 function run(){
   const a=SEL.a,b=SEL.b,out=document.getElementById('res');
   if(!a||!b){out.style.display='none';return;}

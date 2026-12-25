@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM=' 'sha256-Lx9gm5QeUMM1R4zRARi117H9Yfu1UWHE2i6og+WEl0s=' 'sha256-AoCj0lLDMOMbRDflczPuMMMmLQkmmBAKkW6dF1eWvWs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM=' 'sha256-Lx9gm5QeUMM1R4zRARi117H9Yfu1UWHE2i6og+WEl0s=' 'sha256-tZU60JSD+gJS9TZiVtB+FWY4+CE3N3SQJ5mcrskmKXE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الجينوم السوري | Syrian Genome: شجرة السلالات الأبوية للسوريين</title>
 <meta name="description" content="ابحث عن عائلتك أو عشيرتك في شجرة السلالات الأبوية السورية: 482 مشاركًا من 14 محافظة، مع قصة كل خطّ عبر الزمن، ودليل الفحوص، وتصحيح الخرافات الشائعة. مبادرة تطوعية مستقلة.">
@@ -394,7 +394,7 @@ function show(s,fromFan){
   fan.select(s.list);
   if(s.kind==='one'){
     const e=s.e,n=e.n,same=SG.sub(n).length-1;
-    res.innerHTML='<h2>'+esc(e.name||'مشارك من '+e.reg)+SG.SD(e)+'</h2><p class="m">'+esc(e.reg==='غير محدد'?'المحافظة غير محددة':e.reg)+'، على السلالة '+e.lin+'. آخر تحوّر <bdi class="en">'+D.n[n]+'</bdi>'+(D.a[n]?'، '+D.a[n]:'')+(same>0?'، ومعه على الفرع نفسه أو تحته '+people(same):'')+'.</p><div class="acts"><a class="btn" href="story.html#'+e.id+'">اقرأ قصة هذا الخط</a><a class="btn o" href="tree.html#n-'+SG.slug(D.n[n])+'">افتحه في الشجرة</a></div>';
+    res.innerHTML='<h2>'+esc(e.name||'مشارك من '+e.reg)+SG.SD(e)+'</h2><p class="m">'+esc(e.reg==='غير محدد'?'المحافظة غير محددة':e.reg)+'، على السلالة '+e.lin+'. آخر تحوّر <bdi class="en">'+D.n[n]+'</bdi>'+(D.a[n]?'، '+D.a[n]:'')+(same>0?'، ومعه على الفرع نفسه أو تحته '+people(same):'')+'.</p><div class="acts"><a class="btn" href="story.html#'+e.id+'">اقرأ قصة هذا الخط</a><a class="btn o" href="tree.html#e-'+e.id+'">افتحه في الشجرة</a></div>';
   } else {
     const L=SG.lins(s.list),nm=s.list.filter(e=>e.name);
     const more=s.kind==='gov'?'gov-'+D.gs[s.gov]+'.html':s.kind==='fam'?'story.html?q='+encodeURIComponent(q.value.trim()):s.kind==='lin'&&D.lf[D.l[s.node]]?D.lf[D.l[s.node]]:'story.html#'+D.n[s.node];
