@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM=' 'sha256-MbzMZGLuwSEf1wH0VyWSKKg/cBK/pgz766RxNuDY+vo=' 'sha256-LEw9HI7RKJbRL9wc1cQnnNiJxX/WbjvPLTONpRvMd1g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM=' 'sha256-MbzMZGLuwSEf1wH0VyWSKKg/cBK/pgz766RxNuDY+vo=' 'sha256-VPUUWU7+sGmzRxQaWFC2PQKELGp9dCKCIRYhos2zReg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>قصة عائلتك عبر الزمن | الجينوم السوري</title>
 <meta name="description" content="اكتب اسم عائلتك أو عشيرتك، فترى خطّها الأبوي من رأس السلالة قبل آلاف السنين إلى اليوم: متى افترقت عنه الخطوط الأخرى، والعيّنات الأثرية عليه، وأقرب العائلات السورية إليه.">
@@ -476,7 +476,7 @@ function story(t){
     h+=near.length?'<ul class="near">'+near.map(([x,i])=>'<li><a class="n" href="#'+x.id+'" data-go="'+x.id+'">'+esc(x.name)+'</a><small>'+(gov(x.reg)?esc(x.reg)+'. ':'')+'يلتقيان عند <bdi class="en">'+D.n[i]+'</bdi>'+(D.a[i]?'، '+ago(i):'')+'</small>'+(e.name?'<a class="c" href="meet.html?a='+e.id+'&amp;b='+x.id+'">قارن</a>':'')+'</li>').join('')+'</ul>':'<p>هو الوحيد على هذه السلالة في شجرتنا حتى الآن.</p>';
   }
   h+='<p class="nt">الأعمار تقديرات لزمن الجدّ المشترك لحاملي كل فرع، من شجرة <span class="en">FTDNA</span>، وقد تتغيّر. والتقاء خطّين أبويين لا يثبت نسبًا ولا ينفيه ولا يحدّد قومية، والعيّنة الأثرية على الخط ليست جدًّا مباشرًا لأحد.</p>';
-  h+='<div class="nx"><a class="btn o" href="tree.html#n-'+SG.slug(D.n[last])+'">افتح الفرع في الشجرة</a><a class="btn o" href="where.html#s='+D.n[last]+'">الخطوة التالية في الفحص</a><button class="btn o" type="button" id="rnd">قصة أخرى</button><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener">شارك نتيجتك</a></div></div>';
+  h+='<div class="nx"><a class="btn o" href="tree.html#'+(e?'e-'+e.id:'n-'+SG.slug(D.n[last]))+'">افتح الفرع في الشجرة</a><a class="btn o" href="where.html#s='+D.n[last]+'">الخطوة التالية في الفحص</a><button class="btn o" type="button" id="rnd">قصة أخرى</button><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener">شارك نتيجتك</a></div></div>';
   out.innerHTML=h;
   fan=new SG.Fan($('fan1'),{});fan.select(e?[e]:sub(last));
   $('img').onclick=share;$('rnd').onclick=()=>{const l=E.filter(x=>x.name&&path(x.n).length>7);go(l[Math.floor(Math.random()*l.length)].id);};

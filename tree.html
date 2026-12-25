@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qH9uzPSpe1OUTq+0IbNEnb6CvLM0ArQpjHCgKArurkg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gyXNNrDjaEuld8jQuVI+Wgr/sBdIjFgPxCjj6zJ5cvo='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شجرة السلالات الأبوية السورية | الجينوم السوري</title>
 <meta name="description" content="شجرة تفاعلية تجمع السلالات الأبوية (Y-DNA) التي يشاركها المختبرون السوريون: ابحث عن أي تحوّر، وتصفّح الفروع حسب المحافظة ونوع الفحص.">
@@ -214,6 +214,7 @@ select,textarea,input[type=text]{font:inherit;background:var(--bg2);color:var(--
 .ft .pr rect{fill:#f6f8fb;stroke:var(--line2);transition:stroke .2s}
 .ft .pr:hover rect,.ft .pr.hl rect{stroke:var(--gold2)}
 .ft .pr text{font-size:13px;fill:#16222e}
+.ft .fd{cursor:pointer}.ft .fd rect{fill:#fff;stroke:var(--c);stroke-width:1.8}.ft .fd text{font-size:13px;font-weight:700;fill:#16222e}.ft .fd:hover rect,.ft .fd:focus-visible rect{stroke:#16222e;stroke-width:2.6}
 .ft .pr .rg{fill:var(--c,#2f3f4f);font-weight:700}
 .ft .hit circle.b{stroke:var(--gold2);stroke-width:4}
 @media (max-width:600px){.ftbox{height:68vh}}
@@ -338,7 +339,7 @@ function build(entries){
       n.regions[e.region]=(n.regions[e.region]||0)+1;
       const d=depthOf(e.test);n.tests[d]=(n.tests[d]||0)+1;if(e.via==='syria-project')n.via=(n.via||0)+1;
     }
-    n.direct++;const shown=e.name&&!e.hideName?e.name:'';const SD=e.via?' (Syrian DNA)':'';if(shown)n.names.push(shown+SD);n.people.push({name:shown?shown+SD:'',region:e.region+(shown?'':SD)});
+    n.direct++;const shown=e.name&&!e.hideName?e.name:'';const SD=e.via?' (Syrian DNA)':'';if(shown)n.names.push(shown+SD);n.people.push({id:e.id,name:shown?shown+SD:'',region:e.region+(shown?'':SD)});
   }
   /* start the drawing at the oldest shared ancestor of everyone shown */
   let top=root;
@@ -676,7 +677,13 @@ function feedHTML(){const es=DATA.entries.map((e,i)=>({e,i})).sort((a,b)=>(b.e.a
     return `<button type="button" class="fc" data-fk="${esc(key)}" style="--c:${(typeof linCol==='function'?linCol(L):colorOf(L[0]))}"><div class="w"><span>📍 ${esc(e.region)}</span>${e.added===lastDay?'<span class="new">جديد</span>':`<span>${esc((e.added||'').slice(5).split('-').reverse().join('/'))}</span>`}</div><div class="s">${esc(last)}</div><div class="n">${nm?esc(nm):'<span style="color:var(--muted)">مشارك</span>'}</div></button>`}).join('');
   return `<section class="dist"><h2>آخر المنضمّين إلى الشجرة</h2><div class="feed">${cards}</div></section>`}
 
-ui.ftZ=1;ui.ftRow=46;ui.ftL='';ui.ftRoot='';
+ui.ftZ=1;ui.ftRow=62;ui.ftL='';ui.ftRoot='';ui.sid='';
+/* folding: explicit user choices only; the path to the selected branch and to search hits opens by itself */
+const ftO=new Map();
+function ftShow(key){const p=key.split('>');for(let i=1;i<=p.length;i++){const k=p.slice(0,i).join('>');if(ftO.get(k)===false)ftO.delete(k)}}
+/* go to a branch (and to one participant's sample in it, if id is given) */
+function goTo(key,id){const n=nodeByKey(key,build(DATA.entries));ui.ftL='';ui.ftRoot=!id&&n&&n.kids.size?key:'';ui.sid=id||'';ui.sel=key;ui.ftReset=1;ui.ftJump=1;ftShow(key)}
+function showBox(){const b=document.getElementById('ftbox');if(b)b.scrollIntoView({block:'center'})}
 const ERAS=[[-99999,-3300,'العصر الحجري','#efe7d2'],[-3300,-1200,'العصر البرونزي','#f0dfcc'],[-1200,-330,'العصر الحديدي','#ebe0ee'],[-330,636,'العصور الكلاسيكية','#dde6f2'],[636,1516,'العصور الوسطى','#dcecdf'],[1516,4000,'العصر الحديث','#d5e9f0']];
 const HEADS={'J-M267':'J1','J-M172':'J2','R-M173':'R1','R-M343':'R1b','R-M198':'R1a','R-V88':'R1b-V88','R-M479':'R2'};
 const headOf=n=>HEADS[n.name]||(n.top&&n.letter)||'';
@@ -692,13 +699,18 @@ function ftHTML(){
     if(fk&&(!ui.sel||ui.sel===ui.ftRoot||ui.sel.startsWith(ui.ftRoot+'>')))focus=fk;else ui.ftRoot='';}
   if(focus){let p=focus.parent;while(p&&p.name&&p.kids.size<2&&!p.direct)p=p.parent;backKey=p&&p.name?pathKey(p):'';
     if(backKey&&B.top&&(pathKey(B.top)+'>').startsWith(backKey+'>'))backKey='';start=focus}
-  const crumbs=focus?`<div class="ftcrumb"><button type="button" class="ftback" data-fr="${esc(backKey)}">↩ الفرع الأب</button><button type="button" class="crb all" data-fr="">كل الشجرة</button>${(()=>{const A=ancestry(focus).filter(a=>a===focus||a.kids.size>1||a.direct);return (A.length>4?'<span class="sep">…</span>':'')+A.slice(-4).map(a=>`<button type="button" class="crb${a===focus?' cur':''}" data-fr="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('<span class="sep">‹</span>')})()}</div>`:`<div class="fthint">اضغط على أي تحوّر لتعرض فرعه وحده، وارجع بسهم «الفرع الأب».</div>`;
+  const crumbs=focus?`<div class="ftcrumb"><button type="button" class="ftback" data-fr="${esc(backKey)}">↩ الفرع الأب</button><button type="button" class="crb all" data-fr="">كل الشجرة</button>${(()=>{const A=ancestry(focus).filter(a=>a===focus||a.kids.size>1||a.direct);return (A.length>4?'<span class="sep">…</span>':'')+A.slice(-4).map(a=>`<button type="button" class="crb${a===focus?' cur':''}" data-fr="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('<span class="sep">‹</span>')})()}</div>`:`<div class="fthint">اضغط <b>+</b> لتفتح الفرع (والرقم عدد مشاركيه)، و<b>−</b> لتطويه، وعلى الدائرة لتعرضه وحده.</div>`;
   const nqc=ui.nq?`<div class="ftcrumb"><button type="button" class="nqchip" id="nqx">✕ إلغاء تمييز «${esc(ui.nq)}»</button></div>`:'';
   const virt=!start;if(virt)start={name:'',kids:B.kids,people:[],total:es.length,direct:0,parent:null,virtual:1};
   const hitKeys=ui.q?new Set(findAll(B.full,n=>matches(n,ui.q)).map(pathKey)):new Set();
-  function comp(n,via){const D={n,via,kids:[],people:n.people||[]};
-    for(const c of sorted(n.kids)){const chain=[];let m=c;while(m.kids.size===1&&!m.direct&&!headOf(m)&&!hitKeys.has(pathKey(m))&&pathKey(m)!==ui.sel){chain.push(m);m=[...m.kids.values()][0]}D.kids.push(comp(m,chain))}return D}
-  const R=comp(start,[]);
+  const hitP=new Set();hitKeys.forEach(k=>{const p=k.split('>');for(let i=1;i<p.length;i++)hitP.add(p.slice(0,i).join('>'))});
+  const small=start.total<=12;
+  function comp(n,via,forced){const key=n.virtual?'':pathKey(n),D={n,via,key,kids:[],people:n.people||[]};
+    if(!forced&&n.total>1&&!isBack(n.name)&&n.name!=='J-M304'){D.fold=1;
+      D.open=ftO.has(key)?ftO.get(key):!!(ui.ftAll||small||hitP.has(key)||(ui.sel&&(ui.sel+'>').startsWith(key+'>')));
+      if(!D.open){D.people=[];return D}}
+    for(const c of sorted(n.kids)){const chain=[];let m=c;while(m.kids.size===1&&!m.direct&&!headOf(m)&&!hitKeys.has(pathKey(m))&&pathKey(m)!==ui.sel){chain.push(m);m=[...m.kids.values()][0]}D.kids.push(comp(m,chain,n.kids.size===1&&!n.direct))}return D}
+  const R=comp(start,[],1);
   let row=0;const RH=ui.ftRow,top=98;
   /* time scale */
   let Tmax=0;(function w(D){const b=bpOf(D.n.name);if(b)Tmax=Math.max(Tmax,b);for(const v of D.via){const bv=bpOf(v.name);if(bv)Tmax=Math.max(Tmax,bv)}D.kids.forEach(w)})(R);
@@ -707,7 +719,7 @@ function ftHTML(){
   const Lm=focus?74:28,Rm=250;let plotW=Math.max(380,(vw-Lm-Rm)*ui.ftZ);
   const f=t=>Math.log(Math.max(0,t)+250),f0=f(0),fM=f(Tmax);
   const X=t=>Lm+(fM-f(t))/(fM-f0)*plotW;let X0=X(0);
-  const radOf=D=>D.n.virtual?0:Math.min(16,8+Math.sqrt(D.n.total)*1.6);
+  const radOf=D=>D.n.virtual?0:isBack(D.n.name)?8:Math.min(16,8+Math.sqrt(D.n.total)*1.6);
   /* positions at the true FTDNA ages (estimate missing ages between parent and children) */
   const place=()=>{X0=X(0);(function pos(D,px){const b=bpOf(D.n.name);D.est=0;D.x=b!=null?X(b):null;D.kids.forEach(k=>pos(k,D.x));
     if(D.x==null){const cx=D.kids.map(k=>k.x).filter(v=>v!=null);const lo=px!=null?px:Lm,hi=cx.length?Math.min(...cx):X0-30;D.x=(lo+hi)/2;D.est=1}})(R,null);if(virt)R.x=Lm};
@@ -718,11 +730,12 @@ function ftHTML(){
   /* tiny visual nudge only (max 14px from the true age) */
   (function gap(D,px,pr){const r=radOf(D),t=D.x;if(px!=null)D.x=Math.min(Math.max(t,px+pr+r+10),t+14,X0-r-4);D.kids.forEach(k=>gap(k,D.x,r))})(R,null,0);
   const W=Lm+plotW+Rm;
-  /* rows: an ancestor sits on its first child's row, or on its own row above when they would touch */
-  (function lay(D){const ys=[];const own=!D.n.virtual&&D.kids.length&&D.kids[0].x-D.x<radOf(D)+radOf(D.kids[0])+4;
-    if(own){D.y=top+RH/2+(row++)*RH}
-    for(const k of D.kids){lay(k);ys.push(k.y)}D.rows=[];for(const p of D.people){const y=top+RH/2+(row++)*RH;D.rows.push({p,y});ys.push(y)}
-    if(!own)D.y=ys.length?Math.min(...ys):top+RH/2+(row++)*RH})(R);
+  /* rows: a staircase, every branching ancestor on its own row above its branches; participants and pre-lineage ancestors take shorter rows */
+  const nextY=h=>{const y=top+RH*(row+h/2);row+=h;return y};
+  (function lay(D){const ys=[];const own=!D.n.virtual&&(D.fold||D.kids.length);
+    if(own)D.y=nextY(isBack(D.n.name)?.65:1);
+    for(const k of D.kids){lay(k);ys.push(k.y)}D.rows=[];for(const p of D.people){const y=nextY(.75);D.rows.push({p,y});ys.push(y)}
+    if(!own)D.y=ys.length?Math.min(...ys):nextY(1)})(R);
   const H=top+row*RH+40;
   const sel=ui.sel,anc=new Set();if(sel){const parts=sel.split('>');for(let i=1;i<=parts.length;i++)anc.add(parts.slice(0,i).join('>'))}
   const bez=(x1,y1,x2,y2)=>{const dy=y2-y1;let d;if(Math.abs(dy)<1)d=`M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`;else{const rr=Math.max(0,Math.min(12,Math.abs(dy),(x2-x1)*.5)),sg=dy>0?1:-1;d=`M${x1.toFixed(1)},${y1.toFixed(1)} L${x1.toFixed(1)},${(y2-sg*rr).toFixed(1)} Q${x1.toFixed(1)},${y2.toFixed(1)} ${(x1+rr).toFixed(1)},${y2.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)}`}return {d,x1,y1,y2}};
@@ -736,15 +749,18 @@ function ftHTML(){
     for(const r of D.rows){const L=bez(D.x,D.y,X0,r.y),pk=key,Lc=linCol(linOfNode(D.n));
       links+=`<path class="ln p${anc.has(pk)&&sel===pk?' hl':''}" data-to="${esc(pk)}" data-pr="1" d="${L.d}"/>`;
       const nm0=r.p.name||'مشارك',nm=window.innerWidth<600&&nm0.length>20?nm0.slice(0,19)+'…':nm0,w=Math.min(Rm-16,24+(String(r.p.region).length+String(nm).length)*7.2);
-      leaves+=`<g class="pr${ui.nq&&normAr(r.p.name).includes(normAr(ui.nq))?' nmh':''}" data-fk="${esc(pk)}" tabindex="0" role="button" transform="translate(${(X0+6).toFixed(1)},${r.y.toFixed(1)})" style="--c:${Lc}"><rect x="0" y="-13" width="${w.toFixed(0)}" height="26" rx="13"/><text x="${(w-12).toFixed(0)}" y="5" text-anchor="start" direction="rtl"><tspan class="rg">${esc(r.p.region)}</tspan> · ${esc(nm)}</text></g>`}
+      if(ui.sid&&r.p.id===ui.sid)leaves+=`<text class="nl s" x="${(X0-12).toFixed(1)}" y="${(r.y-9).toFixed(1)}" text-anchor="end">${esc(D.n.name)}</text>`;
+      leaves+=`<g class="pr${(ui.sid?r.p.id===ui.sid:ui.nq&&normAr(r.p.name).includes(normAr(ui.nq)))?' nmh':''}" data-fk="${esc(pk)}" tabindex="0" role="button" transform="translate(${(X0+6).toFixed(1)},${r.y.toFixed(1)})" style="--c:${Lc}"><rect x="0" y="-13" width="${w.toFixed(0)}" height="26" rx="13"/><text x="${(w-12).toFixed(0)}" y="5" text-anchor="start" direction="rtl"><tspan class="rg">${esc(r.p.region)}</tspan> · ${esc(nm)}</text></g>`}
     if(D.n.virtual)return;
     POS[D.n.name]={x:D.x,y:D.y};
-    const isS=sel===key,hit=hitKeys.has(key),col=linCol(linOfNode(D.n)),rad=Math.min(16,8+Math.sqrt(D.n.total)*1.6);
+    const isS=sel===key,hit=hitKeys.has(key),col=linCol(linOfNode(D.n)),rad=radOf(D);
+    if(D.fold){const tx=D.open?'−':'+ '+D.n.total,w=D.open?30:22+tx.length*7.4;
+      nodes+=`<g class="fd" data-fd="${esc(key)}" tabindex="0" role="button" aria-expanded="${D.open}" aria-label="${D.open?'طيّ':'فتح'} ${esc(D.n.name)}، ${nmCount(D.n.total)}" transform="translate(${(D.x+rad+7).toFixed(1)},${D.y.toFixed(1)})" style="--c:${col}"><rect y="-14" width="${w.toFixed(0)}" height="28" rx="14"/><text x="${(w/2).toFixed(0)}" y="5" text-anchor="middle" >${tx}</text></g>`}
     nodes+=`<g class="nd${hit?' hit':''}" data-k2="${esc(key)}" tabindex="0" role="button" aria-label="${esc(D.n.name)}" transform="translate(${D.x.toFixed(1)},${D.y.toFixed(1)})"><circle class="b" r="${rad.toFixed(1)}" fill="${D.est?'#fff':col}" stroke="${isS?'#16222e':col}" stroke-width="${isS?3.5:2}"/><circle cx="0" cy="${(-rad*.28).toFixed(1)}" r="${(rad*.28).toFixed(1)}" fill="${D.est?col:'#fff'}" opacity=".9"/><path d="M${(-rad*.5).toFixed(1)},${(rad*.55).toFixed(1)} a${(rad*.5).toFixed(1)},${(rad*.42).toFixed(1)} 0 0 1 ${(rad).toFixed(1)},0" fill="${D.est?col:'#fff'}" opacity=".9"/><title>${esc(D.n.name)}${DATA.ages[D.n.name]?' · '+esc(DATA.ages[D.n.name].replace(' · FTDNA','')):''} · ${D.n.total}</title></g>`+
       `<text class="nl${isS?' s':''}" x="${D.x.toFixed(1)}" y="${(D.y-rad-6).toFixed(1)}" text-anchor="middle">${esc(D.n.name)}${headOf(D.n)?`<tspan class="hd"> · ${esc(headOf(D.n))}</tspan>`:''}${DATA.ages[D.n.name]?`<tspan class="ag"> · ${esc(DATA.ages[D.n.name].replace('نحو ','').replace(' · FTDNA',''))}</tspan>`:''}</text>`})(R);
   if(focus){const r0=radOf(R),ax0=R.x-r0-24;links+=`<path class="ln" d="M${(ax0+11).toFixed(1)},${R.y.toFixed(1)} L${(R.x-r0).toFixed(1)},${R.y.toFixed(1)}" stroke-dasharray="3 4"/>`;
     nodes+=`<g class="ftup" data-fr="${esc(backKey)}" tabindex="0" transform="translate(${ax0.toFixed(1)},${R.y.toFixed(1)})" role="button" aria-label="الرجوع إلى الفرع الأب"><title>الرجوع إلى الفرع الأب</title><circle r="12"/><path d="M3,-6 L-4,0 L3,6"/></g>`}
-  if(ui.ftAnc!==false)ANC.forEach((a,i)=>{const p=POS[a.at];if(!p)return;const xa=X(2026-a.y);if(!(xa>=6))return;const ya=p.y-33;
+  if(ui.ftAnc!==false)ANC.forEach((a,i)=>{const p=POS[a.at];if(!p)return;const xa=X(2026-a.y);if(!(xa>=6))return;const ya=p.y-39;
     links+=`<path class="ancln" d="M${p.x.toFixed(1)},${p.y.toFixed(1)} L${p.x.toFixed(1)},${ya.toFixed(1)} L${xa.toFixed(1)},${ya.toFixed(1)}"/>`;
     nodes+=`<g class="anc" data-ai="${i}" tabindex="0" role="button" aria-label="عينة أثرية: ${esc(a.n)}" transform="translate(${xa.toFixed(1)},${ya.toFixed(1)})"><title>${esc(a.n)} · ${esc(a.hg)} · ${esc(a.d)}</title><path d="M0,-8 L8,0 L0,8 L-8,0Z"/></g>`});
   /* axis + eras */
@@ -760,6 +776,7 @@ function ftDeclutter(){const svg=document.querySelector('svg.ft');if(!svg)return
   svg.querySelectorAll('line.lead').forEach(l=>l.remove());
   const nodes=[...svg.querySelectorAll('g.nd')].map(g=>{const m=/translate\(([\d.-]+),([\d.-]+)/.exec(g.getAttribute('transform')||'');const c=g.querySelector('circle.b');return m&&c?{x:+m[1],y:+m[2],r:+c.getAttribute('r')}:null}).filter(Boolean);
   const placed=nodes.map(n=>({x:n.x-n.r,y:n.y-n.r,width:2*n.r,height:2*n.r}));
+  svg.querySelectorAll('.fd').forEach(g=>{const m=/translate\(([\d.-]+),([\d.-]+)/.exec(g.getAttribute('transform'));placed.push({x:+m[1],y:+m[2]-14,width:+g.querySelector('rect').getAttribute('width'),height:28})});
   const ax=document.querySelector('.ftax'),TOP=(ax?(+ax.getAttribute('height')||ax.getBoundingClientRect().height):0)+4;const hit=bb=>bb.y<TOP||placed.some(p=>!(bb.x+bb.width+3<p.x||p.x+p.width+3<bb.x||bb.y+bb.height+1<p.y||p.y+p.height+1<bb.y));
   const L=[...svg.querySelectorAll('text.nl')].sort((a,b)=>(+a.getAttribute('y'))-(+b.getAttribute('y'))||(+a.getAttribute('x'))-(+b.getAttribute('x')));
   const lead=(x,y1,y2)=>{const l=document.createElementNS(NS,'line');l.setAttribute('class','lead');l.setAttribute('x1',x);l.setAttribute('x2',x);l.setAttribute('y1',y1.toFixed(1));l.setAttribute('y2',y2.toFixed(1));svg.appendChild(l)};
@@ -779,7 +796,7 @@ function wireFt(){
   const svg=document.querySelector('svg.ft');if(!svg)return;
   {let need=0;const PRS=[...svg.querySelectorAll('.pr')].map(g=>{const t=g.querySelector('text');let L=0;try{L=t.getComputedTextLength()}catch(e){}return [g,L]});PRS.forEach(([g,L])=>{const t=g.querySelector('text'),r=g.querySelector('rect');if(!L)return;const w=L+26;r.setAttribute('width',w.toFixed(0));t.setAttribute('x',(w-13).toFixed(0));const m=/translate\(([\d.]+)/.exec(g.getAttribute('transform'));if(m)need=Math.max(need,+m[1]+w+12)});
    if(need){const W0=+svg.getAttribute('width');if(need>W0){svg.setAttribute('width',need.toFixed(0));document.querySelectorAll('.ftax,.ftera').forEach(x=>x.setAttribute('width',need.toFixed(0)))}}
-   const boxes=[];svg.querySelectorAll('.nd,.anc').forEach(g=>{const b=g.getBBox(),m=/translate\(([\d.-]+),([\d.-]+)/.exec(g.getAttribute('transform'));if(m)boxes.push([+m[1]+b.x,+m[2]+b.y,+m[1]+b.x+b.width,+m[2]+b.y+b.height])});
+   const boxes=[];svg.querySelectorAll('.nd,.anc,.fd').forEach(g=>{const b=g.getBBox(),m=/translate\(([\d.-]+),([\d.-]+)/.exec(g.getAttribute('transform'));if(m)boxes.push([+m[1]+b.x,+m[2]+b.y,+m[1]+b.x+b.width,+m[2]+b.y+b.height])});
    const placed=[];const hit=r=>boxes.concat(placed).some(q=>r[0]<q[2]&&q[0]<r[2]&&r[1]<q[3]&&q[1]<r[3]);
    const NLB=[...svg.querySelectorAll('.nl')].map(t=>{let b=null;try{b=t.getBBox()}catch(e){}return [t,b]});NLB.forEach(([t,b])=>{if(!b)return;const x=+t.getAttribute('x'),y=+t.getAttribute('y'),h=b.height;
      for(const dy of [0,-h-2,h+2,-(h+2)*2,(h+2)*2,-(h+2)*3]){const r=[b.x,b.y+dy,b.x+b.width,b.y+b.height+dy];if(!hit(r)){if(dy)t.setAttribute('y',(y+dy).toFixed(1));placed.push(r);return}}placed.push([b.x,b.y,b.x+b.width,b.y+b.height])});}
@@ -787,22 +804,28 @@ function wireFt(){
   const hl=k=>{const a=anc(k);svg.classList.add('dim');svg.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hl',a.has(l.dataset.to)&&(!l.dataset.pr||l.dataset.to===k)))};
   const clear=()=>{if(ui.sel){hl(ui.sel)}else{svg.classList.remove('dim');svg.querySelectorAll('.ln.hl').forEach(l=>l.classList.remove('hl'))}};
   svg.querySelectorAll('.pr,.nd').forEach(g=>{const k=g.dataset.fk||g.dataset.k2;g.addEventListener('mouseenter',()=>hl(k));g.addEventListener('mouseleave',clear);
-    g.addEventListener('click',()=>{const isN=g.classList.contains('nd');if(isN&&k!==ui.ftRoot){ui.ftRoot=k;ui.ftReset=1}const parts=k.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));select(k);if(!isN&&window.innerWidth<880){const c=document.querySelector('.card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})}})});
+    g.addEventListener('click',()=>{const isN=g.classList.contains('nd');if(isN&&k!==ui.ftRoot&&nodeByKey(k).kids.size){ui.ftRoot=k;ui.ftReset=1}const parts=k.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));select(k);if(!isN&&window.innerWidth<880){const c=document.querySelector('.card');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})}})});
   document.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',()=>{ui.ftRoot=b.dataset.fr;ui.ftReset=1;render()}));
   {const x=document.getElementById('nqx');if(x)x.onclick=()=>{ui.nq='';render()}}
   {const c=document.getElementById('ftAnc');if(c)c.onchange=()=>{ui.ftAnc=c.checked;render()}}
   svg.querySelectorAll('.anc').forEach(g=>{g.addEventListener('click',e=>{e.stopPropagation();showAnc(+g.dataset.ai)});g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showAnc(+g.dataset.ai)}})});
-  svg.querySelectorAll('.pr,.nd,.ftup').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}));
+  /* open/fold in place: the tapped branch stays where the finger is */
+  svg.querySelectorAll('.fd').forEach(g=>g.addEventListener('click',()=>{const k=g.dataset.fd,find=()=>document.querySelector(`.nd[data-k2="${CSS.escape(k)}"]`),a=find().getBoundingClientRect();
+    ftO.set(k,g.getAttribute('aria-expanded')!=='true');render();const n=find(),bx=document.getElementById('ftbox');if(!n)return;const b=n.getBoundingClientRect();bx.scrollLeft+=b.left-a.left;bx.scrollTop+=b.top-a.top;
+    const f=document.querySelector(`.fd[data-fd="${CSS.escape(k)}"]`);if(f)f.focus({preventScroll:true})}));
+  svg.querySelectorAll('.pr,.nd,.ftup,.fd').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}}));
   const box=document.getElementById('ftbox');
   if(box){if(ui.ftSL==null&&box.scrollWidth>box.clientWidth+20){const pl=svg.querySelector('line[stroke-dasharray]');const x0=pl?+pl.getAttribute('x1'):box.scrollWidth;{const up=svg.querySelector('.ftup'),m=up&&/translate\(([\d.-]+)/.exec(up.getAttribute('transform'));box.scrollLeft=m?Math.max(0,+m[1]-24):0}ui.ftSL=box.scrollLeft}else if(ui.ftSL!=null)box.scrollLeft=ui.ftSL;if(ui.ftST!=null)box.scrollTop=ui.ftST;box.addEventListener('scroll',()=>{ui.ftSL=box.scrollLeft;ui.ftST=box.scrollTop},{passive:true});
-    if(ui.ftJump){ui.ftJump=0;const t=svg.querySelector('.nd.hit')||svg.querySelector(`.nd[data-k2="${CSS.escape(ui.sel||'')}"]`);if(t){const bb=t.getBoundingClientRect(),bx=box.getBoundingClientRect();box.scrollTop+=bb.top-bx.top-box.clientHeight/2;box.scrollLeft+=bb.left-bx.left-box.clientWidth/2}}}
+    if(ui.ftJump){ui.ftJump=0;const nd=svg.querySelector('.nd.hit')||svg.querySelector(`.nd[data-k2="${CSS.escape(ui.sel||'')}"]`),pr=svg.querySelector('.pr.nmh'),t=pr||nd;
+      if(t){const bx=box.getBoundingClientRect(),tb=t.getBoundingClientRect(),nb=(nd||t).getBoundingClientRect();box.scrollTop+=tb.top-bx.top-box.clientHeight/2;
+        box.scrollLeft+=pr?Math.max(nb.left-bx.left-40,tb.right-bx.left-box.clientWidth+12):nb.left-bx.left-box.clientWidth/2}}}
 }
 
 let storyT=null;
 function stopStory(){clearTimeout(storyT);storyT=null;const o=document.getElementById('story');if(o)o.remove();document.querySelectorAll('svg.ft .stm').forEach(x=>x.remove())}
 function eraOf(y){for(const [a,b,nm] of ERAS)if(y>=a&&y<b)return nm;return ''}
 function startStory(key){
-  ui.view='time';if(ui.ftRoot&&!(key===ui.ftRoot||key.startsWith(ui.ftRoot+'>')))ui.ftRoot='';ui.ftReset=1;ui.sel=key;render();
+  ui.view='time';if(ui.ftRoot&&!(key===ui.ftRoot||key.startsWith(ui.ftRoot+'>')))ui.ftRoot='';ui.ftReset=1;ui.sel=key;ftShow(key);render();
   const svg=document.querySelector('svg.ft'),box=document.getElementById('ftbox');if(!svg||!box)return;
   const parts=key.split('>'),steps=[];
   for(let i=1;i<=parts.length;i++){const k=parts.slice(0,i).join('>'),nm=parts[i-1];
@@ -856,7 +879,7 @@ function render(){
     <select id="dep" aria-label="نوع الفحص"><option value="">كل الفحوصات</option>${['deep','panel','top','str','ff','other'].map(d=>`<option value="${d}"${ui.depth===d?' selected':''}>${DEPTH_AR[d]}</option>`).join('')}</select>
     <span class="seg" role="group" aria-label="طريقة العرض"><button type="button" data-v="time" aria-pressed="${ui.view==='time'}">الشجرة الزمنية</button><button type="button" data-v="map" aria-pressed="${ui.view==='map'}">خريطة 🗺️</button><button type="button" data-v="draw" aria-pressed="${ui.view==='draw'}">مخطّط</button><button type="button" data-v="list" aria-pressed="${ui.view==='list'}">قائمة</button></span>
     ${ui.view!=='time'&&ui.view!=='map'?`<span class="seg" role="group" aria-label="طريقة الفتح"><button type="button" data-m="step" aria-pressed="${ui.mode==='step'}">فرعًا فرعًا</button><button type="button" data-m="run" aria-pressed="${ui.mode==='run'}">حتى التفرّع</button></span>`:''}
-    ${ui.view!=='map'&&ui.view!=='time'?`<button type="button" class="btn" id="all">فتح الكل</button><button type="button" class="btn" id="none">طيّ الكل</button>`:''}
+    ${ui.view!=='map'?`<button type="button" class="btn" id="all">فتح الكل</button><button type="button" class="btn" id="none">طيّ الكل</button>`:''}
   </div>
   <div class="hint" aria-live="polite">${hint}</div>
   <div class="main${ui.view==='time'?' wide':''}"><div class="tree" id="tree">${body}</div>${ui.view==='map'?mapPanelHTML():cardHTML(root)}</div>
@@ -896,11 +919,11 @@ function sugHTML(root){if(!ui.q)return'';const Q=ui.q,Qs=Q.replace(/^[A-Z]+-/,''
     out+=fams.slice(0,8).map(e=>`<button type="button" class="sug" role="option" data-sk="${esc(entryKey(e))}" data-sn1="${esc(Q)}"><b class="ar">${esc(e.name)}</b><span><i class="rg">${esc(e.region)}</i> · <i dir="ltr">${esc(e.path[e.path.length-1])}</i></span></button>`).join('')}
   if(!out)return `<div class="sugs"><div class="sugn">${isLat?'هذا التحوّر غير موجود بين عيّنات الشجرة بعد':'لا توجد عائلة أو عشيرة أو محافظة بهذا الاسم في الشجرة بعد'}</div></div>`;
   return `<div class="sugs" role="listbox">${out}</div>`}
-function pickSnp(k,nq){ui.q='';ui.nq=nq||'';if(ui.view==='map')ui.view='time';if(ui.view==='time'){ui.ftRoot=k;ui.ftReset=1}select(k);const t=document.getElementById('tree');if(t)t.scrollIntoView({block:'start',behavior:'smooth'})}
+function pickSnp(k,nq){ui.q='';ui.nq=nq||'';if(ui.view==='map')ui.view='time';if(ui.view==='time')goTo(k);select(k);if(ui.view==='time')showBox();else document.getElementById('tree').scrollIntoView({block:'start',behavior:'smooth'})}
 function pickName(q){const es=filtered().filter(e=>e.name&&!e.hideName&&normAr(e.name).includes(normAr(q)));if(!es.length)return;
   const ks=es.map(e=>entryKey(e).split('>'));let i=0;while(ks.every(k=>i<k.length&&k[i]===ks[0][i]))i++;
-  let lca=ks[0].slice(0,Math.max(1,i)).join('>');if(es.length===1)lca=ks[0].join('>');pickSnp(lca,q)}
-function select(key){ui.sel=key;const parts=key.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));
+  let lca=ks[0].slice(0,Math.max(1,i)).join('>');if(es.length===1)lca=ks[0].join('>');ks.forEach(k=>k.forEach((_,j)=>ftO.set(k.slice(0,j+1).join('>'),true)));pickSnp(lca,q)}
+function select(key){if(key!==ui.sel)ui.sid='';ui.sel=key;ftShow(key);const parts=key.split('>');for(let i=1;i<parts.length;i++)open.add(parts.slice(0,i).join('>'));
   try{history.replaceState(null,'','#n-'+slug(parts[parts.length-1]))}catch(e){}render();}
 
 
@@ -908,7 +931,7 @@ function wire(){
   const q=document.getElementById('q');
   document.querySelectorAll('.sug').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.sg){ui.gov=b.dataset.sg;ui.q='';ui.ftRoot='';ui.ftReset=1;render()}else if(b.dataset.sn)pickName(b.dataset.sn);else pickSnp(b.dataset.sk,b.dataset.sn1||'')}));
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&window.__qT){clearTimeout(window.__qT);e.preventDefault();window.__qRun();return}if(e.key==='Enter'){const s=document.querySelector('.sug');if(s){e.preventDefault();s.click()}}else if(e.key==='Escape'&&ui.q){ui.q='';render()}});
-  q.addEventListener('input',()=>{ui.qRaw=q.value;clearTimeout(window.__qT);window.__qT=setTimeout(window.__qRun=()=>{window.__qT=0;const q=document.getElementById('q');if(!q)return;ui.qRaw=q.value;ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
+  q.addEventListener('input',()=>{ui.qRaw=q.value;clearTimeout(window.__qT);window.__qT=setTimeout(window.__qRun=()=>{window.__qT=0;const q=document.getElementById('q');if(!q)return;ui.qRaw=q.value;ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq=ui.sid='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
     const f=document.querySelector('.node.hit');if(f)f.scrollIntoView({block:'nearest'});},700)});
   document.getElementById('gov').onchange=e=>{ui.gov=e.target.value;render();};
   document.querySelectorAll('.gv[data-gov]').forEach(x=>x.onclick=()=>{ui.gov=ui.gov===x.dataset.gov?'':x.dataset.gov;render();const t=document.getElementById('tree');if(t&&ui.gov)t.scrollIntoView({block:'start',behavior:'smooth'});});
@@ -927,8 +950,8 @@ function wire(){
   document.querySelectorAll('.seg button[data-m]').forEach(b=>b.onclick=()=>{ui.mode=b.dataset.m;render();});
   const cA=document.getElementById('cA'),cB=document.getElementById('cB'),cGo=document.getElementById('cGo');
   if(cA){cA.oninput=()=>{ui.ca=cA.value};cB.oninput=()=>{ui.cb=cB.value};cGo.onclick=()=>{calc();render();const r=document.querySelector('.calc .res');if(r)r.scrollIntoView({block:'nearest'});};}
-  const all=document.getElementById('all');if(all)all.onclick=()=>{findAll(build(filtered()),()=>true).forEach(n=>open.add(pathKey(n)));render();};
-  const none=document.getElementById('none');if(none)none.onclick=()=>{open.clear();render();};
+  const all=document.getElementById('all');if(all)all.onclick=()=>{if(ui.view==='time'){ftO.clear();ui.ftAll=1;return render()}findAll(build(filtered()),()=>true).forEach(n=>open.add(pathKey(n)));render();};
+  const none=document.getElementById('none');if(none)none.onclick=()=>{if(ui.view==='time'){ftO.clear();ui.ftAll=0;ui.sel=ui.sid=ui.nq=ui.ftRoot='';ui.ftReset=1;return render()}open.clear();render();};
   document.querySelectorAll('.tog').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.t;open.has(k)?open.delete(k):(ui.mode==='run'?openRun(k):open.add(k));render();});
   document.querySelectorAll('.node,[data-k]').forEach(el=>{if(el.classList.contains('tog'))return;
     el.addEventListener('click',()=>{const k=el.dataset.k;if(ui.view==='time'&&!el.classList.contains('node')){ui.ftRoot=k;ui.ftReset=1}if(el.dataset.g||el.classList.contains('node')){if(open.has(k)&&ui.sel===k)open.delete(k);else if(ui.mode==='run')openRun(k);else open.add(k);}select(k);if(el.classList.contains('bar'))document.getElementById('tree').scrollIntoView({block:'start',behavior:'smooth'});});
@@ -936,12 +959,13 @@ function wire(){
 
 }
 
-function fromHash(){const raw=location.hash||'',isMap=/^#m-/.test(raw),h=raw.replace(/^#[nm]-/,'');if(!h)return;
-  const hit=findAll(build(DATA.entries),n=>slug(n.name)===h)[0];if(hit){ui.sel=pathKey(hit);ancestry(hit).slice(0,-1).forEach(a=>open.add(pathKey(a)));if(isMap){ui.view='map';ui.mapB=ui.sel;ui.mapAuto=1}}}
-fromHash();
+function fromHash(){const raw=location.hash||'',isMap=/^#m-/.test(raw),h=raw.replace(/^#[nme]-/,'');if(!h)return;
+  if(/^#e-/.test(raw)){const e=DATA.entries.find(x=>x.id===h);if(e){ui.view='time';goTo(entryKey(e),e.id);return 1}return}
+  const hit=findAll(build(DATA.entries),n=>slug(n.name)===h)[0];if(hit){ui.sel=pathKey(hit);ancestry(hit).slice(0,-1).forEach(a=>open.add(pathKey(a)));if(isMap){ui.view='map';ui.mapB=ui.sel;ui.mapAuto=1}else{ui.view='time';goTo(ui.sel);return 1}}}
+const jump0=fromHash();
 if(!ui.sel){const r0=build(DATA.entries);const tp=[...r0.kids.values()][0];if(tp&&isBack(tp.name))open.add(pathKey(tp));}
-window.addEventListener('hashchange',()=>{fromHash();render();});
-render();
+window.addEventListener('hashchange',()=>{const j=fromHash();render();if(j)showBox()});
+render();if(jump0)showBox();
 })();
 </script>
 
