@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nBuP0z+y1opcKoChu9shQU6Qjz0UPHXRl1lD0LOcv1M=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2gTxEierVi9uLgOuDbIBl4W5KB/oLyH0E6/Jb+sWsQg=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أين موقعي؟ (نسخة تجريبية) | الجينوم السوري</title><meta name="robots" content="noindex,nofollow">
 <meta name="description" content="اكتب آخر تحوّر في نتيجة فحصك الأبوي، فترى موضعك في شجرة السلالات السورية وعمره، وأقرب العائلات إليك وأين تلتقون، والعيّنات الأثرية على خطّك.">
@@ -371,6 +371,7 @@ const YF=(()=>{
     const c=await bytes(b,at,at+v.getUint32(e+12,true)),d=new DataView(c.buffer);
     for(let o=0;n--&&o+46<=c.length;){
       const ln=d.getUint16(o+28,true),name=new TextDecoder().decode(c.subarray(o+46,o+46+ln)),size=d.getUint32(o+24,true);
+      if(/\.vcf$/i.test(name))throw fail('vcf');
       if(/\.(csv|txt|tsv)$/i.test(name)&&!/(^|\/)(\._|__MACOSX)/.test(name)&&(!best||size>best.size))best={size,m:d.getUint16(o+10,true),cs:d.getUint32(o+20,true),off:d.getUint32(o+42,true)};
       o+=46+ln+d.getUint16(o+30,true)+d.getUint16(o+32,true);
     }
@@ -399,7 +400,7 @@ const YF=(()=>{
       const l=t.slice(i,j);i=j+1;
       if(!l||l[0]==='#')continue;
       const f=l.replace(/["\r]/g,'').split(l.includes('\t')?'\t':','),pos=+f[2];
-      if(f.length<4||!(pos>0)){other++;continue;}
+      if(f.length<4||!(pos>0)||!/^[ACGTDI0-]*$/i.test(f[3].trim())){other++;continue;}
       data++;
       if(!/^(chr)?(Y|24)$/i.test(f[1].trim()))continue;
       total++;
