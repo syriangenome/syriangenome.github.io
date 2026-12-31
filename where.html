@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jaw4aEmXB42NrgBRX7Y82V7/JBHxL5H2ds9b0dCZtOU=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tB/fYAJOW1WScIpfE2YWVZpssjjFQoMzhP1oohraIqA=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أين موقعي؟ ابحث بتحوّرك في الشجرة السورية | الجينوم السوري</title>
 <meta name="description" content="اكتب آخر تحوّر في نتيجة فحصك الأبوي، فترى موضعك في شجرة السلالات السورية وعمره، وأقرب العائلات إليك وأين تلتقون، والعيّنات الأثرية على خطّك.">
@@ -97,6 +97,7 @@ html{scroll-padding-top:68px}
 @media (min-width:1080px){.sgh .lk{display:flex}}
 @media print{.sgh,.sgf{display:none}}
 </style><style>
+.blk{margin:10px 0 0;border:1px solid var(--line2);border-radius:12px;padding:8px 12px}.blk summary{cursor:pointer;color:var(--teal)}.blk p{margin:8px 0 0;line-height:1.75;font-size:.92rem}.blk .bl{max-height:190px;overflow:auto;overflow-wrap:anywhere;text-align:left}.blk .bs{color:var(--muted);font-size:.84rem}
 .pick{position:relative;margin:8px 0}
 .pick label{display:block;color:var(--gold2);font-size:.95rem;margin-bottom:4px}
 .pick input{width:100%;font:inherit;font-size:1rem;background:#0c1d2d;color:var(--fg);border:1px solid var(--line2);border-radius:12px;padding:9px 12px}
@@ -209,10 +210,37 @@ function parse(t){
   }
   return{pos,neg,unk,all};
 }
+/*التحوّرات الموازية*/
+/* التحوّرات الموازية: من يحمل أحد تحوّرات البلوك يحمل بقيتها. القائمة تُحمّل عند الحاجة فقط. */
+const BLK=(()=>{
+  let T=null,M=null,W=null;const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),en=s=>'<bdi class="en">'+E(s)+'</bdi>',L=s=>s?s.split(' '):[];
+  const load=()=>W||(W=new Promise((ok,no)=>{const w=new Worker('blocks.js');
+    w.onmessage=e=>{w.terminate();T=e.data;M=new Map();for(const n in T.b)for(const x of L(T.b[n]))M.set(x.toUpperCase(),{n,x,same:0});for(const n in T.s)for(const x of L(T.s[n]))M.set(x.toUpperCase(),{n,x,same:1});ok();};
+    w.onerror=()=>{w.terminate();W=null;no();};}));
+  /* الاسم مع حرف سلالته أو دونه. وإن خالف الحرف سلالة الفرع فليس هو المقصود */
+  const at=q=>{if(!M)return null;const m=/^(?:([A-Z])[A-Z0-9]*-)?([A-Z0-9_.]+)$/.exec(String(q).trim().toUpperCase()),r=m&&M.get(m[2]);return !r||(m[1]&&m[1]!==r.n[0])?null:r;};
+  const say=r=>{const m=L(T.m[r.n]);
+    if(r.same)return en(r.x)+' اسم آخر للتحوّر '+en(r.n)+' نفسه.';
+    if(m.length)return en(r.x)+' في بلوك واحد في شجرة <bdi class="en">YFull</bdi> يضمّ '+m.map(en).join(' و')+'. ولا نعرف على أيّها يقع في شجرتنا، فعرضنا أقدمها.';
+    return en(r.x)+' في البلوك نفسه مع '+en(r.n)+'، أي أنه تحوّر موازٍ له.';};
+  const box=n=>{if(!T)return '';const s=L(T.s[n]),b=L(T.b[n]),m=L(T.m[n]),k=s.length+b.length;if(!k)return '';
+    return '<details class="blk"><summary>التحوّرات الموازية في هذا البلوك ('+k+')</summary>'
+      +(s.length?'<p>أسماء أخرى للتحوّر نفسه: '+s.map(en).join('، ')+'</p>':'')
+      +(b.length?'<p>'+(m.length?'بلوك واحد في <bdi class="en">YFull</bdi> يضمّ '+m.map(en).join(' و')+'، ومعها:':'في البلوك نفسه:')+'</p><p class="bl en" dir="ltr">'+b.map(E).join(' · ')+'</p>':'')
+      +'<p class="bs">من يحمل '+en(n)+' يُتوقّع أن يحمل هذه التحوّرات أيضًا، لأن العيّنات المعروفة لم تفصل بينها. وقد تضع <bdi class="en">FTDNA</bdi> بعضها على فرع مجاور. المصدر: <a class="en" href="https://github.com/YFullTeam/YTree" target="_blank" rel="noopener">YFull YTree</a> (<a class="en" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) باختصار، و<a class="en" href="https://ybrowse.org" target="_blank" rel="noopener">ISOGG YBrowse</a>.</p></details>';};
+  return{load:()=>load().catch(()=>{}),ready:()=>!!T,at,say,box};
+})();
+/*انتهت التحوّرات الموازية*/
 let CARD=null;
 function run(t,quiet){
   const out=$('res');out.innerHTML='';out.style.display='none';CARD=null;if(!t.trim())return;
-  const r=parse(t);out.style.display='block';
+  const r=parse(t);let pr=null;
+  // اسم غير موجود في الشجرة: قد يكون موازيًا لأحد فروعها
+  const lone=!r.pos.length?r.unk:r.all.length>1?[r.all[0],r.all[r.all.length-1]].filter(x=>x.i===undefined).map(x=>x.n):[];
+  if(lone.length&&!BLK.ready()){BLK.load().then(()=>{if(BLK.ready())run(t,quiet);});}
+  for(const n of lone){const m=t.toUpperCase().match(new RegExp('(?:^|[^A-Z0-9])((?:[A-Z][A-Z0-9]*-)?'+n+')(?![A-Z0-9])')),b=BLK.at(m?m[1]:n),i=b?D.n.indexOf(b.n):-1;
+    if(i>=0&&(!r.pos.length||r.pos.some(k=>under(i,k)))){pr=b;r.pos.push(i);r.unk=r.unk.filter(x=>x!==n);r.all.forEach(x=>{if(x.n===n)x.i=i;});break;}}
+  out.style.display='block';
   if(!r.pos.length){
     out.innerHTML='<section><h2>لم نجد هذا التحوّر في شجرتنا</h2>'+(r.unk.length?'<p>بحثنا عن: <span class="en">'+r.unk.slice(0,6).map(esc).join(' · ')+'</span></p>':'<p>لم نتعرّف على اسم تحوّر في ما كتبته. اسم التحوّر حروف لاتينية تتبعها أرقام، مثل <span class="en">J-FGC4423</span>.</p>')
     +'<p>هذا لا يعني أن نتيجتك خاطئة، فشجرتنا لا تضمّ إلا الفروع التي وصلتنا منها عيّنات سورية. الصق <b>مسارك كاملًا</b> من صفحة <span class="en">Ancestral Path</span> في <span class="en">FTDNA Discover</span>، فنجد أعمق تحوّر مشترك بينك وبين الشجرة.</p><p style="margin:0">وإن كان خطّ أبيك من سوريا، فقد تكون أول من يمثّل هذا الفرع: <a href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener">شارك نتيجتك</a>.</p></section>';
@@ -224,11 +252,12 @@ function run(t,quiet){
   if(r.all.length>1&&kn.length>1){const up=dep(kn[0].i)<dep(kn[kn.length-1].i);tip=up?r.all[r.all.length-1]:r.all[0];}
   const beyond=tip&&tip.i===undefined?tip.n:null;
   let h='<section>';
+  if(pr&&pr.n===D.n[me])h+='<p class="note" style="margin:0 0 10px">'+BLK.say(pr)+'</p>';
   if(conflict.length)h+='<p class="warn">في ما كتبته تحوّرات لا تقع على خطّ واحد: '+conflict.slice(0,4).map(tl).join('، ')+'. اعتمدنا الأعمق، فتأكّد من نتيجتك.</p>';
   if(beyond)h+='<p class="warn">آخر تحوّر في مسارك، <span class="en">'+esc(beyond)+'</span>، غير موجود في شجرتنا. وهذا أعمق تحوّر مشترك بينك وبينها:</p>';
   else if(r.unk.length)h+='<p class="warn">لم نجد في شجرتنا: <span class="en">'+r.unk.slice(0,6).map(esc).join(' · ')+(r.unk.length>6?' …':'')+'</span></p>';
   const lb=D.l[me];
-  h+='<p style="margin:0">موضعك في الشجرة'+(lb?' على السلالة '+(D.lf[lb]?'<a href="'+D.lf[lb]+'">'+lb+'</a>':lb):'')+':</p><div class="big en">'+D.n[me]+'</div><div class="ago">'+when(me)+'</div>';
+  h+='<p style="margin:0">موضعك في الشجرة'+(lb?' على السلالة '+(D.lf[lb]?'<a href="'+D.lf[lb]+'">'+lb+'</a>':lb):'')+':</p><div class="big en">'+D.n[me]+'</div><div class="ago">'+when(me)+'</div><div id="blk"></div>';
   // السلّم
   const R=[];
   R.push({i:me,list:sub(me)});
@@ -273,6 +302,7 @@ function run(t,quiet){
   h+='<p style="margin:0"><a href="guide-tests.html">قارن بين أنواع الفحوص</a></p></section>';
   h+='<section><h2>أضف فرعك إلى الشجرة</h2><p>إن كان خطّ أبيك من سوريا ولم تشارك بعد، فنتيجتك تفيد كل من يلتقي بك. نطلب التحوّر والمحافظة، واسم العائلة إن أردت.</p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScTSS5r2M0lfBPblRFtiht0_II5hjNWVeDA45FnPvsEcjsZMw/viewform" target="_blank" rel="noopener">شارك نتيجتك</a></section>';
   out.innerHTML=h;
+  BLK.load().then(()=>{const b=$('blk');if(b&&CARD&&CARD.me===me)b.innerHTML=BLK.box(D.n[me]);});
   CARD={me:me,R:R};
   try{history.replaceState(null,'',location.pathname+'#s='+D.n[me]);}catch(e){}
   $('img').onclick=shareImg;
