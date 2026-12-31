@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mc/MP6i46ksMvaSfF27F1+PajYOU1c2meMsuwIUn7OA=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lPPbuH88fsVu4NGETjlQGXX7heZ3JW0TgdPk7DTnpNw=' 'sha256-71T0eoAMJiW3zSUe5epFHCCwziG9yQ2hPHjmnF2BThM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أين موقعي؟ ابحث بتحوّرك في الشجرة السورية | الجينوم السوري</title>
 <meta name="description" content="اكتب آخر تحوّر في نتيجة فحصك الأبوي، فترى موضعك في شجرة السلالات السورية وعمره، وأقرب العائلات إليك وأين تلتقون، والعيّنات الأثرية على خطّك.">
@@ -290,7 +290,7 @@ function run(t,quiet){
   const ar=a=>'<div class="fnd"><b>'+esc(a[1])+'</b> · '+esc(a[2])+'<small>'+esc(a[3])+' · مصنّف على '+tl(a[0])+'</small><small>'+(a[7]?'⚠️ ':'')+'<a class="en" href="'+esc(a[6])+'" target="_blank" rel="noopener">'+esc(a[4])+' ('+a[5]+')</a></small></div>';
   h+='<section><h2>عيّنات أثرية على خطّك</h2>';
   if(on.length||bl.length){
-    if(on.length)h+='<p style="margin:0">رفات صُنّف على تحوّر يمرّ به مسارك:</p>'+on.slice(0,4).map(ar).join('')+(on.length>4?'<details><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">باقي العيّنات ('+(on.length-4)+')</summary>'+on.slice(4).map(ar).join('')+'</details>':'');
+    if(on.length)h+='<p style="margin:0">رفات صُنّف على تحوّر يمرّ به مسارك:</p>'+on.slice(0,4).map(ar).join('')+(on.length>4?'<details><summary style="cursor:pointer;padding:10px 0;color:var(--teal)">باقي العيّنات ('+(on.length-4)+')</summary>'+on.slice(4).map(ar).join('')+'</details>':'');
     if(bl.length)h+='<p style="margin:8px 0 0">وعلى فروع تحت تحوّرك:</p>'+bl.map(ar).join('');
     h+='<p class="note">وجود رفات على مسارك لا يعني أنه جدّك المباشر، بل أن بينكما جدًّا أبويًا مشتركًا قديمًا.</p>';
   } else h+='<p style="margin:0">ليس في موقعنا عيّنة أثرية موثّقة على هذا المسار. وقد تجد غيرها في صفحة <span class="en">Ancient Connections</span> لفرعك في <span class="en">FTDNA Discover</span>.</p>';
