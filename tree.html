@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WLnpHhwzXUMOixzRrGCvQ1DozCn911XFjy0Z+EeYnR4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jjvM44FvrDMIpGl4C8n7AKYsV1tbBIQdb5ZKDKGfgio='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شجرة السلالات الأبوية السورية | الجينوم السوري</title>
 <meta name="description" content="شجرة تفاعلية تجمع السلالات الأبوية (Y-DNA) التي يشاركها المختبرون السوريون: ابحث عن أي تحوّر، وتصفّح الفروع حسب المحافظة ونوع الفحص.">
@@ -86,6 +86,7 @@ select,textarea,input[type=text]{font:inherit;background:var(--bg2);color:var(--
 .btn{background:transparent;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:.9rem}
 .btn.solid{background:var(--gold);color:var(--bg);font-weight:700}
 .btn:disabled{opacity:.5;cursor:default}
+.blk{margin:10px 0 0;border:1px solid var(--line2);border-radius:12px;padding:8px 12px}.blk summary{cursor:pointer;color:var(--teal)}.blk p{margin:8px 0 0;line-height:1.75;font-size:.92rem}.blk .bl{max-height:190px;overflow:auto;overflow-wrap:anywhere;text-align:left}.blk .bs{color:var(--muted);font-size:.84rem}
 .hint{color:var(--muted);font-size:.88rem;min-height:1.4em}
 .main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 .main.wide{grid-template-columns:minmax(0,1fr)}
@@ -353,7 +354,29 @@ function ancestry(n){const p=[];while(n&&n.name){p.unshift(n);n=n.parent}return 
 function chainOf(n){return [n]}
 const SHORT={J:'J-M304',J1:'J-M267',J2:'J-M172',R:'R-M207',R1:'R-M173',R1A:'R-M198',R1B:'R-M343',R2:'R-M479',E:'E-M96',E1B1B:'E-M215',G:'G-M201',L:'L-M20',T:'T-M184',Q:'Q-M242',I:'I-M170',C:'C-M216',D:'D-F974',H:'H-L901',N:'N-M231',O:'O-M175'};
 const SHORTLBL={'J-M267':'J1','J-M172':'J2','R-M173':'R1','R-M198':'R1a','R-M343':'R1b','R-M479':'R2','E-M215':'E1b1b'};
-function matches(n,q){if(!q)return false;if(SHORT[q])return n.name===SHORT[q];const s=(n.name+' '+((DATA.alias||{})[n.name]||'')).toUpperCase();return s.includes(q)||s.replace(/^[A-Z]+-/,'').includes(q.replace(/^[A-Z]+-/,''))}
+/*التحوّرات الموازية*/
+/* التحوّرات الموازية: من يحمل أحد تحوّرات البلوك يحمل بقيتها. القائمة تُحمّل عند الحاجة فقط. */
+const BLK=(()=>{
+  let T=null,M=null,W=null;const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),en=s=>'<bdi class="en">'+E(s)+'</bdi>',L=s=>s?s.split(' '):[];
+  const load=()=>W||(W=new Promise((ok,no)=>{const w=new Worker('blocks.js');
+    w.onmessage=e=>{w.terminate();T=e.data;M=new Map();for(const n in T.b)for(const x of L(T.b[n]))M.set(x.toUpperCase(),{n,x,same:0});for(const n in T.s)for(const x of L(T.s[n]))M.set(x.toUpperCase(),{n,x,same:1});ok();};
+    w.onerror=()=>{w.terminate();W=null;no();};}));
+  /* الاسم مع حرف سلالته أو دونه. وإن خالف الحرف سلالة الفرع فليس هو المقصود */
+  const at=q=>{if(!M)return null;const m=/^(?:([A-Z])[A-Z0-9]*-)?([A-Z0-9_.]+)$/.exec(String(q).trim().toUpperCase()),r=m&&M.get(m[2]);return !r||(m[1]&&m[1]!==r.n[0])?null:r;};
+  const say=r=>{const m=L(T.m[r.n]);
+    if(r.same)return en(r.x)+' اسم آخر للتحوّر '+en(r.n)+' نفسه.';
+    if(m.length)return en(r.x)+' في بلوك واحد في شجرة <bdi class="en">YFull</bdi> يضمّ '+m.map(en).join(' و')+'. ولا نعرف على أيّها يقع في شجرتنا، فعرضنا أقدمها.';
+    return en(r.x)+' في البلوك نفسه مع '+en(r.n)+'، أي أنه تحوّر موازٍ له.';};
+  const box=n=>{if(!T)return '';const s=L(T.s[n]),b=L(T.b[n]),m=L(T.m[n]),k=s.length+b.length;if(!k)return '';
+    return '<details class="blk"><summary>التحوّرات الموازية في هذا البلوك ('+k+')</summary>'
+      +(s.length?'<p>أسماء أخرى للتحوّر نفسه: '+s.map(en).join('، ')+'</p>':'')
+      +(b.length?'<p>'+(m.length?'بلوك واحد في <bdi class="en">YFull</bdi> يضمّ '+m.map(en).join(' و')+'، ومعها:':'في البلوك نفسه:')+'</p><p class="bl en" dir="ltr">'+b.map(E).join(' · ')+'</p>':'')
+      +'<p class="bs">من يحمل '+en(n)+' يُتوقّع أن يحمل هذه التحوّرات أيضًا، لأن العيّنات المعروفة لم تفصل بينها. وقد تضع <bdi class="en">FTDNA</bdi> بعضها على فرع مجاور. المصدر: <a class="en" href="https://github.com/YFullTeam/YTree" target="_blank" rel="noopener">YFull YTree</a> (<a class="en" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) باختصار، و<a class="en" href="https://ybrowse.org" target="_blank" rel="noopener">ISOGG YBrowse</a>.</p></details>';};
+  return{load:()=>load().catch(()=>{}),ready:()=>!!T,at,say,box};
+})();
+/*انتهت التحوّرات الموازية*/
+function matches(n,q){if(!q)return false;if(SHORT[q])return n.name===SHORT[q];const s=(n.name+' '+((DATA.alias||{})[n.name]||'')).toUpperCase();return s.includes(q)||s.replace(/^[A-Z]+-/,'').includes(q.replace(/^[A-Z]+-/,''))||parOf(q)===n.name}
+let PQ='',PN='';const parOf=q=>{if(!BLK.ready())return '';if(q!==PQ){const r=BLK.at(q);PQ=q;PN=r?r.n:'';}return PN;};
 function findAll(root,pred){const out=[];(function w(n){for(const c of n.kids.values()){if(pred(c))out.push(c);w(c)}})(root);return out}
 
 function rowHTML(n){
@@ -501,7 +524,7 @@ function cardHTML(root){
   const tests=Object.entries(node.tests).sort((a,b)=>b[1]-a[1]);
   return `<aside class="card" style="--c:${colorOf(letter)}">
     <h3 class="name" style="font-size:1.35rem">${esc(node.name)}</h3>
-    ${(DATA.alias||{})[node.name]?`<p class="hint" style="margin:2px 0 0">يُعرف في YFull باسم <span class="en">${esc(DATA.alias[node.name])}</span></p>`:''}<div class="crumbs">${anc.map(a=>`<button type="button" data-k="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('')}</div>
+    ${(DATA.alias||{})[node.name]?`<p class="hint" style="margin:2px 0 0">يُعرف في YFull باسم <span class="en">${esc(DATA.alias[node.name])}</span></p>`:''}<div id="blk" data-n="${esc(node.name)}">${BLK.box(node.name)}</div><div class="crumbs">${anc.map(a=>`<button type="button" data-k="${esc(pathKey(a))}">${esc(a.name)}</button>`).join('')}</div>
     <div class="big"><div><b>${node.total}</b><span>مشاركًا في الفرع وما تحته</span></div><div><b>${node.direct}</b><span>آخر تحوّرهم هنا</span></div>${DATA.ages[node.name]?`<div><b class="age" style="font-size:1rem">${esc(DATA.ages[node.name])}</b><span>عمر الفرع</span></div>`:''}</div>
     ${briefHTML(node)}
     ${ancHTML(node)}
@@ -911,7 +934,8 @@ function sugHTML(root){if(!ui.q)return'';const Q=ui.q,Qs=Q.replace(/^[A-Z]+-/,''
   hs.sort((a,b)=>ex(b)-ex(a)||a.name.length-b.name.length||b.total-a.total);
   const fams=!isLat&&nq.length>=2?filtered().filter(e=>e.name&&!e.hideName&&normAr(e.name).includes(nq)):[];
   const govs=!isLat&&nq.length>=2?GOVS.filter(g=>g!=='غير محدد'&&normAr(g).includes(nq)&&DATA.entries.some(e=>e.region===g)):[];
-  let out='';
+  let out='';const pr=isLat&&!hs.some(ex)?BLK.at(Q):null;
+  if(pr&&hs.some(n=>n.name===pr.n)){hs.sort((a,b)=>(b.name===pr.n)-(a.name===pr.n));out+=`<div class="sugn">${BLK.say(pr)}</div>`}
   if(hs.length)out+=hs.slice(0,8).map(n=>`<button type="button" class="sug" role="option" data-sk="${esc(pathKey(n))}"><b dir="ltr">${esc(n.name)}${SHORTLBL[n.name]?' ('+SHORTLBL[n.name]+')':''}</b><span>${nmCount(n.total)}</span></button>`).join('');
   if(govs.length)out+=`<div class="sugh">محافظات</div>`+govs.map(g=>`<button type="button" class="sug" role="option" data-sg="${esc(g)}"><b class="ar">📍 ${esc(g)}</b><span>${nmCount(DATA.entries.filter(e=>e.region===g).length)}</span></button>`).join('');
   if(fams.length){out+=`<div class="sugh">عائلات وعشائر</div>`;
@@ -929,6 +953,7 @@ function select(key){if(key!==ui.sel)ui.sid='';ui.sel=key;ftShow(key);const part
 
 function wire(){
   const q=document.getElementById('q');
+  if((ui.q||ui.sel)&&!BLK.ready())BLK.load().then(()=>{const b=document.getElementById('blk');if(b)b.innerHTML=BLK.box(b.dataset.n);if(BLK.ready()&&ui.q&&!window.__qT&&BLK.at(ui.q))window.__qRun();});
   document.querySelectorAll('.sug').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.sg){ui.gov=b.dataset.sg;ui.q='';ui.ftRoot='';ui.ftReset=1;render()}else if(b.dataset.sn)pickName(b.dataset.sn);else pickSnp(b.dataset.sk,b.dataset.sn1||'')}));
   q.addEventListener('keydown',e=>{if(e.key==='Enter'&&window.__qT){clearTimeout(window.__qT);e.preventDefault();window.__qRun();return}if(e.key==='Enter'){const s=document.querySelector('.sug');if(s){e.preventDefault();s.click()}}else if(e.key==='Escape'&&ui.q){ui.q='';render()}});
   q.addEventListener('input',()=>{ui.qRaw=q.value;clearTimeout(window.__qT);window.__qT=setTimeout(window.__qRun=()=>{window.__qT=0;const q=document.getElementById('q');if(!q)return;ui.qRaw=q.value;ui.q=q.value.trim().toUpperCase();ui.ftJump=1;ui.ftRoot='';ui.nq=ui.sid='';const pos=q.selectionStart;render();const n=document.getElementById('q');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}
